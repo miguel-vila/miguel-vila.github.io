@@ -1,6 +1,7 @@
 {
     "spellright.language": [
-        "es"
+        "es",
+        "en"
     ],
     "spellright.documentTypes": [
         "markdown",
@@ -8,5 +9,5 @@
         "plaintext"
     ],
     "cSpell.language": "en,es-ES",
-    "github.copilot.editor.enableAutoCompletions": false    
+    "github.copilot.editor.enableAutoCompletions": false
 }
