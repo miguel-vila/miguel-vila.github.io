@@ -5,6 +5,7 @@ import           Data.List (sortOn, intersperse, intercalate, isPrefixOf, nub)
 import           Hakyll
 import           Hakyll.Web.Template.Context (getItemUTC)
 import           Control.Applicative
+import           Control.Exception (IOException, try)
 import           Control.Monad (forM_, unless)
 import           Data.Time.Format (TimeLocale(..), defaultTimeLocale)
 import           Data.Maybe
@@ -28,9 +29,12 @@ import qualified Data.ByteString.Char8 as BSC
 import qualified Data.ByteString.Lazy as LBS
 import           Data.Word (Word8)
 import           Data.Char (toLower)
-import           System.FilePath (dropExtension, takeExtension)
+import           System.Directory (findExecutable)
+import           System.Exit (ExitCode(..))
+import           System.FilePath (dropExtension, replaceExtension, takeExtension)
 import           System.IO (IOMode(ReadMode), withBinaryFile)
-import           Text.HTML.TagSoup (Tag(TagOpen), parseTags)
+import           System.Process (readProcessWithExitCode)
+import           Text.HTML.TagSoup (Attribute, Tag(TagOpen, TagClose), parseTags)
 -- NB: only the *type* `Image` is imported (no data constructor) so it does not
 -- clash with Pandoc's `Image` inline constructor used in makeImagesResponsive.
 import           Codec.Picture
@@ -271,26 +275,36 @@ data ImageCopies = ImageCopies
     , copyWidths  :: [Int]
     }
 
--- Keyed by repository path. An image with no copy worth building is absent and
--- is served as it is.
-type ImageManifest = M.Map FilePath ImageCopies
+-- What the build makes from an image that content embeds.
+data Built
+    = Copies ImageCopies  -- a still image: its width-capped copies
+    | Clip                -- a GIF: its video and poster, see "Clips" below
 
--- Only the images that content embeds get copies: the site chrome - the feed
--- and theme icons - is shown a few pixels wide, under a `sizes` that describes
--- the article column.
-imageManifest :: [FilePath] -> [FilePath] -> IO ImageManifest
-imageManifest images content = do
+-- Keyed by repository path. An image with nothing worth building is absent and
+-- is served as it is.
+type MediaManifest = M.Map FilePath Built
+
+-- Only the images that content embeds are built from: the site chrome - the
+-- feed and theme icons - is shown a few pixels wide, under a `sizes` that
+-- describes the article column.
+mediaManifest :: [FilePath] -> [FilePath] -> IO MediaManifest
+mediaManifest images content = do
     embedded <- referencedImages content
     M.fromList . catMaybes <$> mapM entry (filter (`elem` embedded) images)
   where
-    entry path = fmap (ladderFor path =<<) (readImageSize path)
+    entry path
+        | isGif path = return (Just (path, Clip))
+        | otherwise  = fmap (ladderFor path =<<) (readImageSize path)
     ladderFor path (w, _) =
         case takeWhile (worthBuilding w) imageWidths of
             [] -> Nothing
-            ws -> Just (path, ImageCopies { sourceWidth = w, copyWidths = ws })
+            ws -> Just (path, Copies ImageCopies { sourceWidth = w, copyWidths = ws })
     -- A step that is almost as wide as the source saves nothing and can even
     -- come out larger than the file it replaces.
     worthBuilding source step = step * 5 <= source * 4
+
+isGif :: FilePath -> Bool
+isGif path = map toLower (takeExtension path) == ".gif"
 
 -- Post images are written as raw HTML, so the markdown is read with the same
 -- parser that rewrites the rendered page.
@@ -306,10 +320,10 @@ referencedImages sources = nub . concat <$> mapM imagesIn sources
         , let path = repositoryPath (BSC.unpack src)
         , "images/" `isPrefixOf` path ]
 
-sourcesAtWidth :: ImageManifest -> Int -> [Identifier]
+sourcesAtWidth :: MediaManifest -> Int -> [Identifier]
 sourcesAtWidth manifest w =
     [ fromFilePath path
-    | (path, copies) <- M.toList manifest, w `elem` copyWidths copies ]
+    | (path, Copies copies) <- M.toList manifest, w `elem` copyWidths copies ]
 
 -- "images/foo.png" -> "images/foo-960.jpg". Also used on the URLs of the
 -- rendered page, so it must work on any spelling of the path.
@@ -359,20 +373,31 @@ transparent dyn = case dyn of
     ImageRGBA16 _ -> True
     _             -> False
 
--- Point every <img> at the copies built for it. This runs on the rendered page,
--- after relativizeUrls, because post images are written as raw HTML: they reach
--- Pandoc as opaque raw blocks, never as the Image inline that a walk can see.
-addImageSrcsets :: ImageManifest -> Item String -> Compiler (Item String)
-addImageSrcsets manifest = return . fmap (withTags withSrcset)
+-- Point every <img> at what was built from its image: a still image gains a
+-- `srcset` of its copies, a GIF gives way to the <video> of its clip. This runs
+-- on the rendered page, after relativizeUrls, because post images are written
+-- as raw HTML: they reach Pandoc as opaque raw blocks, never as the Image
+-- inline that a walk can see.
+serveBuiltMedia :: MediaManifest -> Item String -> Compiler (Item String)
+serveBuiltMedia manifest = return . fmap (withTagList rewrite)
   where
-    withSrcset (TagOpen "img" attrs)
-        | Just src    <- lookup "src" attrs
-        , Nothing     <- lookup "srcset" attrs
-        , Just copies <- M.lookup (repositoryPath src) manifest =
-            TagOpen "img" (attrs ++ [ ("srcset", srcset src copies)
-                                    , ("sizes", imageSizes) ])
-    withSrcset tag = tag
-    srcset src copies = intercalate ", " $
+    rewrite (TagOpen "img" attrs : rest)
+        | Just src   <- lookup "src" attrs
+        , Just built <- M.lookup (repositoryPath src) manifest =
+            case built of
+                Copies copies -> TagOpen "img" (withSrcset src copies attrs) : rewrite rest
+                -- `<img />` parses as an opening and a closing tag
+                Clip          -> clipTags src attrs ++ rewrite (dropWhile (== TagClose "img") rest)
+    rewrite (tag : rest) = tag : rewrite rest
+    rewrite []           = []
+
+-- A `srcset` the author wrote stands.
+withSrcset :: String -> ImageCopies -> [Attribute String] -> [Attribute String]
+withSrcset src copies attrs
+    | isJust (lookup "srcset" attrs) = attrs
+    | otherwise = attrs ++ [("srcset", srcset), ("sizes", imageSizes)]
+  where
+    srcset = intercalate ", " $
         [ candidate (atWidth w src) w | w <- copyWidths copies ]
         ++ [ candidate src (sourceWidth copies) ]
     candidate url w = url ++ " " ++ show w ++ "w"
@@ -384,6 +409,103 @@ repositoryPath url = case url of
     '.' : '/'       : rest -> repositoryPath rest
     '.' : '.' : '/' : rest -> repositoryPath rest
     _                      -> url
+
+--------------------------------------------------------------------------------
+-- Clips
+--
+-- A GIF spends megabytes on a few seconds of screen recording. Each one that
+-- content embeds is built into an H.264 video, a fraction of the size and
+-- playable in every browser, and the page shows that in place of the GIF. The
+-- GIF is still published, for the feed: feed readers drop a <video>.
+--
+-- No Haskell library encodes H.264, so this is the one part of the build that
+-- needs an external tool, ffmpeg.
+
+data ClipFile
+    = ClipVideo
+    | ClipPoster  -- the first frame, shown until the video plays
+    deriving Show
+
+clipSources :: MediaManifest -> [Identifier]
+clipSources manifest = [ fromFilePath path | (path, Clip) <- M.toList manifest ]
+
+-- "images/foo.gif" -> "images/foo.mp4" and "images/foo-poster.jpg". Also used
+-- on the URLs of the rendered page, so it must work on any spelling of the path.
+clipPath :: ClipFile -> FilePath -> FilePath
+clipPath ClipVideo  path = replaceExtension path "mp4"
+clipPath ClipPoster path = dropExtension path ++ "-poster.jpg"
+
+clipCompiler :: ClipFile -> Compiler (Item TmpFile)
+clipCompiler file = do
+    gif         <- getResourceFilePath
+    -- ffmpeg picks the output format from the extension
+    TmpFile out <- newTmpFile (takeExtension (clipPath file gif))
+    built       <- unsafeCompiler (ffmpeg (clipArguments file gif out))
+    case built of
+        Right () -> makeItem (TmpFile out)
+        Left why -> fail why
+
+-- x264's default quality. Lower values are sharper and larger; the small text
+-- of a screen recording stops gaining from them here.
+clipQuality :: Int
+clipQuality = 23
+
+clipArguments :: ClipFile -> FilePath -> FilePath -> [String]
+clipArguments file gif out = ["-y", "-v", "error", "-i", gif] ++ encoding ++ [out]
+  where
+    encoding = case file of
+        -- Browsers assume BT.709 for video of this size, so the colors are
+        -- converted to it and tagged: left to its defaults, ffmpeg converts
+        -- with another matrix and the video plays in colors that are off from
+        -- the poster's. `faststart` lets it play before it has fully arrived.
+        ClipVideo ->
+            [ "-vf", evenSize ++ ",scale=out_color_matrix=bt709,format=yuv420p"
+            , "-c:v", "libx264", "-crf", show clipQuality, "-preset", "slow"
+            , "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"
+            , "-movflags", "+faststart" ]
+        ClipPoster ->
+            [ "-vf", evenSize, "-frames:v", "1", "-q:v", "3" ]
+    -- H.264 as browsers decode it has even dimensions. A row or column is
+    -- dropped, in the poster too so that it has the size of the video, because
+    -- rescaling by one pixel would blur every frame.
+    evenSize = "crop=trunc(iw/2)*2:trunc(ih/2)*2"
+
+-- Run ffmpeg, or say why it could not do the work.
+ffmpeg :: [String] -> IO (Either String ())
+ffmpeg arguments = do
+    found <- findExecutable "ffmpeg"
+    case found of
+        Nothing  -> return (Left ffmpegMissing)
+        Just exe -> do
+            ran <- try (readProcessWithExitCode exe arguments "")
+            return $ case ran of
+                Right (ExitSuccess, _, _)        -> Right ()
+                Right (ExitFailure n, _, errors) ->
+                    Left ("ffmpeg failed with exit code " ++ show n ++ ":\n" ++ errors)
+                Left e ->
+                    Left ("ffmpeg could not be run: " ++ show (e :: IOException))
+
+ffmpegMissing :: String
+ffmpegMissing =
+    "ffmpeg is not installed. The build needs it to turn the GIFs that content \
+    \embeds into videos. Install it (macOS: brew install ffmpeg; Debian or \
+    \Ubuntu: sudo apt-get install ffmpeg) and build again."
+
+-- The <video> that stands in for the <img> of a GIF. It behaves as the GIF
+-- did: it starts by itself, loops and has no sound. The controls are what a GIF
+-- lacks: a reader can pause it, step through it and open it full screen, and
+-- can start it where the browser does not, as a phone that is saving power.
+clipTags :: String -> [Attribute String] -> [Tag String]
+clipTags src attrs =
+    [ TagOpen "video" $
+        kept ++ label ++
+        [ ("src", clipPath ClipVideo src), ("poster", clipPath ClipPoster src)
+        , ("autoplay", ""), ("loop", ""), ("muted", ""), ("playsinline", "")
+        , ("controls", "") ]
+    , TagClose "video" ]
+  where
+    kept  = [ attr | attr@(name, _) <- attrs, name `notElem` ["src", "alt"] ]
+    label = [ ("aria-label", alt) | Just alt <- [lookup "alt" attrs] ]
 
 --------------------------------------------------------------------------------
 -- Image headers
@@ -468,16 +590,23 @@ main = hakyll $ do
         route   ogRoute
         compile (ogCardCompiler ogFitMap)
 
-    -- Build the width-capped copies that back the `srcset` of content images
+    -- Build what the content's images are served from: the width-capped copies
+    -- that back each `srcset`, and the video and poster of each GIF
     images   <- map toFilePath <$> getMatches ("images/*" .||. "images/**/*")
     content  <- map toFilePath <$> getMatches contentPattern
-    manifest <- preprocess (imageManifest images content)
+    manifest <- preprocess (mediaManifest images content)
     forM_ imageWidths $ \width -> do
         let sources = sourcesAtWidth manifest width
         unless (null sources) $
             match (fromList sources) $ version (show width ++ "w") $ do
                 route   (customRoute (atWidth width . toFilePath))
                 compile (resizedImageCompiler width)
+    let clips = clipSources manifest
+    unless (null clips) $
+        forM_ [ClipVideo, ClipPoster] $ \file ->
+            match (fromList clips) $ version (show file) $ do
+                route   (customRoute (clipPath file . toFilePath))
+                compile (clipCompiler file)
 
     match "css/*" $ do
         route   idRoute
@@ -507,7 +636,7 @@ main = hakyll $ do
             >>= loadAndApplyTemplate "templates/post.html" tagsPostCtx
             >>= loadAndApplyTemplate "templates/default.html" tagsPostCtx
             >>= relativizeUrls
-            >>= addImageSrcsets manifest
+            >>= serveBuiltMedia manifest
 
     create ["drafts.html"] $ do
         route idRoute
@@ -529,7 +658,7 @@ main = hakyll $ do
             >>= loadAndApplyTemplate "templates/post.html" tagsPostCtx
             >>= loadAndApplyTemplate "templates/default.html" tagsPostCtx
             >>= relativizeUrls
-            >>= addImageSrcsets manifest
+            >>= serveBuiltMedia manifest
 
     create ["shared-drafts.html"] $ do
         route idRoute
@@ -554,7 +683,7 @@ main = hakyll $ do
             >>= loadAndApplyTemplate "templates/disqus.html"  tagsPostCtx
             >>= loadAndApplyTemplate "templates/default.html" tagsPostCtx
             >>= relativizeUrls
-            >>= addImageSrcsets manifest
+            >>= serveBuiltMedia manifest
 
     nonPostPage manifest "gifts-guide.md"
 
@@ -618,7 +747,7 @@ nonPostPage manifest name =
         compile $ responsiveImagesCompiler
             >>= loadAndApplyTemplate "templates/default.html" siteCtx
             >>= relativizeUrls
-            >>= addImageSrcsets manifest
+            >>= serveBuiltMedia manifest
 
 draftCtx :: Context String
 draftCtx = defaultContext `mappend` activeClassField

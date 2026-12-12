@@ -92,6 +92,21 @@ loads these, in order:
   later builds fast, but it does not notice changes to `site.hs`: clear it when the
   generated markup does not change as expected.
 
+## GIFs become videos (auto-generated)
+
+- Write `<img src="/images/foo.gif">` as before. At build time `site.hs` encodes every
+  GIF that a post or page embeds into `foo.mp4` (H.264) and `foo-poster.jpg` (its first
+  frame), and replaces the rendered `<img>` with a `<video>` that plays by itself,
+  loops, has no sound and has controls. The attributes of the `<img>` carry over, and
+  `alt` becomes `aria-label`.
+- A reader sees the first frame until the video plays, so start a recording on a
+  frame that shows its subject.
+- The video and the poster are **build artifacts** — they live only in `_site/`.
+- The GIF is still published, for the RSS feed: feed readers drop a `<video>`.
+- This needs **`ffmpeg`** on the `PATH`. When content embeds a GIF and `ffmpeg` is
+  missing, the build fails and says so. The CI workflow installs it.
+- A GIF in a `.gallery` is not supported: the slideshow only cycles `<img>`.
+
 ## Deploy / branches
 
 - Work happens on the **`hakyll`** branch (source). GitHub Actions
@@ -108,5 +123,9 @@ loads these, in order:
   shrink-to-fit is happening) and `documentElement.scrollWidth > innerWidth` (overflow).
   Use `waitUntil: 'domcontentloaded'` — a page with a YouTube embed never reaches
   `networkidle`.
+- **`site watch` runs the generator it was started with.** After `stack build`,
+  restart it. Until then it rebuilds every changed page with the old code, into the
+  same `_cache/` and `_site/` that `site build` uses, so a new build looks as if it
+  did nothing.
 - **Dark mode** is a `body.dark` class toggled by `scripts/main.js` (persisted in
   `localStorage`), styled under `body.dark {...}` in `css/style.css`.

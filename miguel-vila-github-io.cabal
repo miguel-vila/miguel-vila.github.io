@@ -15,7 +15,9 @@ executable site
                        hslua >= 2.1.0,
                        containers >= 0.6.4.1,
                        bytestring,
+                       directory,
                        filepath,
+                       process,
                        JuicyPixels >= 3.3,
                        JuicyPixels-extra >= 0.4,
                        tagsoup

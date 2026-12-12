@@ -218,7 +218,7 @@ html.dark .gallery__dot.is-active {
   background: #fff;
   border-color: #fff; }
 
-img {
+img, video {
   max-width: 100%;
   height: auto;
   display: block;
