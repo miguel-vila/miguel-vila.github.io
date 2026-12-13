@@ -41,34 +41,40 @@ language. I started to grow my setup with the help of Claude (and sometimes
 Codex, not that it really matters for something as simple as this). For the most
 part, I ask Claude/Codex what I want, I test it, and that's it.
 
-So one of the first things I did was create a central menu for my job. The chord
-**`ctrl + alt + cmd`** is known as "meh", so that is how I write it from here
-on. I tap **`meh + x`** and that opens the following menu:
+One of the easy tasks to speed up with Hammerspoon is opening/focusing on apps.
+I already have some ones to open a terminal and other apps. Hammerspoon already
+supports focusing it if already opened. But I wanted the same for browser tabs:
+focus on the tab if it's already opened in the browser, otherwise open a new tab
+with it.
 
-<img src="/images/prod-post-imgs/company-shortcut-menu.png" class="article-photo" alt="A Hammerspoon menu">
-
-This menu stays open for 2 seconds, and the next letter I tap decides what happens
-next (e.g. **`g`** opens the GitHub Enterprise menu).
+The chord **`ctrl + alt + cmd`** is known as "meh", so that is how I write it
+from here on.
 
 ## Opening or focusing URLs in one go
 
-Some URLs don't need a menu: a single shortcut opens them. For example,
-**`meh + k`** opens my Google Calendar:
+For example, I set up **`meh + k`** to open my Google Calendar:
 
 <img src="/images/prod-post-imgs/calendar-new-tab.gif" class="article-photo" alt="A shortcut that opens Google Calendar in a new browser tab">
 
-One thing I wanted was to not open a new tab if there was already one with that
-URL open. Firefox couldn't do this, so I ended up switching to Brave, and with
-the help of `osascript` I was able to get this behavior. Here the calendar is
-already open in a tab, but I am looking at a different tab and then hide the
-browser. The same shortcut brings the browser back, focused on the calendar tab,
-and the list of tabs stays the same:
+Firefox didn't support inspecting the tabs to focus if already open, so I ended
+up switching to Brave, and with the help of `osascript` I was able to get this
+behavior. Here the calendar is already open in a tab, but I am looking at a
+different tab and then hide the browser. The same shortcut brings the browser
+back, focused on the calendar tab, and the list of tabs stays the same:
 
 <img src="/images/prod-post-imgs/calendar-existing-tab.gif" class="article-photo" alt="The same shortcut focuses the browser tab where Google Calendar is already open">
 
 Most of the shortcuts and menus that follow open their URLs this way.
 
 ## AWS
+
+Another thing I did was create a central menu for my job. I tap **`meh + x`**
+and that opens the following menu:
+
+<img src="/images/prod-post-imgs/company-shortcut-menu.png" class="article-photo" alt="A Hammerspoon menu">
+
+This menu stays open for 2 seconds, and the next letter I tap decides what happens
+next (e.g. **`g`** opens the GitHub Enterprise menu).
 
 At work we have an AWS setup where we have separate accounts per environment and
 workload. So if I want to open, say, DynamoDB, for a particular workload and a
