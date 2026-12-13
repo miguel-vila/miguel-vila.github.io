@@ -1,6 +1,6 @@
 ---
-title: Speeding things up with Hammerspoon
-description: Some things I've been doing with Hammerspoon to optimize my flow
+title: From thought to screen in a few keystrokes with Hammerspoon
+description: How I replaced launchers, bookmarks and scrolling with Hammerspoon menus, with the manual way shown beside it
 tags: productivity, hammerspoon
 include_plotly: false
 image: /images/prod-post-imgs/hammerspoon-logo.png
@@ -9,13 +9,26 @@ ai_assistance: |
      skills to record some of the GIFs and then censor them.</p>
 ---
 
-Lately, I have found myself wanting to speed up some recurring tasks
-that I do every day. For example:
+This is how I used to open the DynamoDB console of one of our production AWS
+accounts. Count the clicks and the scrolling:
 
+<img src="/images/prod-post-imgs/aws-dynamodb-prod-playbackwl-manual.gif" class="article-photo" alt="Opening the DynamoDB console by hand: a launcher, a bookmark, a long list of AWS accounts to scroll through, and a search">
+
+And this is how I do it now:
+
+<img src="/images/prod-post-imgs/aws-dynamodb-prod-playbackwl-fast.gif" class="article-photo" alt="Opening the same DynamoDB console with a few keystrokes in a sequence of Hammerspoon menus">
+
+Both recordings end on the same page. The second one takes about a third of the
+time, and most of that is waiting for pages to load. I also don't have to look
+for anything on the way.
+
+Lately, I have found myself wanting to speed up recurring tasks like this one,
+tasks that I do every day. For example:
+
+- Logging into a certain AWS account, for a particular environment.
 - Looking at my team's open PRs and opening one of them.
 - Switching to an agent I was working with.
 - Opening our Jira board, or my Google calendar, or a lot of other URLs I consult every day.
-- Logging into a certain AWS account, for a particular environment.
 - Opening/focusing on my terminal.
 - Opening WhatsApp to message a particular person, or focusing Slack on a
   certain channel or person.
@@ -41,35 +54,13 @@ language. I started to grow my setup with the help of Claude (and sometimes
 Codex, not that it really matters for something as simple as this). For the most
 part, I ask Claude/Codex what I want, I test it, and that's it.
 
-One of the easy tasks to speed up with Hammerspoon is opening/focusing on apps.
-I already have some ones to open a terminal and other apps. Hammerspoon already
-supports focusing it if already opened. But I wanted the same for browser tabs:
-focus on the tab if it's already opened in the browser, otherwise open a new tab
-with it.
-
 The chord **`ctrl + alt + cmd`** is known as "meh", so that is how I write it
 from here on.
 
-## Opening or focusing URLs in one go
-
-For example, I set up **`meh + k`** to open my Google Calendar:
-
-<img src="/images/prod-post-imgs/calendar-new-tab.gif" class="article-photo" alt="A shortcut that opens Google Calendar in a new browser tab">
-
-Firefox didn't support inspecting the tabs to focus if already open, so I ended
-up switching to Brave, and with the help of `osascript` I was able to get this
-behavior. Here the calendar is already open in a tab, but I am looking at a
-different tab and then hide the browser. The same shortcut brings the browser
-back, focused on the calendar tab, and the list of tabs stays the same:
-
-<img src="/images/prod-post-imgs/calendar-existing-tab.gif" class="article-photo" alt="The same shortcut focuses the browser tab where Google Calendar is already open">
-
-Most of the shortcuts and menus that follow open their URLs this way.
-
 ## AWS
 
-Another thing I did was create a central menu for my job. I tap **`meh + x`**
-and that opens the following menu:
+One of the first things I did was create a central menu for my job. I tap
+**`meh + x`** and that opens the following menu:
 
 <img src="/images/prod-post-imgs/company-shortcut-menu.png" class="article-photo" alt="A Hammerspoon menu">
 
@@ -91,15 +82,36 @@ The number of workloads is large, so finding the right entry and then the AWS
 service I want takes time. I created a sequence of menus that does this, and a
 Brave extension that clicks the right entry on the login page. The `[a]ws`
 option opens a sequence of selections that takes me from "I need to check
-something on DynamoDB on prod with the elevated role" to the DynamoDB console in
-just a few seconds:
+something on DynamoDB on prod with the regular role" to the DynamoDB console in
+just a few seconds. That is the second recording at the top of this post. Here
+is a slower take that shows each option:
 
 <img src="/images/prod-post-imgs/aws-dynamodb-playbackwl-prod.gif" class="article-photo" alt="A sequence of Hammerspoon menus that opens DynamoDB in an AWS account">
 
-The GIF above is slowed down to show each option, I usually do it faster.
-
 (`playback` and `playbackwl` are the workloads I currently work on, so the
 menu I created is already filtered down.)
+
+## Opening or focusing URLs in one go
+
+One of the easy tasks to speed up with Hammerspoon is opening/focusing on apps.
+I already have shortcuts that open a terminal and other apps, and Hammerspoon
+focuses an app if it is already open. But I wanted the same for browser tabs:
+focus on the tab if it's already opened in the browser, otherwise open a new tab
+with it.
+
+For example, I set up **`meh + k`** to open my Google Calendar:
+
+<img src="/images/prod-post-imgs/calendar-new-tab.gif" class="article-photo" alt="A shortcut that opens Google Calendar in a new browser tab">
+
+Firefox didn't support inspecting the tabs to focus if already open, so I ended
+up switching to Brave, and with the help of `osascript` I was able to get this
+behavior. Here the calendar is already open in a tab, but I am looking at a
+different tab and then hide the browser. The same shortcut brings the browser
+back, focused on the calendar tab, and the list of tabs stays the same:
+
+<img src="/images/prod-post-imgs/calendar-existing-tab.gif" class="article-photo" alt="The same shortcut focuses the browser tab where Google Calendar is already open">
+
+Most of the shortcuts and menus that follow open their URLs this way.
 
 ## GitHub Enterprise
 
@@ -119,8 +131,6 @@ age, etc.
 
 And when I select one of them, the browser opens it, or focuses its tab if it
 is already open.
-
-TODO: show a gif opening the same PR that was open on a different tab?
 
 ## Chatting in a few keystrokes
 
