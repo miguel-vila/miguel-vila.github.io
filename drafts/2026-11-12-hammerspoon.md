@@ -19,11 +19,17 @@ And this is how I do it now:
 <img src="/images/prod-post-imgs/aws-dynamodb-prod-playbackwl-fast.gif" class="article-photo" alt="Opening the same DynamoDB console with a few keystrokes in a sequence of Hammerspoon menus">
 
 Both recordings end on the same page. The second one takes about a third of the
-time, and most of that is waiting for pages to load. I also don't have to look
-for anything on the way.
+time, and most of that is waiting for pages to load. I also don't have to scroll
+or click anything on the way.
 
-Lately, I have found myself wanting to speed up recurring tasks like this one,
-tasks that I do every day. For example:
+## Enter Hammerspoon
+
+I do this with [Hammerspoon](https://www.hammerspoon.org/), an automation tool
+for macOS that uses Lua as its scripting language. A small Brave extension helps,
+but it is not the subject of this post.
+
+I started to use it because I wanted to speed up recurring tasks like the one
+above, tasks that I do every day. For example:
 
 - Logging into a certain AWS account, for a particular environment.
 - Looking at my team's open PRs and opening one of them.
@@ -44,18 +50,14 @@ if it is already open, I want to **focus** on that tab instead of opening a new
 one. Essentially, I want to minimize the steps between thinking that I need to
 look at something and getting to it.
 
-So I've been looking heavily into [Hammerspoon](https://www.hammerspoon.org/)
-and customizing my flow with it.
-
 ## Some basics
 
-Hammerspoon is an automation tool for macOS that uses Lua as its scripting
-language. I started to grow my setup with the help of Claude (and sometimes
+I started to grow my Hammerspoon setup with the help of Claude (and sometimes
 Codex, not that it really matters for something as simple as this). For the most
 part, I ask Claude/Codex what I want, I test it, and that's it.
 
 The chord **`ctrl + alt + cmd`** is known as "meh", so that is how I write it
-from here on.
+from here on. This chord is the entry point for most of my shortcuts.
 
 ## AWS
 
@@ -89,7 +91,7 @@ is a slower take that shows each option:
 <img src="/images/prod-post-imgs/aws-dynamodb-playbackwl-prod.gif" class="article-photo" alt="A sequence of Hammerspoon menus that opens DynamoDB in an AWS account">
 
 (`playback` and `playbackwl` are the workloads I currently work on, so the
-menu I created is already filtered down.)
+menu I created is already a filtered-down list.)
 
 ## Opening or focusing URLs in one go
 
