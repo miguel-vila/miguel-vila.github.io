@@ -14,6 +14,14 @@ accounts. Count the clicks and the scrolling:
 
 <img src="/images/prod-post-imgs/aws-dynamodb-prod-playbackwl-manual.gif" class="article-photo" alt="Opening the DynamoDB console by hand: a launcher, a bookmark, a long list of AWS accounts to scroll through, and a search">
 
+<div class="note">
+<p class="aside-header"><strong>Side note</strong> <span class="clickable">(Click!)</span></p>
+
+<div class="note-content">
+What are the grey boxes above? just censoring sensitive stuff.
+</div>
+</div>
+
 And this is how I do it now:
 
 <img src="/images/prod-post-imgs/aws-dynamodb-prod-playbackwl-fast.gif" class="article-photo" alt="Opening the same DynamoDB console with a few keystrokes in a sequence of Hammerspoon menus">
