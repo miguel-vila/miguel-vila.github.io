@@ -3,16 +3,21 @@ title: From thought to screen in a few keystrokes with Hammerspoon
 description: How I replaced launchers, bookmarks and scrolling with Hammerspoon menus, with the manual way shown beside it
 tags: productivity, hammerspoon
 include_plotly: false
-image: /images/prod-post-imgs/hammerspoon-logo.png
+image: /images/prod-post-imgs/company-shortcut-menu.png
 ai_assistance: |
   <p>This post used AI to improve its grammar and readability. I used some custom
      skills to record some of the GIFs and then censor them.</p>
 ---
 
-This is how I used to open the DynamoDB console of one of our production AWS
-accounts. Count the clicks and the scrolling:
+Opening the DynamoDB console of one of our production AWS accounts used to take
+me about 31 seconds: a launcher, a bookmark, and a long list of accounts to
+scroll through. Now it takes about 9 seconds. Here are both ways, started at the
+same moment:
 
-<img src="/images/prod-post-imgs/aws-dynamodb-prod-playbackwl-manual.gif" class="article-photo" alt="Opening the DynamoDB console by hand: a launcher, a bookmark, a long list of AWS accounts to scroll through, and a search">
+<div class="race">
+<img src="/images/prod-post-imgs/aws-dynamodb-prod-playbackwl-manual.gif" class="article-photo" data-label="By hand" data-finish="30.7" alt="Opening the DynamoDB console by hand: a launcher, a bookmark, a long list of AWS accounts to scroll through, and a search">
+<img src="/images/prod-post-imgs/aws-dynamodb-prod-playbackwl-fast.gif" class="article-photo" data-label="With Hammerspoon" data-finish="9.4" alt="Opening the same DynamoDB console with a few keystrokes in a sequence of Hammerspoon menus">
+</div>
 
 <div class="note">
 <p class="aside-header"><strong>Side note</strong> <span class="clickable">(Click!)</span></p>
@@ -21,10 +26,6 @@ accounts. Count the clicks and the scrolling:
 What are the grey boxes above? just censoring sensitive stuff.
 </div>
 </div>
-
-And this is how I do it now:
-
-<img src="/images/prod-post-imgs/aws-dynamodb-prod-playbackwl-fast.gif" class="article-photo" alt="Opening the same DynamoDB console with a few keystrokes in a sequence of Hammerspoon menus">
 
 Both recordings end on the same page. The second one takes about a third of the
 time, and most of that is waiting for pages to load. I also don't have to scroll
@@ -42,6 +43,7 @@ above, tasks that I do every day. For example:
 - Logging into a certain AWS account, for a particular environment.
 - Looking at my team's open PRs and opening one of them.
 - Switching to an agent I was working with.
+- Opening one of my repos in VS Code.
 - Opening our Jira board, or my Google calendar, or a lot of other URLs I consult every day.
 - Opening/focusing on my terminal.
 - Opening WhatsApp to message a particular person, or focusing Slack on a
@@ -67,7 +69,36 @@ part, I ask Claude/Codex what I want, I test it, and that's it.
 The chord **`ctrl + alt + cmd`** is known as "meh", so that is how I write it
 from here on. This chord is the entry point for most of my shortcuts.
 
-## AWS
+This is the table in my Hammerspoon config that binds them. Each line is one key
+and the function that it runs:
+
+```lua
+local mods = { "ctrl", "alt", "cmd" }
+local zoomBundleId = "us.zoom.xos"
+
+local bindings = {
+    [";"] = whatsapp.show,
+    ["["] = herdrAgentChooser.show,
+    c = vscode.show,
+    g = githubPersonal.show,
+    i = app.toggle("com.anthropic.claudefordesktop"),
+    k = brave.personalUrlOpener("https://calendar.google.com/calendar/u/0/r"),
+    l = maps.show,
+    s = slack.show,
+    ["]"] = app.toggle("dev.herdr.app"),
+    m = app.toggle("com.spotify.client"),
+    z = app.toggle(zoomBundleId),
+    r = hs.reload,
+}
+for key, action in pairs(bindings) do
+    hs.hotkey.bind(mods, key, action)
+end
+```
+
+The entries that end in `.show` open a menu, and `app.toggle` opens or focuses
+an app.
+
+## The right AWS console, without scrolling
 
 One of the first things I did was create a central menu for my job. I tap
 **`meh + x`** and that opens the following menu:
@@ -93,7 +124,7 @@ service I want takes time. I created a sequence of menus that does this, and a
 Brave extension that clicks the right entry on the login page. The `[a]ws`
 option opens a sequence of selections that takes me from "I need to check
 something on DynamoDB on prod with the regular role" to the DynamoDB console in
-just a few seconds. That is the second recording at the top of this post. Here
+just a few seconds. That is the Hammerspoon recording at the top of this post. Here
 is a slower take that shows each option:
 
 <img src="/images/prod-post-imgs/aws-dynamodb-playbackwl-prod.gif" class="article-photo" alt="A sequence of Hammerspoon menus that opens DynamoDB in an AWS account">
@@ -123,10 +154,12 @@ back, focused on the calendar tab, and the list of tabs stays the same:
 
 Most of the shortcuts and menus that follow open their URLs this way.
 
-## GitHub Enterprise
+## My team's PRs, sorted by what needs me
 
-As part of my work, I also check several things on our GitHub Enterprise.
-**`meh + x`**, then **`g`**, opens the following menu:
+As part of my work, I also check several things on our GitHub Enterprise, mostly
+PRs. To find one, I would open the browser, go to the repo, with a bookmark if I
+had one, and then click on its pull requests. Now **`meh + x`**, then **`g`**,
+opens the following menu:
 
 <img src="/images/prod-post-imgs/gh-selector.png" class="article-photo" alt="A Hammerspoon menu for GitHub Enterprise">
 
@@ -144,8 +177,9 @@ is already open.
 
 ## Chatting in a few keystrokes
 
-For Slack I reserved **`meh + s`**. It opens a menu with the channels and
-people I message most:
+To write to someone on Slack, I would focus on Slack, press **`cmd + k`**, and
+type the name of the channel or person. Now I use **`meh + s`** from anywhere.
+It opens a menu with the channels and people I message most:
 
 <img src="/images/prod-post-imgs/meh-s-slack-channel.gif" class="article-photo" alt="A Hammerspoon menu for Slack">
 
@@ -155,14 +189,29 @@ Similarly, I reserved **`meh + ;`** for WhatsApp:
 
 <img src="/images/prod-post-imgs/whatsapp-ma.gif" class="article-photo" alt="A Hammerspoon menu for WhatsApp">
 
-## Agents
+## Opening a repo in VS Code
+
+The usual ways to open a repo in VS Code start with finding its folder: in a
+terminal, in Finder, or in the list of recent folders. I reserved **`meh + c`**
+for this. It opens a menu of my repos, ranked by how many commits I made in
+each one recently. Each row shows the path, the commits of the last 90 days and
+the current branch. I type part of a name, press enter, and VS Code opens that
+folder:
+
+<img src="/images/prod-post-imgs/meh-c-vscode-repo.gif" class="article-photo" alt="A Hammerspoon menu that opens a repo in VS Code">
+
+If the repo has git worktrees, a second menu asks which one to open.
+
+## Jumping to the agent that needs me
 
 It wouldn't be a serious blog post in 2026 if I didn't talk about AI.
 I'm using [Herdr](https://herdr.dev), an agent multiplexer for the terminal, to
-organize my agent sessions. So I reserved **`meh + [`** to open a menu that
-lists the active agents in Herdr, and displays info such as the harness and
-whether each one is waiting for my input, working, idle, or has unread output. I
-select one of them and it opens Herdr focused on it:
+organize my agent sessions. To get to one of them, I would **`cmd + tab`** to
+Herdr, press **`cmd + p`**, and pick the agent from there. So I reserved
+**`meh + [`** to open a menu that lists the active agents in Herdr, and displays
+info such as the harness and whether each one is waiting for my input, working,
+idle, or has unread output. I select one of them and it opens Herdr focused on
+it:
 
 <img src="/images/prod-post-imgs/herdr-agent-chooser.gif" class="article-photo" alt="A Hammerspoon menu for Herdr">
 
