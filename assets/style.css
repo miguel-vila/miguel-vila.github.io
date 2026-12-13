@@ -95,8 +95,7 @@ h2 {
 .article-photo {
     box-shadow: 8px 8px 10px #aaa;
     display: block;
-    margin: auto;
-    margin: 25px;
+    margin: 25px auto;
 }
 .article-centered-image {
     display: block;
