@@ -551,3 +551,70 @@ html.dark .tag__pill:hover {
     align-items: flex-start; } }
 
 /*# sourceMappingURL=style.css.map */
+
+/* A race: recordings that start together; see initRaces in scripts/main.js.
+   They are stacked on a phone, where each one needs the whole column, and side
+   by side where the column is wide enough to keep both in view. */
+.race {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 25px 0;
+  cursor: pointer;
+}
+
+.race__lane {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.race video {
+  margin: 0;
+  width: 100%;
+}
+
+.race__label,
+.race__clock {
+  position: absolute;
+  top: 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font: 600 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+.race__label {
+  left: 8px;
+}
+
+.race__clock {
+  right: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.race__lane.is-done .race__clock {
+  background: #1a7f37;
+}
+
+/* The browser did not let the race start by itself. */
+.race.is-waiting .race__lane:first-child::after {
+  content: "Tap to play";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 8px 14px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font: 600 15px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@media (min-width: 992px) {
+  .race {
+    flex-direction: row;
+  }
+}

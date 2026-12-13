@@ -106,6 +106,11 @@ loads these, in order:
 - This needs **`ffmpeg`** on the `PATH`. When content embeds a GIF and `ffmpeg` is
   missing, the build fails and says so. The CI workflow installs it.
 - A GIF in a `.gallery` is not supported: the slideshow only cycles `<img>`.
+- `.race` — a `<div class="race">` with 2+ GIFs of the same task shows them as
+  recordings that start at the same moment (`scripts/main.js`, `initRaces`): stacked
+  on a phone, side by side on a wide screen. On each `<img>`, `data-label` is the
+  name shown on its video and `data-finish` is the second at which its task is done,
+  where its clock stops. Without the script they are ordinary looping videos.
 
 ## Deploy / branches
 

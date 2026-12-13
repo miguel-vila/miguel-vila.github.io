@@ -37,6 +37,9 @@ $(document).ready(function () {
 	// Turn any <div class="gallery"> into a slideshow
 	initGalleries();
 
+	// Start the recordings of any <div class="race"> together
+	initRaces();
+
 	// Initialize responsive images
 	makeImagesResponsive();
 
@@ -57,6 +60,122 @@ function fitEmbedsToColumn() {
 		if (natural > available && natural > 0) {
 			embed.style.zoom = available / natural;
 		}
+	});
+}
+
+// A race: recordings of the same task that start at the same moment, so the
+// reader sees how much sooner one of them is done.
+// Author writes:  <div class="race"> <img src="a.gif" data-label="By hand"
+// data-finish="30.7"> <img ...> </div>   (the build turns each GIF into a video)
+// `data-finish` is the second at which the task is done in that recording;
+// without it, the end of the video. Each video gets its label and a clock that
+// stops at its finish. A video that ends keeps its last frame until the longest
+// one ends, and then all of them start again. The race runs while it is on
+// screen, and a click or tap pauses and resumes it.
+// Without this script the videos loop on their own, as they do anywhere else.
+function initRaces() {
+	const RESTART_PAUSE = 2500; // ms that the final frames stay before a new run
+
+	document.querySelectorAll('.race').forEach(race => {
+		// Find videos at any depth: Pandoc wraps raw tags in a <p>.
+		const videos = [...race.querySelectorAll('video')];
+		if (videos.length < 2) {
+			return; // nothing to race against
+		}
+
+		const lanes = videos.map(video => {
+			video.loop = false;
+			video.autoplay = false;
+			video.controls = false;
+			video.pause();
+
+			const label = document.createElement('span');
+			label.className = 'race__label';
+			label.textContent = video.dataset.label || '';
+			const clock = document.createElement('span');
+			clock.className = 'race__clock';
+			const element = document.createElement('div');
+			element.className = 'race__lane';
+			element.append(video, label, clock);
+			return { element, video, clock, finish: Number(video.dataset.finish) || null };
+		});
+		race.replaceChildren(...lanes.map(lane => lane.element));
+
+		let frame = null;   // the pending clock update
+		let restart = null; // the pending new run
+		let started = false;
+		let pausedByReader = false;
+
+		function showClocks() {
+			lanes.forEach(lane => {
+				const finish = lane.finish || lane.video.duration || 0;
+				const done = finish > 0 && (lane.video.ended || lane.video.currentTime >= finish);
+				lane.clock.textContent = (done ? finish : lane.video.currentTime).toFixed(1) + ' s';
+				lane.element.classList.toggle('is-done', done);
+			});
+		}
+
+		function tick() {
+			showClocks();
+			if (lanes.every(lane => lane.video.ended)) {
+				frame = null;
+				restart = setTimeout(run, RESTART_PAUSE);
+				return;
+			}
+			frame = requestAnimationFrame(tick);
+		}
+
+		function halt() {
+			cancelAnimationFrame(frame);
+			clearTimeout(restart);
+			frame = null;
+			restart = null;
+			lanes.forEach(lane => lane.video.pause());
+		}
+
+		// Plays the videos that have not ended: play() on one that has ended
+		// would start it again on its own. A browser that refuses to play
+		// without a gesture (iOS in Low Power Mode) leaves the race waiting
+		// for a tap.
+		function resume() {
+			halt();
+			const running = lanes.filter(lane => !lane.video.ended).map(lane => lane.video.play());
+			Promise.all(running).then(
+				() => { race.classList.remove('is-waiting'); tick(); },
+				() => { halt(); race.classList.add('is-waiting'); }
+			);
+		}
+
+		function run() {
+			started = true;
+			lanes.forEach(lane => { lane.video.currentTime = 0; });
+			resume();
+		}
+
+		race.addEventListener('click', () => {
+			if (race.classList.contains('is-waiting')) {
+				pausedByReader = false;
+				run();
+			} else if (pausedByReader || lanes.every(lane => lane.video.ended)) {
+				pausedByReader = false;
+				resume();
+			} else {
+				pausedByReader = true;
+				halt();
+			}
+		});
+
+		new IntersectionObserver(entries => {
+			if (!entries[entries.length - 1].isIntersecting) {
+				halt();
+			} else if (!pausedByReader) {
+				// The first run starts every video from zero: the browser may
+				// have played some of one before this script paused it.
+				started && !lanes.every(lane => lane.video.ended) ? resume() : run();
+			}
+		}, { threshold: 0.5 }).observe(race);
+
+		showClocks();
 	});
 }
 
