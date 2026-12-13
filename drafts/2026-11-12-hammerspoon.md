@@ -50,13 +50,23 @@ on. I tap **`meh + x`** and that opens the following menu:
 This menu stays open for 2 seconds, and the next letter I tap decides what happens
 next (e.g. **`g`** opens the GitHub Enterprise menu).
 
-<!-- ## Opening or focusing URLs in one go
+## Opening or focusing URLs in one go
 
-One thing I wanted to do is to not open a new tab if there was already one with
-that URL already opened. Firefox couldn't do this, so I ended up switching to
-Brave, and with the help of osascript I was able to get this behavior.
+Some URLs don't need a menu: a single shortcut opens them. For example,
+**`meh + k`** opens my Google Calendar:
 
-TODO: add a gif with an example. -->
+<img src="/images/prod-post-imgs/calendar-new-tab.gif" class="article-photo" alt="A shortcut that opens Google Calendar in a new browser tab">
+
+One thing I wanted was to not open a new tab if there was already one with that
+URL open. Firefox couldn't do this, so I ended up switching to Brave, and with
+the help of `osascript` I was able to get this behavior. Here the calendar is
+already open in a tab, but I am looking at a different tab and then hide the
+browser. The same shortcut brings the browser back, focused on the calendar tab,
+and the list of tabs stays the same:
+
+<img src="/images/prod-post-imgs/calendar-existing-tab.gif" class="article-photo" alt="The same shortcut focuses the browser tab where Google Calendar is already open">
+
+Most of the shortcuts and menus that follow open their URLs this way.
 
 ## AWS
 
@@ -78,7 +88,7 @@ option opens a sequence of selections that takes me from "I need to check
 something on DynamoDB on prod with the elevated role" to the DynamoDB console in
 just a few seconds:
 
-<img src="/images/prod-post-imgs/aws-dynamodb-playbackwl-dev.gif" class="article-photo" alt="A sequence of Hammerspoon menus that opens DynamoDB in an AWS account">
+<img src="/images/prod-post-imgs/aws-dynamodb-playbackwl-prod.gif" class="article-photo" alt="A sequence of Hammerspoon menus that opens DynamoDB in an AWS account">
 
 The GIF above is slowed down to show each option, I usually do it faster.
 
