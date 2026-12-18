@@ -689,6 +689,8 @@ main = hakyll $ do
 
     nonPostPage manifest "side-projects.md"
 
+    nonPostPage manifest "privacy.md"
+
     create ["archive.html"] $ do
         route idRoute
         compile $ do
