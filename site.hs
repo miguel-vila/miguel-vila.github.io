@@ -6,7 +6,7 @@ import           Hakyll
 import           Hakyll.Web.Template.Context (getItemUTC)
 import           Control.Applicative
 import           Control.Exception (IOException, try)
-import           Control.Monad (forM_, unless)
+import           Control.Monad (forM_, unless, when)
 import           Data.Time.Format (TimeLocale(..), defaultTimeLocale)
 import           Data.Maybe
 import           Data.Map (fromListWith, keys)
@@ -27,10 +27,13 @@ import qualified Data.Map as M
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Char8 as BSC
 import qualified Data.ByteString.Lazy as LBS
+import qualified Data.Text as T
+import qualified Data.Text.Encoding as T
 import           Data.Word (Word8)
 import           Data.Char (toLower)
 import           System.Directory (findExecutable)
-import           System.Exit (ExitCode(..))
+import           System.Environment (lookupEnv)
+import           System.Exit (ExitCode(..), die)
 import           System.FilePath (dropExtension, replaceExtension, takeExtension)
 import           System.IO (IOMode(ReadMode), withBinaryFile)
 import           System.Process (readProcessWithExitCode)
@@ -100,6 +103,60 @@ homepageTag :: Context a
 homepageTag = constField "is_homepage" "true"
 
 --------------------------------------------------------------------------------
+-- Drafts
+--
+-- A draft is for its author: it can show what is not fit to publish yet, such
+-- as a recording that still has to be censored. So a build leaves the drafts
+-- out unless it is asked for them, with `DRAFTS=1`, and the site is published
+-- from a build that was not asked. What a draft needs follows from the content
+-- of the build, so it is left out with it: its page, its card, and the images
+-- that nothing else names.
+
+data Drafts = WithDrafts | WithoutDrafts
+    deriving Eq
+
+draftsFromEnvironment :: IO Drafts
+draftsFromEnvironment = do
+    asked <- lookupEnv "DRAFTS"
+    case asked of
+        Nothing    -> return WithoutDrafts
+        Just "1"   -> return WithDrafts
+        Just other -> die ("DRAFTS is " ++ show other ++ ". Set it to 1 to build \
+                           \the drafts, or leave it unset.")
+
+draftPattern :: Drafts -> Pattern
+draftPattern WithDrafts    = "drafts/*"
+draftPattern WithoutDrafts = fromList []
+
+--------------------------------------------------------------------------------
+-- Published images
+--
+-- An image is published when something that reaches a reader names it. One
+-- that nothing names stays in the repository.
+
+-- Everything that reaches a reader and can name an image: the content, and the
+-- chrome around it.
+imageUserPattern :: Drafts -> Pattern
+imageUserPattern drafts =
+    contentPattern drafts .||. "index.html" .||. "templates/*" .||. "css/*"
+        .||. "scripts/*" .||. "code/*" .||. "assets/*"
+
+-- The images whose path is somewhere in the text of a user. Any text counts,
+-- so the image is found in whatever names it: an <img>, the `image:` of a
+-- post, a `url()` in a stylesheet.
+namedImages :: [FilePath] -> [FilePath] -> IO [FilePath]
+namedImages images users = do
+    texts <- mapM BS.readFile users
+    let mentions = concatMap (startsOf (BSC.pack "images/")) texts
+    return [ image | image <- images, any (utf8 image `BS.isPrefixOf`) mentions ]
+  where
+    utf8 = T.encodeUtf8 . T.pack
+    -- The rest of the text from each place where the word is.
+    startsOf word text = case BS.breakSubstring word text of
+        (_, rest) | BS.null rest -> []
+                  | otherwise    -> rest : startsOf word (BS.drop 1 rest)
+
+--------------------------------------------------------------------------------
 -- Open Graph social cards
 --
 -- Every post/draft that declares an `image:` gets a 1200x630 (1.91:1) card
@@ -133,8 +190,8 @@ resolveOgFit :: Metadata -> OgFit
 resolveOgFit md = maybe defaultOgFit parseOgFit (lookupString "og_fit" md)
 
 -- Content whose `image:` we turn into cards.
-ogSourcePattern :: Pattern
-ogSourcePattern = "posts/*" .||. "drafts/*" .||. "shared-drafts/*"
+ogSourcePattern :: Drafts -> Pattern
+ogSourcePattern drafts = "posts/*" .||. "shared-drafts/*" .||. draftPattern drafts
 
 -- Only formats JuicyPixels can decode become cards; others fall back to original.
 isRasterImage :: FilePath -> Bool
@@ -263,9 +320,13 @@ imageSizes =
 copyQuality :: Word8
 copyQuality = 82
 
+-- The pages that are not posts.
+pages :: [Identifier]
+pages = ["gifts-guide.md", "side-projects.md", "privacy.md"]
+
 -- Everything whose body can embed an image.
-contentPattern :: Pattern
-contentPattern = ogSourcePattern .||. "*.md"
+contentPattern :: Drafts -> Pattern
+contentPattern drafts = ogSourcePattern drafts .||. fromList pages
 
 -- The copies built for an image, and the width of the source they came from.
 -- The source closes the `srcset`: a display that outruns the last copy then
@@ -569,9 +630,15 @@ bigEndian n i bs =
         <$> mapM (\k -> byteAt k bs) [i .. i + n - 1]
 
 main :: IO ()
-main = hakyll $ do
-    serveFilesAt "images/*"
-    serveFilesAt "images/**/*"
+main = draftsFromEnvironment >>= hakyll . site
+
+site :: Drafts -> Rules ()
+site drafts = do
+    -- Publish the images that something in this build names
+    images <- map toFilePath <$> getMatches ("images/*" .||. "images/**/*")
+    users  <- map toFilePath <$> getMatches (imageUserPattern drafts)
+    named  <- preprocess (namedImages images users)
+    serveFilesAt (fromList (map fromFilePath named))
     serveFilesAt "code/*"
     serveFilesAt "scripts/*"
     serveFilesAt "assets/*"
@@ -580,7 +647,7 @@ main = hakyll $ do
     serveFilesAt "keybase.txt"
 
     -- Generate 1200x630 Open Graph cards from each post's `image:`
-    heroMeta <- getAllMetadata ogSourcePattern
+    heroMeta <- getAllMetadata (ogSourcePattern drafts)
     let ogFitMap = M.fromList
             [ (dropLeadingSlash img, resolveOgFit md)
             | (_, md)   <- heroMeta
@@ -592,8 +659,7 @@ main = hakyll $ do
 
     -- Build what the content's images are served from: the width-capped copies
     -- that back each `srcset`, and the video and poster of each GIF
-    images   <- map toFilePath <$> getMatches ("images/*" .||. "images/**/*")
-    content  <- map toFilePath <$> getMatches contentPattern
+    content  <- map toFilePath <$> getMatches (contentPattern drafts)
     manifest <- preprocess (mediaManifest images content)
     forM_ imageWidths $ \width -> do
         let sources = sourcesAtWidth manifest width
@@ -630,27 +696,28 @@ main = hakyll $ do
                 >>= relativizeUrls
 
     let tagsPostCtx = postCtxWithTags tags
-    match "drafts/*" $ do
-        route $ setExtension "html"
-        compile $ responsiveImagesCompiler
-            >>= loadAndApplyTemplate "templates/post.html" tagsPostCtx
-            >>= loadAndApplyTemplate "templates/default.html" tagsPostCtx
-            >>= relativizeUrls
-            >>= serveBuiltMedia manifest
-
-    create ["drafts.html"] $ do
-        route idRoute
-        compile $ do
-            drafts <- recentFirst =<< loadAll "drafts/*"
-            let archiveCtx =
-                    listField "posts" postCtx (return drafts) `mappend`
-                    constField "title" "Borradores"           `mappend`
-                    siteCtx
-
-            makeItem ""
-                >>= loadAndApplyTemplate "templates/drafts.html" archiveCtx
-                >>= loadAndApplyTemplate "templates/default.html" archiveCtx
+    when (drafts == WithDrafts) $ do
+        match "drafts/*" $ do
+            route $ setExtension "html"
+            compile $ responsiveImagesCompiler
+                >>= loadAndApplyTemplate "templates/post.html" tagsPostCtx
+                >>= loadAndApplyTemplate "templates/default.html" tagsPostCtx
                 >>= relativizeUrls
+                >>= serveBuiltMedia manifest
+
+        create ["drafts.html"] $ do
+            route idRoute
+            compile $ do
+                posts <- recentFirst =<< loadAll "drafts/*"
+                let archiveCtx =
+                        listField "posts" postCtx (return posts)  `mappend`
+                        constField "title" "Borradores"           `mappend`
+                        siteCtx
+
+                makeItem ""
+                    >>= loadAndApplyTemplate "templates/drafts.html" archiveCtx
+                    >>= loadAndApplyTemplate "templates/default.html" archiveCtx
+                    >>= relativizeUrls
 
     match "shared-drafts/*" $ do
         route $ setExtension "html"
@@ -685,11 +752,7 @@ main = hakyll $ do
             >>= relativizeUrls
             >>= serveBuiltMedia manifest
 
-    nonPostPage manifest "gifts-guide.md"
-
-    nonPostPage manifest "side-projects.md"
-
-    nonPostPage manifest "privacy.md"
+    forM_ pages (nonPostPage manifest)
 
     create ["archive.html"] $ do
         route idRoute

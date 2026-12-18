@@ -12,6 +12,7 @@ so the usual subcommands are available):
 stack build                 # compile the `site` generator (needed after editing site.hs)
 stack exec site build       # generate the static site into _site/
 stack exec site watch       # build + live-reload preview at http://localhost:8000
+DRAFTS=1 stack exec site watch   # the same, with the drafts
 stack exec site rebuild     # clean + build (use when caching gets stale)
 stack exec site clean       # remove _cache/ and _site/
 ```
@@ -37,6 +38,13 @@ loads these, in order:
 ## Content conventions
 
 - Posts live in `posts/`, drafts in `drafts/`, filenames are `YYYY-MM-DD-slug.md`.
+- A build leaves the drafts out unless it is run with `DRAFTS=1`. The site is
+  published from a build without them, so a draft can show what is not fit to
+  publish yet.
+- An image is published only when something in the build names its path: content,
+  a template, a stylesheet, a script. So the images that only a draft uses are
+  published when the draft becomes a post, and an image that nothing names stays in
+  the repository.
 - Front matter keys in use: `title`, `description`, `tags`, `image`, `include_plotly`,
   `include_mermaid`, `og_fit`, `ai_assistance`.
 - `ai_assistance:` declares that a post was written with AI help. Its value is the
@@ -116,7 +124,9 @@ loads these, in order:
 
 - Work happens on the **`hakyll`** branch (source). GitHub Actions
   (`.github/workflows/build-and-publish-on-commit.yml`) builds on `hakyll`, then commits
-  and pushes the generated output.
+  and pushes the generated output. The build adds to the files that are already
+  published. Only `images/` is emptied first, so a file anywhere else stays
+  published after the build stops making it.
 - **`_site/` is a git submodule** pointing at the same GitHub repo; the built site is
   published from there. `_site/`, `_cache/`, `.stack-work/` are gitignored in the parent.
 - So: edit source on `hakyll`; the `master` branch is the published output.
