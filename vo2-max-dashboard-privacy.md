@@ -22,8 +22,12 @@ The app is for my personal use only. No other person can use it.
 
 - The app stores the data only on my own computer.
 - The app does not send the data to a server that I operate.
-- I do not share the data with third parties, and I do not sell it.
-- I do not use the data for advertising.
+- The app does not share the data that it receives from Google APIs with third
+  parties. This includes AI services.
+- To analyse a run, the app runs Claude Code on my computer. Claude Code reads
+  that Strava activity through the Strava MCP server, so Anthropic processes
+  the data of that activity. The app gives Claude Code no other Strava data and no Google data.
+- I do not sell the data, and I do not use it for advertising.
 
 The use of data that the app receives from Google APIs adheres to the
 [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy),

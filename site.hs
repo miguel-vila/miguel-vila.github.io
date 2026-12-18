@@ -322,7 +322,7 @@ copyQuality = 82
 
 -- The pages that are not posts.
 pages :: [Identifier]
-pages = ["gifts-guide.md", "side-projects.md", "privacy.md"]
+pages = ["gifts-guide.md", "side-projects.md", "vo2-max-dashboard-privacy.md"]
 
 -- Everything whose body can embed an image.
 contentPattern :: Drafts -> Pattern
