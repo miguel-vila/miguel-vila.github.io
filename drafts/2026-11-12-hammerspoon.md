@@ -3,7 +3,7 @@ title: From thought to screen in a few keystrokes with Hammerspoon
 description: How I replaced launchers, bookmarks and scrolling with Hammerspoon menus, with the manual way shown beside it
 tags: productivity, hammerspoon
 include_plotly: false
-image: /images/prod-post-imgs/company-shortcut-menu.png
+image: /images/prod-post-imgs/company-shortcut-menu-with-logo.png
 ai_assistance: |
   <p>This post used AI to improve its grammar and readability. I used some custom
      skills to record some of the GIFs and then censor them.</p>
