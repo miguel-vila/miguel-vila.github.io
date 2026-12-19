@@ -20,3 +20,6 @@ _cache/
 site
 *.ipynb_checkpoints
 .history
+# The global gitignore hides .claude/*; the skills of this repository are shared
+!.claude/skills/
+__pycache__/
