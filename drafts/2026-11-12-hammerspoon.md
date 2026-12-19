@@ -11,8 +11,8 @@ ai_assistance: |
 
 Opening the DynamoDB console of one of our production AWS accounts used to take
 me about 31 seconds: a launcher, a bookmark, and a long list of accounts to
-scroll through. Now it takes about 9 seconds. Here are both ways, started at the
-same moment:
+scroll through. Now, using Hammerspoon, it takes about 9 seconds. Here are both
+ways, started at the same moment:
 
 <div class="race">
 <img src="/images/prod-post-imgs/aws-dynamodb-prod-playbackwl-manual.gif" class="article-photo" data-label="By hand" data-finish="30.7" alt="Opening the DynamoDB console by hand: a launcher, a bookmark, a long list of AWS accounts to scroll through, and a search">
@@ -27,9 +27,10 @@ What are the grey boxes above? just censoring sensitive stuff.
 </div>
 </div>
 
-Both recordings end on the same page. The second one takes about a third of the
-time, and most of that is waiting for pages to load. I also don't have to scroll
-or click anything on the way.
+Both recordings end on the same page, but the result is more immediate using
+Hammerspoon. This might look like a case of over-optimization, and surely it
+won't get me the next promotion. But this has made my day to day work more
+seamless.
 
 ## Enter Hammerspoon
 
