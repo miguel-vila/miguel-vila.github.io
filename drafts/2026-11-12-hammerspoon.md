@@ -66,37 +66,8 @@ I started to grow my Hammerspoon setup with the help of Claude (and sometimes
 Codex, not that it really matters for something as simple as this). For the most
 part, I ask Claude/Codex what I want, I test it, and that's it.
 
-The chord **`ctrl + alt + cmd`** is known as "meh", so that is how I write it
+The chord **`ctrl + alt + cmd`** is known as **`meh`**, so that is how I write it
 from here on. This chord is the entry point for most of my shortcuts.
-
-This is the table in my Hammerspoon config that binds them. Each line is one key
-and the function that it runs:
-
-```lua
-local mods = { "ctrl", "alt", "cmd" }
-local zoomBundleId = "us.zoom.xos"
-
-local bindings = {
-    [";"] = whatsapp.show,
-    ["["] = herdrAgentChooser.show,
-    c = vscode.show,
-    g = githubPersonal.show,
-    i = app.toggle("com.anthropic.claudefordesktop"),
-    k = brave.personalUrlOpener("https://calendar.google.com/calendar/u/0/r"),
-    l = maps.show,
-    s = slack.show,
-    ["]"] = app.toggle("dev.herdr.app"),
-    m = app.toggle("com.spotify.client"),
-    z = app.toggle(zoomBundleId),
-    r = hs.reload,
-}
-for key, action in pairs(bindings) do
-    hs.hotkey.bind(mods, key, action)
-end
-```
-
-The entries that end in `.show` open a menu, and `app.toggle` opens or focuses
-an app.
 
 ## The right AWS console, without scrolling
 
