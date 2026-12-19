@@ -7,8 +7,16 @@
         <description><![CDATA[Miguel Vilá's personal blog]]></description>
         <atom:link href="https://invariante.co/feed.xml" rel="self"
                    type="application/rss+xml" />
-        <lastBuildDate>Fri, 31 Jul 2026 00:00:00 UT</lastBuildDate>
+        <lastBuildDate>Sat, 19 Dec 2026 00:00:00 UT</lastBuildDate>
         <item>
+    <title>From thought to screen in a few keystrokes with Hammerspoon</title>
+    <link>https://invariante.co/posts/2026-12-19-hammerspoon.html</link>
+    <description><![CDATA[How I replaced a lot of typing and scrolling with Hammerspoon menus]]></description>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 UT</pubDate>
+    <guid>https://invariante.co/posts/2026-12-19-hammerspoon.html</guid>
+    <dc:creator>Miguel Vilá</dc:creator>
+</item>
+<item>
     <title>Montréal</title>
     <link>https://invariante.co/posts/2026-07-31-montreal.html</link>
     <description><![CDATA[Cool things I've noticed about Montréal]]></description>
@@ -40,14 +48,6 @@ decisiones técnicas: RFCs, ADRs, y propuestas técnicas, entre otros.
     <description><![CDATA[Should you stop investing if markets are expensive? A naive and simple approach]]></description>
     <pubDate>Tue, 08 Nov 2022 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2022-11-08-shiller.html</guid>
-    <dc:creator>Miguel Vilá</dc:creator>
-</item>
-<item>
-    <title>2021 en libros</title>
-    <link>https://invariante.co/posts/2022-01-01-libros-2021.html</link>
-    <description><![CDATA[Algo de lo que leí en 2021]]></description>
-    <pubDate>Sat, 01 Jan 2022 00:00:00 UT</pubDate>
-    <guid>https://invariante.co/posts/2022-01-01-libros-2021.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
 </item>
 

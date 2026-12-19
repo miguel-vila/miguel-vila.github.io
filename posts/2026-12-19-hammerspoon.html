@@ -1,0 +1,299 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<?xml version="1.0" encoding="UTF-8" ?>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta name="author" content="Miguel Vilá" />
+        <link href="../images/favicon.ico" rel="icon">
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta http-equiv="Cache-Control" content="max-age=86400, must-revalidate" />
+
+        
+        <meta property="og:title" content="From thought to screen in a few keystrokes with Hammerspoon" />
+        <meta property="twitter:title" content="From thought to screen in a few keystrokes with Hammerspoon" />
+        
+
+        
+        <meta name="description" content="How I replaced a lot of typing and scrolling with Hammerspoon menus" />
+        <meta property="og:description" content="How I replaced a lot of typing and scrolling with Hammerspoon menus" />
+        <meta property="twitter:description" content="How I replaced a lot of typing and scrolling with Hammerspoon menus" />
+        
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="invariante" />
+        <meta property="og:url" content="https://invariante.co/posts/2026-12-19-hammerspoon.html" />
+        <meta name="theme-color" content="#1a1818" />
+        <meta property="twitter:card" content="summary_large_image" />
+
+        
+        <meta property="og:image" content="https://invariante.co/images/prod-post-imgs/company-shortcut-menu-with-logo-og.jpg" />
+        <meta property="twitter:image" content="https://invariante.co/images/prod-post-imgs/company-shortcut-menu-with-logo-og.jpg" />
+        
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        
+        
+
+        <title>
+            
+                From thought to screen in a few keystrokes with Hammerspoon | invariante
+            
+        </title>
+        <script type="text/javascript">
+            // Choose the theme before the first paint: with this in scripts/main.js
+            // a dark-mode reader saw a white flash on every page load.
+            // scripts/main.js owns the toggle from here on.
+            (function () {
+                var saved = null;
+                try { saved = localStorage.getItem('theme'); } catch (e) {}
+                var dark = saved
+                    ? saved === 'dark'
+                    : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (dark) {
+                    document.documentElement.className += ' dark';
+                }
+            })();
+        </script>
+        <link rel="stylesheet" type="text/css" href="../css/markdown.css" />
+        <link rel="stylesheet" type="text/css" href="../css/syntax.css" />
+        <link rel="stylesheet" type="text/css" href="../assets/style.css" />
+        <link href="assets/css" rel="stylesheet" type="text/css">
+        <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville" rel="stylesheet" type="text/css">
+        <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML">
+        </script>
+        <link rel="stylesheet" href="../css/style.css">
+        
+        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+        
+        
+
+    </head>
+    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <body>
+    <header>
+        <h1>invariante</h1>
+        <div class="bottom__header">
+            <nav class="main__nav">
+                <a href="#" class="close__menu">
+                    <span></span>
+                    <span></span>
+                </a>
+                <li><a href="../">Home</a></li>
+                <li><a href="../archive.html">Blog</a></li>
+                <li><a href="../resume_EN.pdf">Resume</a></li>
+                <li><a href="../side-projects.html">Side Projects</a></li>
+                <li><a href="../feed.xml"><img src="../images/feed-icon.png" height="14px" width="14px" alt="rss-feed"></a></li>
+                <li class="spacer">|</li>
+                <li><a href="https://github.com/miguel-vila/">Github</a></li>
+                <li><a href="https://keybase.io/miguel">Keybase</a></li>
+                <li><a href="../pgp.txt">PGP</a></li>
+                <li><a href="https://www.goodreads.com/user/show/64099742-miguel-vil">Goodreads</a></li>
+            </nav>
+            <div class="bottom__right">
+                <div class="menu__mobile">
+                    <a href="#">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    </a>
+                </div>
+                <div class="dark__mode">
+                    <a href="#" aria-label="Toggle dark mode">
+                        <img src="../images/moon.png" alt class="theme__icon theme__icon--light">
+                        <img src="../images/sun.png" alt class="theme__icon theme__icon--dark">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="main__container">
+        
+            <div class="main_title">
+                <h2>From thought to screen in a few keystrokes with Hammerspoon</h2>
+            </div>
+        
+        <div id="content" class="inside">
+    <div class="info">
+        
+        Dec 19 2026
+        
+    </div>
+    <div class="info">
+        
+        <a class="tag__pill" href="../tags/productivity.html">productivity</a> <a class="tag__pill" href="../tags/hammerspoon.html">hammerspoon</a>
+        
+    </div>
+    <hr>
+    <p>Opening the DynamoDB console of one of our production AWS accounts used to take
+me about 31 seconds: a launcher, a bookmark, and a long list of accounts to
+scroll through. Now, using Hammerspoon, it takes about 9 seconds. Here are both
+ways, started at the same moment:</p>
+<div class="race">
+<p><video class="article-photo" data-label="By hand" data-finish="30.7" aria-label="Opening the DynamoDB console by hand: a launcher, a bookmark, a long list of AWS accounts to scroll through, and a search" src="../images/prod-post-imgs/aws-dynamodb-prod-playbackwl-manual.mp4" poster="../images/prod-post-imgs/aws-dynamodb-prod-playbackwl-manual-poster.jpg" autoplay loop muted playsinline controls></video>
+<video class="article-photo" data-label="With Hammerspoon" data-finish="9.4" aria-label="Opening the same DynamoDB console with a few keystrokes in a sequence of Hammerspoon menus" src="../images/prod-post-imgs/aws-dynamodb-prod-playbackwl-fast.mp4" poster="../images/prod-post-imgs/aws-dynamodb-prod-playbackwl-fast-poster.jpg" autoplay loop muted playsinline controls></video></p>
+</div>
+<div class="note">
+<p class="aside-header">
+<strong>Side note</strong> <span class="clickable">(Click!)</span>
+</p>
+<div class="note-content">
+<p>What are the grey boxes above? Just censoring sensitive stuff.</p>
+</div>
+</div>
+<p>Both recordings end on the same page, but the result is more immediate using
+Hammerspoon. This might look like a case of over-optimization, and surely it
+won’t get me the next promotion. But this has made my day-to-day work more
+seamless.</p>
+<h2 id="enter-hammerspoon">Enter Hammerspoon</h2>
+<p>I do this with <a href="https://www.hammerspoon.org/">Hammerspoon</a>, an automation tool
+for macOS that uses Lua as its scripting language. A small Brave extension helps,
+but it is not the subject of this post.</p>
+<p>I started to use it because I wanted to speed up recurring tasks like the one
+above, tasks that I do every day. For example:</p>
+<ul>
+<li>Logging in to a certain AWS account, for a particular environment.</li>
+<li>Looking at my team’s open PRs and opening one of them.</li>
+<li>Switching to an agent I was working with.</li>
+<li>Opening our Jira board, or my Google Calendar, or a lot of other URLs I consult every day.</li>
+<li>Opening one of my repos in VS Code.</li>
+<li>Opening/focusing on my terminal.</li>
+<li>Opening WhatsApp to message a particular person, or focusing Slack on a
+certain channel or person.</li>
+</ul>
+<p>There are ways to do some of these: <strong><code>cmd + tab</code></strong>, browser bookmarks, and
+others. But I want to avoid so many keystrokes and typing the same search terms
+repeatedly.</p>
+<p>I’ve been paying attention to the tasks I keep doing that cost me typing and
+intermediate context switches. I don’t want to <strong><code>cmd + tab</code></strong> to the browser,
+then focus on the address bar, and type a little bit until the URL I want is
+suggested. Instead, I want the right URL opened in a few keystrokes, and
+if it is already open, I want to <strong>focus</strong> on that tab instead of opening a new
+one. Essentially, I want to minimize the steps between thinking that I need to
+look at something and getting to it.</p>
+<h2 id="some-basics">Some basics</h2>
+<p>I started to grow my Hammerspoon setup with the help of Claude (and sometimes
+Codex, not that it really matters for something as simple as this). For the most
+part, I ask Claude/Codex for what I want, I test it, and that’s it.</p>
+<p>I use the chord <strong><code>ctrl + alt + cmd</code></strong>, which I call <strong><code>meh</code></strong>, so that is how I
+write it from here on. This chord is the entry point for most of my shortcuts.</p>
+<h2 id="the-right-aws-console-without-scrolling">The right AWS console, without scrolling</h2>
+<p>One of the first things I did was create a central menu for my job. I tap
+<strong><code>meh + x</code></strong> and that opens the following menu:</p>
+<p><img src="../images/prod-post-imgs/company-shortcut-menu.png" class="article-photo" alt="A Hammerspoon menu" srcset="../images/prod-post-imgs/company-shortcut-menu-480.jpg 480w, ../images/prod-post-imgs/company-shortcut-menu-960.jpg 960w, ../images/prod-post-imgs/company-shortcut-menu-1440.jpg 1440w, ../images/prod-post-imgs/company-shortcut-menu.png 1800w" sizes="(max-width: 1000px) 100vw, 940px"></p>
+<p>This menu stays open for 2 seconds, and the next letter I tap decides what happens
+next (e.g. <strong><code>g</code></strong> opens the GitHub Enterprise menu).</p>
+<p>At work, our AWS setup has separate accounts per environment and workload. So if I want to open, say, DynamoDB, for a particular workload and a
+particular environment, I first need to go to our login page, which looks like this:</p>
+<p><img src="../images/prod-post-imgs/aws-ui-console.png" class="article-photo" alt="An AWS login console for multiple accounts" srcset="../images/prod-post-imgs/aws-ui-console-480.jpg 480w, ../images/prod-post-imgs/aws-ui-console.png 600w" sizes="(max-width: 1000px) 100vw, 940px"></p>
+<p>Each section is a different AWS account for one workload and environment. For
+each account, you select a regular role or an elevated one. The details don’t
+matter much. What matters is that you must find the right entry on this page
+each time.</p>
+<p>The number of workloads is large, so finding the right entry and then the AWS
+service I want takes time. I created a sequence of Hammerspoon menus that does this, and a
+Brave extension that clicks the right entry on the login page. The <code>[a]ws</code>
+option (<strong><code>meh + x</code></strong>, then <strong><code>a</code></strong>) opens a sequence of selections that takes me from “I need to check
+something on DynamoDB on prod with the regular role” to the DynamoDB console in
+just a few seconds. That is the Hammerspoon recording at the top of this post. Here
+is a slower take that shows each option:</p>
+<p><video class="article-photo" aria-label="A sequence of Hammerspoon menus that opens DynamoDB in an AWS account" src="../images/prod-post-imgs/aws-dynamodb-playbackwl-prod.mp4" poster="../images/prod-post-imgs/aws-dynamodb-playbackwl-prod-poster.jpg" autoplay loop muted playsinline controls></video></p>
+<p>(<code>playback</code> and <code>playbackwl</code> are the workloads I currently work on, so the
+menu I created is already a filtered-down list.)</p>
+<h2 id="my-teams-prs-in-a-few-keystrokes">My team’s PRs, in a few keystrokes</h2>
+<p>As part of my work, I also check several things on our GitHub Enterprise, mostly
+PRs. To find one, I used to open the browser, go to the repo, with a bookmark if I
+had one, and then click on its pull requests. Now <strong><code>meh + x</code></strong>, then <strong><code>g</code></strong>,
+opens the following menu:</p>
+<p><img src="../images/prod-post-imgs/gh-selector.png" class="article-photo" alt="A Hammerspoon menu for GitHub Enterprise" srcset="../images/prod-post-imgs/gh-selector-480.jpg 480w, ../images/prod-post-imgs/gh-selector-960.jpg 960w, ../images/prod-post-imgs/gh-selector-1440.jpg 1440w, ../images/prod-post-imgs/gh-selector.png 1890w" sizes="(max-width: 1000px) 100vw, 940px"></p>
+<p>The most interesting entries here are the ones for PRs. Hammerspoon calls the
+GitHub CLI, so I can search for PRs and sort them in particular orders.
+For example, my team’s open PRs:</p>
+<p><video class="article-photo" aria-label="A Hammerspoon menu for my team's open PRs" src="../images/prod-post-imgs/ghe-team-pull-requests.mp4" poster="../images/prod-post-imgs/ghe-team-pull-requests-poster.jpg" autoplay loop muted playsinline controls></video></p>
+<p>They are sorted by whether I am an assigned reviewer, whether I have commented,
+age, etc.</p>
+<p>And when I select one of them, the browser opens it, or focuses its tab if it
+is already open.</p>
+<h2 id="jumping-to-one-of-my-agents">Jumping to one of my agents</h2>
+<p>It wouldn’t be a serious blog post in 2026 if I didn’t talk about AI.
+I’m using <a href="https://herdr.dev">Herdr</a>, an agent multiplexer for the terminal, to
+organize my agent sessions. To get to one of them, I used to <strong><code>cmd + tab</code></strong> to
+Herdr, press <strong><code>cmd + p</code></strong>, and pick the agent from there. So I reserved
+<strong><code>meh + [</code></strong> to open a menu that lists the active agents in Herdr, and displays
+info such as the harness and whether each one is waiting for my input, working,
+idle, or has unread output. I select one of them and Herdr opens, focused on
+that agent:</p>
+<p><video class="article-photo" aria-label="A Hammerspoon menu for Herdr" src="../images/prod-post-imgs/herdr-agent-chooser.mp4" poster="../images/prod-post-imgs/herdr-agent-chooser-poster.jpg" autoplay loop muted playsinline controls></video></p>
+<h2 id="simpler-shortcuts">Simpler shortcuts</h2>
+<p>The remaining examples are smaller, but I use them every day.</p>
+<h3 id="opening-or-focusing-urls-in-one-go">Opening or focusing URLs in one go</h3>
+<p>One of the easy tasks to speed up with Hammerspoon is opening/focusing on apps.
+I already have shortcuts that open a terminal and other apps, and Hammerspoon
+focuses an app if it is already open. But I wanted the same for browser tabs:
+focus on the tab if the URL is already open in the browser, otherwise open it in
+a new tab.</p>
+<p>For example, I set up <strong><code>meh + k</code></strong> to open my Google Calendar:</p>
+<p><video class="article-photo" aria-label="A shortcut that opens Google Calendar in a new browser tab" src="../images/prod-post-imgs/calendar-new-tab.mp4" poster="../images/prod-post-imgs/calendar-new-tab-poster.jpg" autoplay loop muted playsinline controls></video></p>
+<p>Firefox didn’t support inspecting its tabs to find one that is already open, so I ended
+up switching to Brave, and with the help of <code>osascript</code> I was able to get this
+behavior.</p>
+<p>Most of my shortcuts and menus that open a URL work this way, including the PR
+menu above.</p>
+<h3 id="opening-a-repo-in-vs-code">Opening a repo in VS Code</h3>
+<p>The usual ways to open a repo in VS Code start with finding its folder: in a
+terminal, in Finder, or in the list of recent folders. I reserved <strong><code>meh + c</code></strong>
+for this. It opens a menu of my repos, ranked by how many commits I made in
+each one recently. Each row shows the path, the number of commits in the last
+90 days, and the current branch. I type part of a name, press enter, and VS Code opens that
+folder:</p>
+<p><video class="article-photo" aria-label="A Hammerspoon menu that opens a repo in VS Code" src="../images/prod-post-imgs/meh-c-vscode-repo.mp4" poster="../images/prod-post-imgs/meh-c-vscode-repo-poster.jpg" autoplay loop muted playsinline controls></video></p>
+<p>If the repo has git worktrees, a second menu asks which one to open.</p>
+<h3 id="chatting-in-a-few-keystrokes">Chatting in a few keystrokes</h3>
+<p>To write to someone on Slack, I used to focus on Slack, press <strong><code>cmd + k</code></strong>, and
+type the name of the channel or person. Now I use <strong><code>meh + s</code></strong> from anywhere.
+It opens a menu with the channels and people I message most:</p>
+<p><video class="article-photo" aria-label="A Hammerspoon menu for Slack" src="../images/prod-post-imgs/meh-s-slack-channel.mp4" poster="../images/prod-post-imgs/meh-s-slack-channel-poster.jpg" autoplay loop muted playsinline controls></video></p>
+<p>Selecting one focuses Slack on that channel or person.</p>
+<p>Similarly, I reserved <strong><code>meh + ;</code></strong> for WhatsApp:</p>
+<p><video class="article-photo" aria-label="A Hammerspoon menu for WhatsApp" src="../images/prod-post-imgs/whatsapp-ma.mp4" poster="../images/prod-post-imgs/whatsapp-ma-poster.jpg" autoplay loop muted playsinline controls></video></p>
+<h2 id="conclusions">Conclusions</h2>
+<p>The whole point of this was to remove the intermediate steps that add friction
+when I want to switch context quickly. I’ve been using this setup for more than
+two months, refining and extending it. It connects my intentions to actions more
+directly and quickly than <strong><code>cmd + tab</code></strong> and the pointer do. If you want to set
+up something similar, it’s very easy with the help of Claude or your favorite
+assistant.</p>
+    
+    <details class="ai-disclosure" id="ai-assistance" open>
+        <summary>How AI was used in this post</summary>
+        <p>This post used AI to improve its grammar and readability. I used some custom
+   skills to record some of the GIFs and then censor them.</p>
+    </details>
+    
+</div>
+
+<hr>
+<div class="inside">
+    <div id="disqus_thread"></div>
+    <script>
+        var disqus_config = function () {
+        this.page.url = "http://miguel-vila.github.io/posts/2026-12-19-hammerspoon.html";
+        this.page.identifier = "posts/2026-12-19-hammerspoon.md".replace('posts/','').replace('.md',''); 
+        };
+        (function() { // DON'T EDIT BELOW THIS LINE
+        var d = document, s = d.createElement('script');
+
+        s.src = '//miguel-vila.disqus.com/embed.js';
+
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+        })();
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a></noscript>
+</div>
+
+    </div>
+    
+    <script type="text/javascript" src="../scripts/main.js"></script>
+    </body>
+</html>
