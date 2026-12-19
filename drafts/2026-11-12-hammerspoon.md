@@ -156,11 +156,7 @@ For example, I set up **`meh + k`** to open my Google Calendar:
 
 Firefox didn't support inspecting its tabs to find one that is already open, so I ended
 up switching to Brave, and with the help of `osascript` I was able to get this
-behavior. Here the calendar is already open in a tab, but I am looking at a
-different tab and then hide the browser. The same shortcut brings the browser
-back, focused on the calendar tab, and the list of tabs stays the same:
-
-<img src="/images/prod-post-imgs/calendar-existing-tab.gif" class="article-photo" alt="The same shortcut focuses the browser tab where Google Calendar is already open">
+behavior.
 
 Most of my shortcuts and menus that open a URL work this way, including the PR
 menu above.
