@@ -43,8 +43,8 @@ above, tasks that I do every day. For example:
 - Logging into a certain AWS account, for a particular environment.
 - Looking at my team's open PRs and opening one of them.
 - Switching to an agent I was working with.
-- Opening one of my repos in VS Code.
 - Opening our Jira board, or my Google calendar, or a lot of other URLs I consult every day.
+- Opening one of my repos in VS Code.
 - Opening/focusing on my terminal.
 - Opening WhatsApp to message a particular person, or focusing Slack on a
   certain channel or person.
@@ -103,28 +103,6 @@ is a slower take that shows each option:
 (`playback` and `playbackwl` are the workloads I currently work on, so the
 menu I created is already a filtered-down list.)
 
-## Opening or focusing URLs in one go
-
-One of the easy tasks to speed up with Hammerspoon is opening/focusing on apps.
-I already have shortcuts that open a terminal and other apps, and Hammerspoon
-focuses an app if it is already open. But I wanted the same for browser tabs:
-focus on the tab if it's already opened in the browser, otherwise open a new tab
-with it.
-
-For example, I set up **`meh + k`** to open my Google Calendar:
-
-<img src="/images/prod-post-imgs/calendar-new-tab.gif" class="article-photo" alt="A shortcut that opens Google Calendar in a new browser tab">
-
-Firefox didn't support inspecting the tabs to focus if already open, so I ended
-up switching to Brave, and with the help of `osascript` I was able to get this
-behavior. Here the calendar is already open in a tab, but I am looking at a
-different tab and then hide the browser. The same shortcut brings the browser
-back, focused on the calendar tab, and the list of tabs stays the same:
-
-<img src="/images/prod-post-imgs/calendar-existing-tab.gif" class="article-photo" alt="The same shortcut focuses the browser tab where Google Calendar is already open">
-
-Most of the shortcuts and menus that follow open their URLs this way.
-
 ## My team's PRs, sorted by what needs me
 
 As part of my work, I also check several things on our GitHub Enterprise, mostly
@@ -146,33 +124,6 @@ age, etc.
 And when I select one of them, the browser opens it, or focuses its tab if it
 is already open.
 
-## Chatting in a few keystrokes
-
-To write to someone on Slack, I would focus on Slack, press **`cmd + k`**, and
-type the name of the channel or person. Now I use **`meh + s`** from anywhere.
-It opens a menu with the channels and people I message most:
-
-<img src="/images/prod-post-imgs/meh-s-slack-channel.gif" class="article-photo" alt="A Hammerspoon menu for Slack">
-
-Selecting one focuses Slack on that channel or person.
-
-Similarly, I reserved **`meh + ;`** for WhatsApp:
-
-<img src="/images/prod-post-imgs/whatsapp-ma.gif" class="article-photo" alt="A Hammerspoon menu for WhatsApp">
-
-## Opening a repo in VS Code
-
-The usual ways to open a repo in VS Code start with finding its folder: in a
-terminal, in Finder, or in the list of recent folders. I reserved **`meh + c`**
-for this. It opens a menu of my repos, ranked by how many commits I made in
-each one recently. Each row shows the path, the commits of the last 90 days and
-the current branch. I type part of a name, press enter, and VS Code opens that
-folder:
-
-<img src="/images/prod-post-imgs/meh-c-vscode-repo.gif" class="article-photo" alt="A Hammerspoon menu that opens a repo in VS Code">
-
-If the repo has git worktrees, a second menu asks which one to open.
-
 ## Jumping to the agent that needs me
 
 It wouldn't be a serious blog post in 2026 if I didn't talk about AI.
@@ -185,6 +136,60 @@ idle, or has unread output. I select one of them and it opens Herdr focused on
 it:
 
 <img src="/images/prod-post-imgs/herdr-agent-chooser.gif" class="article-photo" alt="A Hammerspoon menu for Herdr">
+
+## Simpler shortcuts
+
+The remaining examples are smaller, but I use them every day.
+
+### Opening or focusing URLs in one go
+
+One of the easy tasks to speed up with Hammerspoon is opening/focusing on apps.
+I already have shortcuts that open a terminal and other apps, and Hammerspoon
+focuses an app if it is already open. But I wanted the same for browser tabs:
+focus on the tab if it's already opened in the browser, otherwise open a new tab
+with it.
+
+For example, I set up **`meh + k`** to open my Google Calendar:
+
+<img src="/images/prod-post-imgs/calendar-new-tab.gif" class="article-photo" alt="A shortcut that opens Google Calendar in a new browser tab">
+
+Firefox didn't support inspecting the tabs to focus if already open, so I ended
+up switching to Brave, and with the help of `osascript` I was able to get this
+behavior. Here the calendar is already open in a tab, but I am looking at a
+different tab and then hide the browser. The same shortcut brings the browser
+back, focused on the calendar tab, and the list of tabs stays the same:
+
+<img src="/images/prod-post-imgs/calendar-existing-tab.gif" class="article-photo" alt="The same shortcut focuses the browser tab where Google Calendar is already open">
+
+Most of my shortcuts and menus that open a URL work this way, including the PR
+menu above.
+
+### Opening a repo in VS Code
+
+The usual ways to open a repo in VS Code start with finding its folder: in a
+terminal, in Finder, or in the list of recent folders. I reserved **`meh + c`**
+for this. It opens a menu of my repos, ranked by how many commits I made in
+each one recently. Each row shows the path, the commits of the last 90 days and
+the current branch. I type part of a name, press enter, and VS Code opens that
+folder:
+
+<img src="/images/prod-post-imgs/meh-c-vscode-repo.gif" class="article-photo" alt="A Hammerspoon menu that opens a repo in VS Code">
+
+If the repo has git worktrees, a second menu asks which one to open.
+
+### Chatting in a few keystrokes
+
+To write to someone on Slack, I would focus on Slack, press **`cmd + k`**, and
+type the name of the channel or person. Now I use **`meh + s`** from anywhere.
+It opens a menu with the channels and people I message most:
+
+<img src="/images/prod-post-imgs/meh-s-slack-channel.gif" class="article-photo" alt="A Hammerspoon menu for Slack">
+
+Selecting one focuses Slack on that channel or person.
+
+Similarly, I reserved **`meh + ;`** for WhatsApp:
+
+<img src="/images/prod-post-imgs/whatsapp-ma.gif" class="article-photo" alt="A Hammerspoon menu for WhatsApp">
 
 ## Conclusions
 
