@@ -92,9 +92,9 @@ matter much. What matters is that you must find the right entry on this page
 each time.
 
 The number of workloads is large, so finding the right entry and then the AWS
-service I want takes time. I created a sequence of menus that does this, and a
+service I want takes time. I created a sequence of Hammerspoon menus that does this, and a
 Brave extension that clicks the right entry on the login page. The `[a]ws`
-option opens a sequence of selections that takes me from "I need to check
+option (**`meh + x + a`**) opens a sequence of selections that takes me from "I need to check
 something on DynamoDB on prod with the regular role" to the DynamoDB console in
 just a few seconds. That is the Hammerspoon recording at the top of this post. Here
 is a slower take that shows each option:
@@ -104,7 +104,7 @@ is a slower take that shows each option:
 (`playback` and `playbackwl` are the workloads I currently work on, so the
 menu I created is already a filtered-down list.)
 
-## My team's PRs, sorted by what needs me
+## My team's PRs, in a few keystrokes
 
 As part of my work, I also check several things on our GitHub Enterprise, mostly
 PRs. To find one, I would open the browser, go to the repo, with a bookmark if I
@@ -125,7 +125,7 @@ age, etc.
 And when I select one of them, the browser opens it, or focuses its tab if it
 is already open.
 
-## Jumping to the agent that needs me
+## Jumping to one of my agents
 
 It wouldn't be a serious blog post in 2026 if I didn't talk about AI.
 I'm using [Herdr](https://herdr.dev), an agent multiplexer for the terminal, to
