@@ -41,6 +41,8 @@ loads these, in order:
 - A build leaves the drafts out unless it is run with `DRAFTS=1`. The site is
   published from a build without them, so a draft can show what is not fit to
   publish yet.
+- `build-scripts/publish-draft.sh drafts/<file>` turns a draft into a post dated
+  today, and pushes it.
 - An image is published only when something in the build names its path: content,
   a template, a stylesheet, a script. So the images that only a draft uses are
   published when the draft becomes a post, and an image that nothing names stays in
