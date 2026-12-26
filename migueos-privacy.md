@@ -1,11 +1,11 @@
 ---
 title: Privacy Policy
-description: The privacy policy of Side projects dashboard, a personal app.
+description: The privacy policy of MigueOS, a personal app.
 ---
 
 Effective date: 2026-12-20
 
-This policy is for **Side projects dashboard**, an app that Miguel Vilá González
+This policy is for **MigueOS**, an app that Miguel Vilá González
 runs on his own computer.
 
 ### Who can use the app

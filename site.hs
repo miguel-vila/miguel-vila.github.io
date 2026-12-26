@@ -324,7 +324,7 @@ copyQuality = 82
 pages :: [Identifier]
 pages =
     [ "gifts-guide.md", "side-projects.md", "vo2-max-dashboard-privacy.md"
-    , "side-projects-dashboard-privacy.md" ]
+    , "migueos-privacy.md" ]
 
 -- Everything whose body can embed an image.
 contentPattern :: Drafts -> Pattern
