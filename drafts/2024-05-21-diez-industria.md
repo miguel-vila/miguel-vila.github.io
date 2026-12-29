@@ -79,26 +79,6 @@ debemos usar y qué implicaría conectar nuestro sistema con ese producto?
 En otras palabras: no le hagan _handwave_ a problemas técnicos,
 [sean específicos](https://www.lesswrong.com/posts/NgtYDP3ZtLJaM248W/sotw-be-specific).
 
-## Tener la carne en el asador
-
-Creo que nunca he trabajado en un sitio donde haya arquitectos. Es decir,
-personas cuyo único trabajo es diseñar sistemas para que _otros_ los implementen.
-Lo que he visto en cambio, es que si tu lo propones, tu lo implementas, mantienes
-y operas (esto último ha cambiado un poco con las últimas tendencias de la
-industria pero no voy a desviarme). Tal vez no en su totalidad, pero diseñar
-algo usualmente ha implicado estar involucrado en su ejecución.
-
-El punto es que la mejor forma de construir sistemas es alinear incentivos:
-¿quieres que los sistemas de la empresa respondan bien ante fallas? entonces haz
-que los que los diseñen sean los mismos que tengan que responder por esas fallas.
-¿Quieres que tu sistema sea mantenible desde el comienzo? una vez más: los que
-lo crean son los mismos que lo mantienen. Y un largo etc.. Esta actitud o
-estrategia se llama tener carne en el asador, o en inglés ["skin in the game"](https://en.wikipedia.org/wiki/Skin_in_the_game_(phrase))
-
-Este punto está muy relacionado con el anterior. ¿Quieres que un ingeniero sea
-específico en su diseño de soluciones? Para obligarlo a ser específico recuérdale
-que no es un simple ejercicio de diseño sino que ellos van a tener que implementarlo.
-
 ## Resolver problemas "simples" de la mejor forma
 
 Algo que suelo escuchar de muchos ingenieros describiendo lo que hacen (sobre
@@ -122,8 +102,8 @@ etc...
 
 El típico ejemplo de subestimar problemas es ese que produce sistemas con un
 [modelo de dominio anémico](https://martinfowler.com/bliki/AnemicDomainModel.html).
-Por ejemplo un CRUD cuando un API semánticamente significativo habría sido lo
-adecuado.
+Por ejemplo, desarrollar un CRUD cuando un API semánticamente significativo
+habría sido lo adecuado.
 
 Entonces, la próxima vez que les den un problema sencillo, pregúntense ¿Cuál es
 la mejor forma de resolverlo? ¿Si es tan sencillo, estamos simplificándolo o
@@ -152,30 +132,32 @@ parte del trabajo y menospreciarla. Tener un flujo de trabajo eficiente te da ma
 tiempo para trabajar en los problemas mas carnudos, y va a seguir ahorrándote tiempo
 seas un _junior_ o un _engineering manager_.
 
-<!-- ## El ego es el enemigo
+## Tener la carne en el asador
 
-Viniendo de trabajar en Colombia con ciertos estándares, a trabajar en empresas
-con mayores recursos y con otro tipo de selección de personal, tuve que
-acostumbrarme a recibir _feedback_ de otra forma. Siendo colombiano, me he dado
-cuenta que no solemos decir ciertas cosas de
-frente. Y la razón es que tememos el hecho de que la otra persona se lo tome
-personal. Trabajando con europeos me di cuenta que no es sostenible asociar el
-ego de uno con el trabajo. ¿Abres un _pull request_? Espera recibir comentarios.
-¿Tu propuesta técnica recibió mas críticas de las que esperabas? Recuerda que no
-se trata de ti sino del proyecto, y así.
+Creo que nunca he trabajado en un sitio donde haya arquitectos puros. Es decir,
+personas cuyo único trabajo es diseñar sistemas para que _otros_ los implementen.
+Lo que he visto en cambio, es que si tu lo propones, tu lo implementas, mantienes
+y operas (esto último ha cambiado un poco con las últimas tendencias de la
+industria pero no voy a desviarme). Tal vez no en su totalidad, pero diseñar
+algo usualmente ha implicado estar involucrado en su ejecución.
 
-## Este es un trabajo social
+El punto es que la mejor forma de construir sistemas es alinear incentivos:
+¿quieres que los sistemas de la empresa respondan bien ante fallas? entonces haz
+que los que los diseñen sean los mismos que tengan que responder por esas fallas.
+¿Quieres que tu sistema sea mantenible desde el comienzo? una vez más: los que
+lo crean son los mismos que lo mantienen. Y un largo etc.. Esta actitud o
+estrategia se llama tener carne en el asador, o en inglés ["skin in the game"](https://en.wikipedia.org/wiki/Skin_in_the_game_(phrase))
 
-Esto se me hace que se da a todo nivel. No importa si eres un ingeniero junior
-o un _engineering manager_. Este trabajo tiene un componente social bastante
-importante. No nos están pagando por escribir código y resolver _tickets_ de
-Jira, y gran parte del valor que entregamos es determinado por la forma en la
-que nos relacionamos con los demás.
+Este punto está muy relacionado con el anterior. ¿Quieres que un ingeniero sea
+específico en su diseño de soluciones? Para obligarlo a ser específico recuérdale
+que no es un simple ejercicio de diseño sino que ellos van a tener que implementarlo.
 
-A "bajo nivel" es obvio que necesitas llevarte bien con tus compañeros, y no me
-refiero a ser mejores amigos o algo por el estilo. Pero a "alto nivel" (i.e.
-entre equipos) también es necesario: será frecuente que tu equipo tenga que
-colaborar con otros, por lo tanto ahí también vale la pena tener buenas
-relaciones. En mi experiencia, una actitud de servicio y colaboración son clave
-cuando uno quiere sacar un proyecto adelante con otros equipos.
- -->
+¿Saben por qué Bancolombia tiene una disponibilidad tan irregular? Probablemente
+nadie en liderazgo de tecnología hace parte de la rotación de guardias.
+
+## Lo que sigue
+
+Mucho de lo que escribí acá fue a inicios de 2024. Sigo creyendo en la mayoría de
+estos puntos, pero sería terco pensar que la IA no ha cambiado nuestro trabajo
+para siempre. Tal vez el punto de "detalles técnicos" es el que probablemente va a
+evolucionar mas en los próximos años.
