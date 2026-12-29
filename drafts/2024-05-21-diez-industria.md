@@ -21,7 +21,7 @@ riesgo. Un ejemplo:
 * La empresa B establece que cada equipo elige cuando desplegar según como le
   convenga.
 
-¿Cuál empresa piensan que va a tener más errores en producción? Esto será obvio
+¿Cuál empresa piensan que va a hacer algo mas arriesgado? Esto será obvio
 para cualquier persona que haya estado en esta industria por algún tiempo pero
 no lo era para mí: La empresa B va a encontrar errores más rápido. Al desplegar
 con mayor frecuencia, menos errores se van a acumular y la retroalimentación
@@ -35,7 +35,15 @@ seguras (como esa de desplegar solo en ciertos días), pero que reflejan una
 aversión al riesgo que puede ser contraproducente a largo plazo.
 
 Esto también aplica a otras cosas como el mismo flujo de un proyecto. Hacer
-_"front loading"_ de las partes mas riesgosas de un proyecto es buena idea.
+_"front loading"_ de las partes mas riesgosas de un proyecto es buena idea. Por
+ejemplo, una migración de datos con dos posibles acercamientos:
+
+1. Un _scan_ y un _switch_ de los lectores en un solo paso.
+2. Introducir una migración _on-demand_ por _request_.
+
+Una vez más, el acercamiento que nos permite sacar a la luz problemas más
+rápidamente es el mejor: Si introducimos una migración _on-demand_ podemos empezar
+a migrar los lectores poco a poco y monitorear problemas incrementalmente.
 
 ## ¡El trabajo son detalles técnicos!
 
@@ -155,9 +163,20 @@ que no es un simple ejercicio de diseño sino que ellos van a tener que implemen
 ¿Saben por qué Bancolombia tiene una disponibilidad tan irregular? Probablemente
 nadie en liderazgo de tecnología hace parte de la rotación de guardias.
 
-## Lo que sigue
+## El fin, decisiones y consecuencias
 
-Mucho de lo que escribí acá fue a inicios de 2024. Sigo creyendo en la mayoría de
-estos puntos, pero sería terco pensar que la IA no ha cambiado nuestro trabajo
-para siempre. Tal vez el punto de "detalles técnicos" es el que probablemente va a
-evolucionar mas en los próximos años.
+Las anteriores lecciones comparten un tema: **reducir la distancia entre una
+decisión y sus consecuencias**. Esto sigue siendo verdad, incluso cuando los detalles técnicos
+pueden ser parcialmente delegados a una IA. Empecé a escribir este post hace mas
+de dos años, cuando el desarrollo asistido con IA apenas estaba empezando, pero
+creo que estos principios siguen importando.
+
+Hay dos hilos en común en estas lecciones:
+
+- *"Front-loading"*: Hacer trabajo inicial que es arriesgado (e.g. no ir lento)
+  o engorroso (tener un buen setup inicial) o riguroso (resolver esos problemas simples en detalle).
+- Alinear incentivos: para que la gente tome mejores decisiones, hacerlos partícipes
+  de las consecuencias de esas decisiones.
+
+Así que, ante la próxima decisión que tengas que tomar, pregúntate: ¿qué consecuencias
+estoy posponiendo? ¿Qué consecuencias puedo adelantar? ¿Es una buena decisión si una mala consecuencia no me afectaría?
