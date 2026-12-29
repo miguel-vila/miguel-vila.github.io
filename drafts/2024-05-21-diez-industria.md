@@ -28,22 +28,27 @@ con mayor frecuencia, menos errores se van a acumular y la retroalimentación
 será mas rápida. Mientras mas pequeño sea un _release_ menor será la probabilidad de que
 tenga un _bug_. Un _release_ que acumula muchos cambios por otra parte, puede
 contener muchos _bugs_ en potencia, y a la hora de _"debuggear"_ algo, lo mejor
-es tener un espacio reducido de busqueda.
+es tener un espacio reducido de búsqueda.
 
-Esto también aplica a otras cosas como el mismo flujo de un proyecto. Hacer
-_"front loading"_ de las partes mas riesgosas de un proyecto es buena idea. Por
-ejemplo, una migración de datos con dos posibles acercamientos:
+Esto también aplica a otras cosas como el acercamiento técnico a un problema.
+Por ejemplo, una migración de datos con dos posibles acercamientos:
 
-1. Un _scan_ y un _switch_ de los lectores en un solo paso.
-2. Introducir una migración _on-demand_ por _request_.
+1. Una migración en un solo paso: produciendo los nuevos datos y migrando todos
+   los consumidores de los datos en un solo paso.
+2. Una migración en demanda incremental: empezamos a migrar datos desde el día
+   cero, haciendo que los consumidores de los datos migren los datos al consultarlos.
 
-Una vez más, el acercamiento que nos permite sacar a la luz problemas más
-rápidamente es el mejor: Si introducimos una migración _on-demand_ podemos empezar
-a migrar los lectores poco a poco y monitorear problemas incrementalmente.
+La primera solución puede ser más segura en apariencia, porque no afecta a los
+consumidores de los datos desde el principio. Estamos siendo cuidadosos
+en un solo paso. Pero el costo es similar al del anterior ejemplo: todos los
+problemas aparecen de un solo golpe. El acercamiento que nos permite sacar a la
+luz problemas más rápidamente es el mejor: Si introducimos una migración
+incremental y en demanda podemos detectar problemas mas rápidamente. Podemos
+seleccionar grupos de consumidores que queremos migrar primero, y eso nos permite
+detectar problemas poco a poco.
 
-El punto general es que h ay prácticas que tienen la apariencia de ser más
-seguras (como esa de desplegar solo en ciertos días), pero que reflejan una
-aversión al riesgo que puede ser contraproducente a largo plazo.
+El punto general es que hay prácticas que tienen la apariencia de ser más
+seguras, pero que reflejan una aversión al riesgo que acumula posibles problemas.
 
 ## ¡El trabajo son detalles técnicos!
 
@@ -163,20 +168,27 @@ que no es un simple ejercicio de diseño sino que ellos van a tener que implemen
 ¿Saben por qué Bancolombia tiene una disponibilidad tan irregular? Probablemente
 nadie en liderazgo de tecnología hace parte de la rotación de guardias.
 
-## El fin, decisiones y consecuencias
+## Conclusión: decisiones y consecuencias
 
 Las anteriores lecciones comparten un tema: **reducir la distancia entre una
 decisión y sus consecuencias**. Esto sigue siendo verdad, incluso cuando los detalles técnicos
-pueden ser parcialmente delegados a una IA. Empecé a escribir este post hace mas
-de dos años, cuando el desarrollo asistido con IA apenas estaba empezando, pero
-creo que estos principios siguen importando.
+pueden ser parcialmente delegados a una IA.
 
-Hay dos formas de acercar las decisiones con sus consecuencias:
+Empecé a escribir este post hace mas de dos años, cuando el desarrollo asistido
+con IA apenas estaba empezando, pero creo que estos principios siguen importando.
+Siguen siendo ciertos por que nuestro trabajo sigue implicando consecuencias de
+decisiones técnicas, y seguimos siendo responsables por esas consecuencias. Esto,
+sin importar que podamos ejecutar (y decidir) mas rápidamente gracias a la IA.
 
-- *"Front-loading"*: Acercar la decisión con su consecuencia _en el tiempo_. Hacer trabajo inicial que es arriesgado (e.g. no ir lento) o engorroso (tener un buen setup inicial) o riguroso (resolver esos problemas simples en detalle).
+Estas lecciones acercan las decisiones con sus consecuencias, y hay dos formas
+de hacer esto:
+
+- *"Front-loading"*: Acercar la decisión con su consecuencia _en el tiempo_.
+  Esto se logra cuando hacemos primeramente el trabajo que es arriesgado (e.g. no ir lento) o engorroso (tener un buen setup inicial) o riguroso (resolver esos problemas simples en detalle).
 - Alinear incentivos: Acercar la decisión con su consecuencia _en las personas_.
   Para que la gente tome mejores decisiones, podemos hacerlos partícipes
   de las consecuencias de esas decisiones.
 
-Así que, ante la próxima decisión que tengas que tomar, pregúntate: ¿qué consecuencias
-estoy posponiendo? ¿Qué consecuencias puedo adelantar? ¿Tomaría la misma decisión si las consecuencias me tocaran a mí?
+Así que, ante la próxima decisión que tengas que tomar, pregúntate: ¿qué
+consecuencias estoy posponiendo? ¿Qué consecuencias puedo adelantar? ¿Tomaría la
+misma decisión si las consecuencias me tocaran a mí?
