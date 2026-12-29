@@ -21,7 +21,7 @@ riesgo. Un ejemplo:
 * La empresa B establece que cada equipo elige cuando desplegar según como le
   convenga.
 
-¿Cuál empresa piensan que va a hacer algo mas arriesgado? Esto será obvio
+¿Cuál empresa está siendo mas cuidadosa en la práctica? Esto será obvio
 para cualquier persona que haya estado en esta industria por algún tiempo pero
 no lo era para mí: La empresa B va a encontrar errores más rápido. Al desplegar
 con mayor frecuencia, menos errores se van a acumular y la retroalimentación
@@ -29,10 +29,6 @@ será mas rápida. Mientras mas pequeño sea un _release_ menor será la probabi
 tenga un _bug_. Un _release_ que acumula muchos cambios por otra parte, puede
 contener muchos _bugs_ en potencia, y a la hora de _"debuggear"_ algo, lo mejor
 es tener un espacio reducido de busqueda.
-
-El punto mas general es que hay prácticas que tienen la apariencia de ser más
-seguras (como esa de desplegar solo en ciertos días), pero que reflejan una
-aversión al riesgo que puede ser contraproducente a largo plazo.
 
 Esto también aplica a otras cosas como el mismo flujo de un proyecto. Hacer
 _"front loading"_ de las partes mas riesgosas de un proyecto es buena idea. Por
@@ -44,6 +40,10 @@ ejemplo, una migración de datos con dos posibles acercamientos:
 Una vez más, el acercamiento que nos permite sacar a la luz problemas más
 rápidamente es el mejor: Si introducimos una migración _on-demand_ podemos empezar
 a migrar los lectores poco a poco y monitorear problemas incrementalmente.
+
+El punto general es que h ay prácticas que tienen la apariencia de ser más
+seguras (como esa de desplegar solo en ciertos días), pero que reflejan una
+aversión al riesgo que puede ser contraproducente a largo plazo.
 
 ## ¡El trabajo son detalles técnicos!
 
@@ -113,7 +113,7 @@ El típico ejemplo de subestimar problemas es ese que produce sistemas con un
 Por ejemplo, desarrollar un CRUD cuando un API semánticamente significativo
 habría sido lo adecuado.
 
-Entonces, la próxima vez que les den un problema sencillo, pregúntense ¿Cuál es
+Entonces, la próxima vez que les den un problema sencillo, pregúntate ¿Cuál es
 la mejor forma de resolverlo? ¿Si es tan sencillo, estamos simplificándolo o
 subestimando las complejidades? ¿Como podemos evitar el _boilerplate_
 , el trabajo simplón y reemplazarlos por algo más inteligente?
@@ -171,12 +171,12 @@ pueden ser parcialmente delegados a una IA. Empecé a escribir este post hace ma
 de dos años, cuando el desarrollo asistido con IA apenas estaba empezando, pero
 creo que estos principios siguen importando.
 
-Hay dos hilos en común en estas lecciones:
+Hay dos formas de acercar las decisiones con sus consecuencias:
 
-- *"Front-loading"*: Hacer trabajo inicial que es arriesgado (e.g. no ir lento)
-  o engorroso (tener un buen setup inicial) o riguroso (resolver esos problemas simples en detalle).
-- Alinear incentivos: para que la gente tome mejores decisiones, hacerlos partícipes
+- *"Front-loading"*: Acercar la decisión con su consecuencia _en el tiempo_. Hacer trabajo inicial que es arriesgado (e.g. no ir lento) o engorroso (tener un buen setup inicial) o riguroso (resolver esos problemas simples en detalle).
+- Alinear incentivos: Acercar la decisión con su consecuencia _en las personas_.
+  Para que la gente tome mejores decisiones, podemos hacerlos partícipes
   de las consecuencias de esas decisiones.
 
 Así que, ante la próxima decisión que tengas que tomar, pregúntate: ¿qué consecuencias
-estoy posponiendo? ¿Qué consecuencias puedo adelantar? ¿Es una buena decisión si una mala consecuencia no me afectaría?
+estoy posponiendo? ¿Qué consecuencias puedo adelantar? ¿Tomaría la misma decisión si las consecuencias me tocaran a mí?
