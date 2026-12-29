@@ -1,13 +1,13 @@
 ---
-title: Diez años en la industria
-description: Algo de lo que he aprendido después de diez años en la industria
+title: Doce años en la industria
+description: Algo de lo que he aprendido después de doce años en la industria
 tags: software engineering, career development
 include_plotly: false
 ---
 
-Llevo poco más de 10 años en la industria del desarrollo de software, y a forma
-de conmemoración voy listar algunas lecciones que he tenido y que me han
-cambiado la perspectiva sobre lo que hacemos.
+Llevo alrededor de 12 años en la industria del desarrollo de software. Estas son
+algunas lecciones que he aprendido y que me han cambiado la perspectiva sobre
+lo que hacemos.
 
 Sin más:
 
@@ -27,19 +27,19 @@ no lo era para mí: La empresa B va a encontrar errores más rápido. Al despleg
 con mayor frecuencia, menos errores se van a acumular y la retroalimentación
 será mas rápida. Mientras mas pequeño sea un _release_ menor será la probabilidad de que
 tenga un _bug_. Un _release_ que acumula muchos cambios por otra parte, puede
-contener muchos _bugs_ en potencia, y a la hora de "debuggear" algo no quieres
-revisar muchos cambios.
+contener muchos _bugs_ en potencia, y a la hora de _"debuggear"_ algo, lo mejor
+es tener un espacio reducido de busqueda.
 
 El punto mas general es que hay prácticas que tienen la apariencia de ser más
 seguras (como esa de desplegar solo en ciertos días), pero que reflejan una
 aversión al riesgo que puede ser contraproducente a largo plazo.
 
-Esto también aplica a otras cosas como el mismo flujo de un proyecto.
-TODO poner ejemplo
+Esto también aplica a otras cosas como el mismo flujo de un proyecto. Hacer
+_"front loading"_ de las partes mas riesgosas de un proyecto es buena idea.
 
 ## ¡El trabajo son detalles técnicos!
 
-Una frase que escuchaba en Colombia, y que seguro yo también pronuncié, era "eso
+Una frase que escuchaba en Colombia, y que seguro también pronuncié, era "eso
 es un detalle técnico" para referirse a que cierto detalle no necesita
 discutirse en tal reunión por que es un detalle de implementación. Y no sé si la
 cosa es que en Colombia la gente se acostumbra a hablar mierda (o
@@ -114,7 +114,7 @@ Uno podría pensar, ¿donde está la complejidad en esto? Y en efecto sabíamos 
 iba a ser simple, pero eso no evitó que el equipo decidiera poner la barra de
 calidad lo más alto que pudiéramos, haciendo uso de las mejores prácticas que
 conociéramos y siendo lo más exhaustivos en el _testeo_. Hicimos pruebas unitarias
-exhaustivas, pruebas de integración con un entorno en docker-compose, y pruebas
+exhaustivas, pruebas de integración, y pruebas
 e2e sobre los ambientes desplegados (y terminamos aprendiendo en qué punto esto
 era demasiado y en qué partes era necesario). Hicimos despliegues con _zero downtime_,
 establecimos políticas de escalamiento y las probamos con pruebas de rendimiento,
@@ -126,7 +126,7 @@ Por ejemplo un CRUD cuando un API semánticamente significativo habría sido lo
 adecuado.
 
 Entonces, la próxima vez que les den un problema sencillo, pregúntense ¿Cuál es
-la mejor forma de resolverlo? ¿Si es tan sencillo, estamos simplificándolo o 
+la mejor forma de resolverlo? ¿Si es tan sencillo, estamos simplificándolo o
 subestimando las complejidades? ¿Como podemos evitar el _boilerplate_
 , el trabajo simplón y reemplazarlos por algo más inteligente?
 
@@ -137,7 +137,6 @@ qué terminal, etc.. son lo primero en lo que pensamos para ser más productivos
 
 Cosas como:
 
-* ¿El IDE que usas te permite trabajar de forma fluida y lo sabes manejar?
 * ¿Conoces atajos de teclado que te permiten ahorrar tiempo?
 * ¿Usas `curl` o usas algo más elaborado como httpie?
 * ¿Tienes automatizadas tareas recurrentes en tu trabajo con _scripts_?
@@ -146,11 +145,11 @@ Hacer este tipo de cosas de forma eficiente es importante cuando eres un contrib
 individual dentro de tu equipo. Pero a medida que atacas problemas más grandes, te tienes que concentrar en otras
 prioridades de mayor abstracción. Y al hacer eso, puedes terminar descuidando
 esa parte del "oficio", que si bien no pensamos es importante, si nos puede
-seguir ahorrando tiempo y haciéndonos más efectivos. 
+seguir ahorrando tiempo y haciéndonos más efectivos.
 
 El punto es que no hay que descuidar esta
 parte del trabajo y menospreciarla. Tener un flujo de trabajo eficiente te da mas
-tiempo para trabajar en los problemas mas carnudos, y va a seguir ahorrandote tiempo
+tiempo para trabajar en los problemas mas carnudos, y va a seguir ahorrándote tiempo
 seas un _junior_ o un _engineering manager_.
 
 <!-- ## El ego es el enemigo
