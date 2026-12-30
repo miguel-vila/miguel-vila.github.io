@@ -649,15 +649,21 @@
     },
     "title": "Two-phase commit protocol"
   },
+  "https://en.wikipedia.org/wiki/VO2_max": {
+    "description": "V̇O2 max (also maximal oxygen consumption, maximal oxygen uptake or maximal aerobic capacity) is the maximum rate of oxygen consumption attainable during physical exertion. The name is derived from three abbreviations: \"V̇\" for volume (the dot over the V indicates \"per unit of …",
+    "image": {
+      "height": 267,
+      "path": "images/link-previews/en-wikipedia-org-wiki-vo2-max-c4eab397465a2c53.jpg",
+      "width": 330
+    },
+    "title": "VO2 max"
+  },
   "https://engineering.twitter.com/university/videos/introducing-stitch": {
     "unavailable": "HTTP 403"
   },
   "https://es.wikipedia.org/wiki/Alberto_Villamizar": {
     "description": "Alberto Villamizar Cárdenas fue un político y diplomático colombiano.",
     "title": "Alberto Villamizar"
-  },
-  "https://espanso.org/": {
-    "unavailable": "the page gives only a title, and the page names no image"
   },
   "https://fs2.io/": {
     "description": "Purely functional, effectful, resource-safe, concurrent streams for Scala",
@@ -1035,15 +1041,6 @@
     },
     "title": "GitHub - milessabin/shapeless: Generic programming for Scala"
   },
-  "https://github.com/nikitabobko/AeroSpace": {
-    "description": "AeroSpace is an i3-like tiling window manager for macOS - nikitabobko/AeroSpace",
-    "image": {
-      "height": 240,
-      "path": "images/link-previews/github-com-nikitabobko-aerospace-e5deac8f2aac06f2.jpg",
-      "width": 480
-    },
-    "title": "GitHub - nikitabobko/AeroSpace: AeroSpace is an i3-like tiling window manager for macOS"
-  },
   "https://github.com/npryce/adr-tools": {
     "description": "Command-line tools for working with Architecture Decision Records - npryce/adr-tools",
     "image": {
@@ -1352,15 +1349,6 @@
   },
   "https://web.archive.org/web/20071216140227/http://www.cs.indiana.edu/~aghuloum/compilers-tutorial-2006-09-16.pdf": {
     "unavailable": "not an HTML page (application/pdf)"
-  },
-  "https://wezterm.org/": {
-    "description": "Wez's Terminal Emulator",
-    "image": {
-      "height": 252,
-      "path": "images/link-previews/wezterm-org--48437783c8d75725.jpg",
-      "width": 480
-    },
-    "title": "WezTerm - Wez's Terminal Emulator"
   },
   "https://wiki.haskell.org/Existential_type": {
     "unavailable": "the page gives only a title, and the page names no image"
@@ -2089,6 +2077,15 @@
     "description": "Strava connects millions of runners, cyclists, hikers, walkers and other active people through the sports they love – all on our mobile app and website.",
     "title": "Strava | Running, Cycling & Hiking App - Train, Track & Share"
   },
+  "https://www.strava.com/segments/3178893": {
+    "description": "View Ride segment | Strava",
+    "image": {
+      "height": 200,
+      "path": "images/link-previews/www-strava-com-segments-3178893-3474c8b9b0797c57.jpg",
+      "width": 200
+    },
+    "title": "Belisario-Patios | Strava Ride Segment in Localidad Chapinero, Bogota, Capital District"
+  },
   "https://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html": {
     "unavailable": "the page gives only a title, and the page names no image"
   },
@@ -2211,15 +2208,6 @@
   "https://x.st/non-empty-recursion-in-elm/": {
     "description": "Elm requires functions to be total, one consequence of which is that functions on lists must handle the empty list. For example, since the empty list has no head element, List.head has the type:",
     "title": "Non-Empty Recursion in Elm"
-  },
-  "https://yazi-rs.github.io/": {
-    "description": "Blazing fast terminal file manager written in Rust, based on async I/O.",
-    "image": {
-      "height": 256,
-      "path": "images/link-previews/yazi-rs-github-io--dd0902157fe584a3.jpg",
-      "width": 256
-    },
-    "title": "Yazi"
   },
   "https://youtu.be/Mw_Jnn_Y5iA?t=20m39s": {
     "description": "InfoQ",
