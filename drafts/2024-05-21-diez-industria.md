@@ -168,26 +168,25 @@ que no es un simple ejercicio de diseño sino que ellos van a tener que implemen
 ¿Saben por qué Bancolombia tiene una disponibilidad tan irregular? Probablemente
 nadie en liderazgo de tecnología hace parte de la rotación de guardias.
 
-## Conclusión: decisiones y consecuencias
+## Decisiones y consecuencias
 
 Las anteriores lecciones comparten un tema: **reducir la distancia entre una
-decisión y sus consecuencias**. Esto sigue siendo verdad, incluso cuando los detalles técnicos
-pueden ser parcialmente delegados a una IA.
+decisión y sus consecuencias**. Hay dos formas de hacer esto:
+
+- *"Front-loading"*: Acercar la decisión con su consecuencia _en el tiempo_.
+  Esto se logra cuando hacemos primeramente el trabajo que:
+  - revela mas problemas primero
+  - es rigoroso en los detalles técnicos de problemas "sencillos"
+  - cuidan el oficio
+- Alinear incentivos: Acercar la decisión con su consecuencia _en las personas_.
+  Para que la gente tome mejores decisiones, podemos hacerlos partícipes
+  de las consecuencias de esas decisiones.
 
 Empecé a escribir este post hace mas de dos años, cuando el desarrollo asistido
 con IA apenas estaba empezando, pero creo que estos principios siguen importando.
 Siguen siendo ciertos por que nuestro trabajo sigue implicando consecuencias de
 decisiones técnicas, y seguimos siendo responsables por esas consecuencias. Esto,
 sin importar que podamos ejecutar (y decidir) mas rápidamente gracias a la IA.
-
-Estas lecciones acercan las decisiones con sus consecuencias, y hay dos formas
-de hacer esto:
-
-- *"Front-loading"*: Acercar la decisión con su consecuencia _en el tiempo_.
-  Esto se logra cuando hacemos primeramente el trabajo que es arriesgado (e.g. no ir lento) o engorroso (tener un buen setup inicial) o riguroso (resolver esos problemas simples en detalle).
-- Alinear incentivos: Acercar la decisión con su consecuencia _en las personas_.
-  Para que la gente tome mejores decisiones, podemos hacerlos partícipes
-  de las consecuencias de esas decisiones.
 
 Así que, ante la próxima decisión que tengas que tomar, pregúntate: ¿qué
 consecuencias estoy posponiendo? ¿Qué consecuencias puedo adelantar? ¿Tomaría la
