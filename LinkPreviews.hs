@@ -234,13 +234,13 @@ updatePreviewStore retry isOwn sources = runExceptT $ do
         when (dropped > 0) $
             putStrLn (show dropped ++ " cards dropped: nothing links to their pages.")
         putStrLn (show (length pending) ++ " pages to ask.")
-        (final, waiting) <- foldM (ask curl (length pending)) (kept, S.empty)
+        (final, refused) <- foldM (ask curl (length pending)) (kept, M.empty)
                                   (zip3 [1 ..] pending (Nothing : map Just pending))
         writeStore final
         removeUnnamedThumbnails final
         putStrLn (summary final)
-        unless (S.null waiting) $
-            putStrLn ("These sites asked to wait: " ++ unwords (S.toList waiting)
+        unless (M.null refused) $
+            putStrLn ("These sites asked to wait: " ++ unwords (M.keys refused)
                       ++ ". Their pages have no entry yet. Run the command again later.")
   where
     pagesToAsk = nub . filter (\t -> isWebLink t && not (isOwn t)) . map storeKey
@@ -252,27 +252,41 @@ updatePreviewStore retry isOwn sources = runExceptT $ do
     wanted (Just (Preview _))     = False
 
     -- The store is written after every page, so a run that is stopped keeps
-    -- what it has. A site that asks to wait is left alone for the rest of the
-    -- run, and its pages get no entry: the next run asks them.
-    ask curl total (store, waiting) (n, page, previous) = do
+    -- what it has.
+    --
+    -- `refused` holds, for each site, the pages that it refused since its last
+    -- answer. A refusal does not say if the site refuses every page for now or
+    -- only that page. The next answer of the site tells: the refusals before it
+    -- were about their pages, which then get an entry that says so. Until then
+    -- a refused page has no entry, so the next run asks it again.
+    ask curl total (store, refused) (n, page, previous) = do
         putStr ("[" ++ show (n :: Int) ++ "/" ++ show total ++ "] " ++ page ++ "\n  ")
         hFlush stdout
-        if maybe False (`S.member` waiting) (hostOf page)
+        let site          = siteOf page
+            refusedBySite = M.findWithDefault [] site refused
+        if length refusedBySite >= patience
             then do
                 putStrLn "not asked: its site asked to wait"
-                return (store, waiting)
+                return (store, refused)
             else do
                 threadDelay (pauseAfter previous page)
                 answer <- fetchPreview curl page
                 case answer of
                     NotNow why -> do
                         putStrLn ("not now: " ++ why)
-                        return (store, maybe waiting (`S.insert` waiting) (hostOf page))
+                        return (store, M.insert site (page : refusedBySite) refused)
                     Answered preview note -> do
                         putStrLn note
-                        let store' = M.insert page preview store
+                        forM_ refusedBySite $ \earlier ->
+                            putStrLn ("  " ++ earlier ++ ": " ++ refusedPage)
+                        let entries = (page, preview)
+                                : [ (earlier, Unavailable refusedPage)
+                                  | earlier <- refusedBySite ]
+                            store'  = M.union (M.fromList entries) store
                         writeStore store'
-                        return (store', waiting)
+                        return (store', M.delete site refused)
+
+    refusedPage = "its site answers other pages and refuses this one"
 
     summary store =
         let cards = length [ () | Preview _ <- M.elems store ]
@@ -284,11 +298,18 @@ updatePreviewStore retry isOwn sources = runExceptT $ do
 -- starts to refuse them, so two requests to the same site are kept well apart.
 pauseAfter :: Maybe String -> String -> Int
 pauseAfter previous page
-    | (previous >>= hostOf) == hostOf page = 6000 * 1000
-    | otherwise                            = 400 * 1000
+    | fmap siteOf previous == Just (siteOf page) = 6000 * 1000
+    | otherwise                                  = 400 * 1000
 
-hostOf :: String -> Maybe String
-hostOf url = uriRegName <$> (parseURI url >>= uriAuthority)
+-- How many pages in a row a site can refuse before a run leaves it alone. More
+-- than one, because a site can refuse some of its pages always: with one, such a
+-- page at the front would keep every run away from the pages behind it.
+patience :: Int
+patience = 3
+
+-- The host of a page. A page whose address has none is a site of its own.
+siteOf :: String -> String
+siteOf url = maybe url uriRegName (parseURI url >>= uriAuthority)
 
 curlMissing :: String
 curlMissing = "curl is not installed. It is what asks the linked pages for their cards."
@@ -418,22 +439,22 @@ shortened text
 -- and the poster that TMDB has for the film.
 source :: String -> (String, Response -> Either String Found)
 source page = case parseURI page of
-    Just uri | Just host <- uriRegName <$> uriAuthority uri -> onSite host (uriPath uri)
+    Just uri | Just site <- uriRegName <$> uriAuthority uri -> onSite site (uriPath uri)
     _ -> itself
   where
     itself = (page, pageMetadata)
 
-    onSite host path
-        | ".wikipedia.org" `isSuffixOf` host
+    onSite site path
+        | ".wikipedia.org" `isSuffixOf` site
         , Just name <- stripPrefix "/wiki/" path
         , not (null name) =
-            ( "https://" ++ host ++ "/api/rest_v1/page/summary/" ++ concatMap slash name
+            ( "https://" ++ site ++ "/api/rest_v1/page/summary/" ++ concatMap slash name
             , wikipediaSummary )
-        | host `elem` ["www.youtube.com", "youtube.com", "m.youtube.com", "youtu.be"] =
+        | site `elem` ["www.youtube.com", "youtube.com", "m.youtube.com", "youtu.be"] =
             ( "https://www.youtube.com/oembed?format=json&url="
                   ++ escapeURIString isUnreserved page
             , youtubeEmbed )
-        | host `elem` ["www.imdb.com", "imdb.com", "m.imdb.com"]
+        | site `elem` ["www.imdb.com", "imdb.com", "m.imdb.com"]
         , Just rest <- stripPrefix "/title/" path
         , film@('t' : 't' : _ : _) <- takeWhile isAlphaNum rest =
             ( "https://www.themoviedb.org/redirect?external_source=imdb_id&external_id=" ++ film
