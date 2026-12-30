@@ -45,7 +45,149 @@ $(document).ready(function () {
 
 	// Scale down embeds that are wider than the text column
 	fitEmbedsToColumn();
+
+	// Show the card of a link while the pointer rests on it
+	initLinkPreviews();
 });
+
+// A link that the build gave a card (`data-preview-*`, see LinkPreviews.hs)
+// shows it at the pointer when the pointer rests on the link, and under the
+// link when the keyboard reaches it. The card is a look ahead and nothing
+// more: it takes no pointer events, and a click still follows the link.
+// A device without a pointer that hovers gets no cards: there a tap is how a
+// link is followed.
+function initLinkPreviews() {
+	if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+		return;
+	}
+
+	const REST = 350;  // ms on a link before its card shows, so that a pointer on its way elsewhere opens nothing
+	const OFFSET = 16; // px between the pointer and the card
+	const MARGIN = 8;  // px kept free at the edges of the window
+
+	const card = document.createElement('div');
+	card.className = 'link-preview';
+	card.setAttribute('aria-hidden', 'true'); // the link names itself already
+	const image = document.createElement('img');
+	image.className = 'link-preview__image';
+	image.alt = '';
+	const title = document.createElement('div');
+	title.className = 'link-preview__title';
+	const description = document.createElement('div');
+	description.className = 'link-preview__description';
+	const site = document.createElement('div');
+	site.className = 'link-preview__site';
+	const text = document.createElement('div');
+	text.className = 'link-preview__text';
+	text.append(title, description, site);
+	card.append(image, text);
+	document.body.append(card);
+
+	let link = null;    // the link the reader is on
+	let resting = null; // the pending show
+	let pointer = null; // where the pointer was last seen on the link
+
+	const linkAt = target =>
+		target instanceof Element ? target.closest('a[data-preview-title]') : null;
+
+	function fill() {
+		const data = link.dataset;
+		title.textContent = data.previewTitle;
+		description.textContent = data.previewDescription || '';
+		description.hidden = !data.previewDescription;
+		site.textContent = link.hostname.replace(/^www\./, '');
+		image.hidden = !data.previewImage;
+		if (data.previewImage) {
+			const width = Number(data.previewImageWidth);
+			const height = Number(data.previewImageHeight);
+			// The size is set before the picture arrives, so the card
+			// is placed once and does not jump.
+			image.width = width;
+			image.height = height;
+			image.src = data.previewImage;
+			card.classList.toggle('link-preview--upright', height > width);
+		} else {
+			image.removeAttribute('src');
+			card.classList.remove('link-preview--upright');
+		}
+	}
+
+	// Below and right of the point, or on the other side where the window ends.
+	function place(x, y, clearance) {
+		const width = card.offsetWidth;
+		const height = card.offsetHeight;
+		const view = document.documentElement;
+		let left = x + OFFSET;
+		if (left + width > view.clientWidth - MARGIN) {
+			left = Math.max(MARGIN, x - OFFSET - width);
+		}
+		let top = y + clearance;
+		if (top + height > view.clientHeight - MARGIN) {
+			top = Math.max(MARGIN, y - clearance - height);
+		}
+		card.style.left = (left + window.scrollX) + 'px';
+		card.style.top = (top + window.scrollY) + 'px';
+	}
+
+	function show(place_) {
+		fill();
+		card.classList.add('is-shown');
+		place_();
+	}
+
+	function leave() {
+		clearTimeout(resting);
+		resting = null;
+		link = null;
+		card.classList.remove('is-shown');
+	}
+
+	const track = e => { pointer = { x: e.clientX, y: e.clientY }; };
+
+	document.addEventListener('mouseover', e => {
+		const entered = linkAt(e.target);
+		if (!entered || entered === link) {
+			return;
+		}
+		leave();
+		link = entered;
+		track(e);
+		if (link.dataset.previewImage) {
+			new Image().src = link.dataset.previewImage; // on its way while the pointer rests
+		}
+		resting = setTimeout(() => show(() => place(pointer.x, pointer.y, OFFSET)), REST);
+	});
+	document.addEventListener('mousemove', e => {
+		if (link && !card.classList.contains('is-shown')) {
+			track(e);
+		}
+	});
+	document.addEventListener('mouseout', e => {
+		if (link && linkAt(e.target) === link && !link.contains(e.relatedTarget)) {
+			leave();
+		}
+	});
+
+	document.addEventListener('focusin', e => {
+		const reached = linkAt(e.target);
+		if (!reached || !reached.matches(':focus-visible')) {
+			return;
+		}
+		leave();
+		link = reached;
+		const box = link.getBoundingClientRect();
+		show(() => place(box.left - OFFSET, box.bottom, MARGIN));
+	});
+	document.addEventListener('focusout', leave);
+
+	document.addEventListener('keydown', e => {
+		if (e.key === 'Escape') {
+			leave();
+		}
+	});
+	document.addEventListener('mousedown', leave);
+	window.addEventListener('scroll', leave, { passive: true });
+}
 
 // An embed with a width of its own, such as the Elm app in the Game of Life
 // post, is wider than the text column on a phone. `zoom` shrinks the embed's

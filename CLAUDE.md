@@ -5,8 +5,8 @@ static site generated with **Hakyll** (Haskell) and built with **Stack**.
 
 ## Building the site
 
-The generator is the `site` executable defined in `site.hs` (standard Hakyll `main`,
-so the usual subcommands are available):
+The generator is the `site` executable defined in `site.hs` and the modules next to
+it (standard Hakyll `main`, so the usual subcommands are available):
 
 ```sh
 stack build                 # compile the `site` generator (needed after editing site.hs)
@@ -15,6 +15,7 @@ stack exec site watch       # build + live-reload preview at http://localhost:80
 DRAFTS=1 stack exec site watch   # the same, with the drafts
 stack exec site rebuild     # clean + build (use when caching gets stale)
 stack exec site clean       # remove _cache/ and _site/
+stack exec site previews    # collect the cards of the links, see "Link previews"
 ```
 
 ## CSS is hand-written — do NOT use the SCSS
@@ -121,6 +122,16 @@ loads these, in order:
   on a phone, side by side on a wide screen. On each `<img>`, `data-label` is the
   name shown on its video and `data-finish` is the second at which its task is done,
   where its clock stops. Without the script they are ordinary looping videos.
+
+## Link previews
+
+- A link shows a card of its page on hover. The cards and their pictures are
+  committed: the build does not use the network.
+- After adding links, run `stack exec site previews` and commit what it changes.
+  When it reports that a site asked to wait, run it again later. `--retry` asks
+  again the pages that gave no card.
+- `[text](url){.no-preview}` gives a link no card.
+- The pictures of the cards are published for the drafts too.
 
 ## Deploy / branches
 

@@ -1,0 +1,2128 @@
+{
+  "http://adventofcode.com/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://adventofcode.com/2016/day/8": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://alvinalexander.com/scala/how-to-define-methods-variable-arguments-varargs-fields": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://amir.rachum.com/blog/2016/09/15/knowledge-debt/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://blog.higher-order.com/assets/trampolines.pdf": {
+    "unavailable": "not an HTML page (application/pdf)"
+  },
+  "http://blog.jenkster.com/2015/12/what-is-functional-programming.html": {
+    "description": "This is my take on what functional programming really is, in a way that will make sense to a jobbing programmer just trying to Get Stuff Done.I put it to you that every function you write has two sets...",
+    "title": "What Is Functional Programming?"
+  },
+  "http://blog.jle.im/entry/inside-my-world-ode-to-functor-and-monad.html": {
+    "description": "I like Haskell because it lets me live inside my world. There are a lot of special worlds out there! And Haskell lets me stay in those worlds, and use all of the tools I normally have when I’m not there. I get to transform normal tools into tools that work in my world. (This …",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/blog-jle-im-entry-inside-my-world-ode-to-functor-and-monad-h-cd158c09eb8d2076.jpg",
+      "width": 480
+    },
+    "title": "Inside My World (Ode to Functor and Monad)"
+  },
+  "http://c.learncodethehardway.org/book/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://community.haskell.org/~simonmar/papers/haxl-icfp14.pdf": {
+    "unavailable": "curl: (60) SSL: no alternative certificate subject name matches target host name 'community.haskell.org'"
+  },
+  "http://computationbook.com/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://danielwestheide.com/blog/2012/12/19/the-neophytes-guide-to-scala-part-5-the-option-type.html": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://danielwestheide.com/blog/2013/01/09/the-neophytes-guide-to-scala-part-8-welcome-to-the-future.html": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://dle.rae.es/?w=parsear": {
+    "unavailable": "HTTP 403"
+  },
+  "http://docs.scala-lang.org/overviews/collections/maps.html": {
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/docs-scala-lang-org-overviews-collections-maps-html-a75013652648b2f3.jpg",
+      "width": 295
+    },
+    "title": "Maps"
+  },
+  "http://ecee.colorado.edu/ecen5533/fall11/reading/free.pdf": {
+    "unavailable": "curl: (6) Could not resolve host: ecee.colorado.edu"
+  },
+  "http://elm-lang.org/": {
+    "description": "A delightful language with friendly error messages, great performance, small assets, and no runtime exceptions.",
+    "title": "home"
+  },
+  "http://elm-lang.org/blog/farewell-to-frp": {
+    "description": "A delightful language with friendly error messages, great performance, small assets, and no runtime exceptions.",
+    "title": "news/farewell-to-frp"
+  },
+  "http://github.com/satabdidas": {
+    "description": "satabdidas has 20 repositories available. Follow their code on GitHub.",
+    "image": {
+      "height": 460,
+      "path": "images/link-previews/github-com-satabdidas-1f2053ad8ef24bde.jpg",
+      "width": 460
+    },
+    "title": "satabdidas - Overview"
+  },
+  "http://github.com/scalaz/scalaz": {
+    "description": "Principled Functional Programming in Scala. Contribute to scalaz/scalaz development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-scalaz-scalaz-ae2bb719d93aa87c.jpg",
+      "width": 480
+    },
+    "title": "GitHub - scalaz/scalaz: Principled Functional Programming in Scala"
+  },
+  "http://github.com/vaibhavsagar": {
+    "description": "software janitor. 🪩 enthusiast. @recursecenter f1'16. - vaibhavsagar",
+    "image": {
+      "height": 360,
+      "path": "images/link-previews/github-com-vaibhavsagar-cde4332a10e5682d.jpg",
+      "width": 360
+    },
+    "title": "vaibhavsagar - Overview"
+  },
+  "http://groups.csail.mit.edu/mac/users/gjs/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://homepages.inf.ed.ac.uk/wadler/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://homepages.inf.ed.ac.uk/wadler/papers/marktoberdorf/baastad.pdf": {
+    "unavailable": "not an HTML page (application/pdf)"
+  },
+  "http://intermezzos.github.io/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://intermezzos.github.io/book/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://intermezzos.github.io/book/booting-up.html": {
+    "unavailable": "HTTP 404"
+  },
+  "http://jcip.net/": {
+    "description": "JCiP home page",
+    "title": "Java Concurrency in Practice"
+  },
+  "http://jelv.is/blog/Lazy-Dynamic-Programming/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://math.hws.edu/javanotes/c9/s5.html": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://mathworld.wolfram.com/RelativelyPrime.html": {
+    "description": "Relatively prime integers share no common positive divisor except 1. Using the notation (m,n) to denote the greatest common divisor, two integers m and n are relatively prime iff (m,n)=1. Relatively prime integers are sometimes also called strangers or coprime and are denoted …",
+    "image": {
+      "height": 251,
+      "path": "images/link-previews/mathworld-wolfram-com-relativelyprime-html-b69384ec514b92a1.jpg",
+      "width": 480
+    },
+    "title": "Relatively Prime -- from Wolfram MathWorld"
+  },
+  "http://os.phil-opp.com/": {
+    "description": "This blog series creates a small operating system in the Rust programming language. Each post is a small tutorial and includes all needed code.",
+    "title": "Writing an OS in Rust"
+  },
+  "http://p5js.org/": {
+    "description": "p5.js",
+    "title": "p5.js"
+  },
+  "http://package.elm-lang.org/packages/elm-community/random-extra/latest": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://package.elm-lang.org/packages/elm-lang/core/4.0.5/Random": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://package.elm-lang.org/packages/hrldcpr/elm-cons/1.0.3/Cons": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://reactivex.io/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://redis.io/commands/mget": {
+    "description": "Atomically returns the string values of one or more keys.",
+    "title": "MGET"
+  },
+  "http://rust-class.org/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://rust-class.org/pages/ps1.html": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://ssfrr.com/": {
+    "description": "Posts and writings by Spencer Russell",
+    "title": "SSFRR"
+  },
+  "http://stackoverflow.com/a/42328370/864306": {
+    "unavailable": "HTTP 403"
+  },
+  "http://stackoverflow.com/a/7064008": {
+    "unavailable": "HTTP 403"
+  },
+  "http://strictlypositive.org/Idiom.pdf": {
+    "unavailable": "not an HTML page (application/pdf)"
+  },
+  "http://tech.esper.com/2014/07/30/algebraic-data-types/": {
+    "unavailable": "curl: (6) Could not resolve host: tech.esper.com"
+  },
+  "http://thesecretlivesofdata.com/raft/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://timperrett.com/2014/07/20/scalaz-task-the-missing-documentation/": {
+    "description": "Before starting, let us consider the semantics of Future[A] for a moment: the monadic context being provided is that of asynchronous processing: the enclosed A may or may not exist yet, and if it doesn’t exist, the computation to produce A is either not completed or it has …",
+    "title": "Scalaz Task - the missing documentation"
+  },
+  "http://underscore.io/books/shapeless-guide/": {
+    "description": "Scrap your boilerplate and derive type classes with shapeless. For experienced Scala developers.",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/underscore-io-books-shapeless-guide--91446869499a80f0.jpg",
+      "width": 480
+    },
+    "title": "The Type Astronaut's Guide to Shapeless"
+  },
+  "http://www.artspace.com/magazine/interviews_features/qa/adam-curtis-hypernormalisation-interview-54468": {
+    "unavailable": "HTTP 403"
+  },
+  "http://www.conwaylife.com/wiki/Category:Patterns": {
+    "unavailable": "HTTP 403"
+  },
+  "http://www.cs.nott.ac.uk/~pszgmh/monparsing.pdf": {
+    "unavailable": "not an HTML page (application/pdf)"
+  },
+  "http://www.cs.nott.ac.uk/~pszgmh/pearl.pdf": {
+    "unavailable": "not an HTML page (application/pdf)"
+  },
+  "http://www.cs.rochester.edu/~scott/papers/1996_PODC_queues.pdf": {
+    "unavailable": "not an HTML page (application/pdf)"
+  },
+  "http://www.econ.yale.edu/~shiller/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://www.econ.yale.edu/~shiller/data.htm": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://www.emilsit.net/": {
+    "description": "Emil Sit leads and scales technical organizations. This is his personal site, where you can find his writings and other information. Emil has worked at Toast, HubSpot, VMware and startups. Emil has a PhD in computer science and distributed systems from MIT.",
+    "title": "Thoughts on Systems"
+  },
+  "http://www.ibm.com/developerworks/library/j-jtp11234/": {
+    "description": "IBM Developer is the source for hands-on training and in-demand learning on relevant technologies such as generative AI, data science, Java, and more.",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-ibm-com-developerworks-library-j-jtp11234--33f59fb2f4cb82cf.jpg",
+      "width": 480
+    },
+    "title": "IBM Developer"
+  },
+  "http://www.lihaoyi.com/fastparse/": {
+    "unavailable": "HTTP 404"
+  },
+  "http://www.npr.org/sections/money/": {
+    "unavailable": "curl: (28) Operation timed out after 30005 milliseconds with 0 bytes received"
+  },
+  "http://www.radiolab.org/": {
+    "description": "Investigating a strange world.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/www-radiolab-org--3a38e487a5e66bb1.jpg",
+      "width": 480
+    },
+    "title": "Radiolab: Podcasts | WNYC Studios | Podcasts"
+  },
+  "http://www.radiolab.org/story/103983-equation-good/": {
+    "description": "Why does selflessness exist?",
+    "title": "An Equation for Good"
+  },
+  "http://www.rust-class.org/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://www.scala-lang.org/api/2.10.3/": {
+    "unavailable": "HTTP 404"
+  },
+  "http://www.scala-lang.org/api/2.7.7/scala/List.html": {
+    "unavailable": "HTTP 404"
+  },
+  "http://www.scala-lang.org/old/node/136": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "http://www.staff.city.ac.uk/~ross/papers/Applicative.pdf": {
+    "unavailable": "not an HTML page (application/pdf)"
+  },
+  "http://www.thisamericanlife.org/": {
+    "description": "A weekly public radio program and podcast. Each week we choose a theme and put together different kinds of stories on that theme.",
+    "image": {
+      "height": 252,
+      "path": "images/link-previews/www-thisamericanlife-org--c0f5558efdb36347.jpg",
+      "width": 480
+    },
+    "title": "This American Life"
+  },
+  "http://www.thisamericanlife.org/radio-archives/episode/575/poetry-of-propaganda": {
+    "unavailable": "HTTP 500"
+  },
+  "http://www.wartremover.org/": {
+    "description": "A flexible Scala linter",
+    "title": "Wartremover : Wartremover"
+  },
+  "http://xie-emily.com/projects/noise_art.html": {
+    "unavailable": "HTTP 404"
+  },
+  "https://addons.mozilla.org/en-GB/firefox/addon/x-recommendations-remover/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://adriaanm.github.io/files/higher.pdf": {
+    "unavailable": "not an HTML page (application/pdf)"
+  },
+  "https://adventofcode.com/2020": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://altimetriascolombia.blogspot.com.co/2011/08/alto-de-los-patios-un-festival.html": {
+    "description": "Llegando a la cima de Patios un domingo cualquiera La ascensión de Patios es, desde hace unos cuantos años, una tradición para la gran ...",
+    "image": {
+      "height": 345,
+      "path": "images/link-previews/altimetriascolombia-blogspot-com-co-2011-08-alto-de-los-pati-84d48a5f760b711c.jpg",
+      "width": 480
+    },
+    "title": "Alto de Los Patios, un festival ciclístico"
+  },
+  "https://aws.amazon.com/s3/": {
+    "description": "Amazon S3 is cloud object storage with industry-leading scalability, data availability, security, and performance. S3 is ideal for data lakes, mobile applications, backup and restore, archival, IoT devices, ML, AI, and analytics.",
+    "title": "Amazon S3 - Cloud Object Storage - AWS"
+  },
+  "https://aws.amazon.com/sdk-for-java/": {
+    "description": "Develop and deploy applications with the AWS SDK for Java. The SDK makes it easy to call AWS services using idiomatic Java APIs.",
+    "title": "AWS SDK for Java"
+  },
+  "https://aws.amazon.com/ses/": {
+    "description": "Amazon Simple Email Service (SES) is a cost-effective, flexible, and scalable email service provider that allows developers to send email from within any application.",
+    "title": "Cloud Email Sending Service - Amazon Simple Email Service - AWS"
+  },
+  "https://blog.heritagemontreal.org/en/quelle-est-la-personnalite-de-votre-maison%E2%80%89/": {
+    "description": "Que vous habitiez dans une demeure d’inspiration victorienne, dans une maison de type « shoebox », dans un triplex en briques ou encore dans un bungalow des années&nbsp;1950, votre résidence a une&hellip;",
+    "image": {
+      "height": 320,
+      "path": "images/link-previews/blog-heritagemontreal-org-en-quelle-est-la-personnalite-de-v-674b96a5cc50aa94.jpg",
+      "width": 480
+    },
+    "title": "Quelle est la personnalité de votre maison ? - Héritage Montréal"
+  },
+  "https://blog.jcoglan.com/2013/03/30/callbacks-are-imperative-promises-are-functional-nodes-biggest-missed-opportunity/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://blog.sumtypeofway.com/an-introduction-to-recursion-schemes/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://buriti.ca/6-lessons-i-learned-while-implementing-technical-rfcs-as-a-management-tool-34687dbf46cb": {
+    "unavailable": "HTTP 403"
+  },
+  "https://claude.ai": {
+    "unavailable": "HTTP 403"
+  },
+  "https://code.facebook.com/posts/302060973291128/open-sourcing-haxl-a-library-for-haskell/": {
+    "description": "Visit the post for more.",
+    "image": {
+      "height": 270,
+      "path": "images/link-previews/code-facebook-com-posts-302060973291128-open-sourcing-haxl-a-ccc91ad8c103b063.jpg",
+      "width": 480
+    },
+    "title": "Open-sourcing Haxl, a library for Haskell"
+  },
+  "https://code.google.com/archive/p/word2vec/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://community.haskell.org/~simonmar/papers/haxl-icfp14.pdf": {
+    "unavailable": "curl: (60) SSL: no alternative certificate subject name matches target host name 'community.haskell.org'"
+  },
+  "https://comparatasa.co": {
+    "description": "Compara las mejores tasas bancarias en Colombia: crédito hipotecario, leasing habitacional y cuentas de ahorro. Información actualizada de Bancolombia, BBVA, Scotiabank, y más.",
+    "title": "Compara Tasa | Compara Tasas Bancarias en Colombia"
+  },
+  "https://courses.engr.illinois.edu/cs421/page/lectures/": {
+    "unavailable": "HTTP 404"
+  },
+  "https://developers.google.com/terms/api-services-user-data-policy": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://disneystreaming.github.io/smithy4s/": {
+    "description": "smithy4s is a framework for generating Scala code from Smithy files",
+    "title": "smithy4s"
+  },
+  "https://doc.rust-lang.org/edition-guide/rust-2018/error-handling-and-panics/the-question-mark-operator-for-easier-error-handling.html": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://doc.rust-lang.org/rust-by-example/scope/lifetime/static_lifetime.html": {
+    "description": "Rust by Example (RBE) is a collection of runnable examples that illustrate various Rust concepts and standard libraries.",
+    "title": "Static - Rust By Example"
+  },
+  "https://doc.rust-lang.org/std/sync/struct.Arc.html": {
+    "description": "A thread-safe reference-counting pointer. ‘Arc’ stands for ‘Atomically Reference Counted’.",
+    "title": "Arc in std::sync - Rust"
+  },
+  "https://doc.rust-lang.org/std/sync/struct.Mutex.html": {
+    "description": "A mutual exclusion primitive useful for protecting shared data",
+    "title": "Mutex in std::sync - Rust"
+  },
+  "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html": {
+    "description": "Retrieves an object from Amazon S3.",
+    "title": "GetObject - Amazon S3"
+  },
+  "https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html": {
+    "description": "The HEAD operation retrieves metadata from an object without returning the object itself. This operation is useful if you're interested only in an object's metadata.",
+    "title": "HeadObject - Amazon S3"
+  },
+  "https://docs.oracle.com/javase/7/docs/api/java/util/concurrent/atomic/AtomicReference.html": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://en.wikibooks.org/wiki/Write_Yourself_a_Scheme_in_48_Hours": {
+    "unavailable": "the page gives only a title, and HTTP 429"
+  },
+  "https://en.wikipedia.org/wiki/2666": {
+    "description": "2666 is the final novel by Chilean writer Roberto Bolaño. It was released posthumously in 2004, a year following his death. It is over 1100 pages long in the original Spanish. It is divided into five parts. An English-language translation by Natasha Wimmer was published in the …",
+    "image": {
+      "height": 389,
+      "path": "images/link-previews/en-wikipedia-org-wiki-2666-b8df0fd75a1d7cf6.jpg",
+      "width": 250
+    },
+    "title": "2666"
+  },
+  "https://en.wikipedia.org/wiki/ABA_problem": {
+    "description": "In multithreaded computing, the ABA problem occurs during synchronization, when a location is read twice, has the same value for both reads, and the read value being the same twice is used to conclude that nothing has happened in the interim; however, another thread can execute …",
+    "title": "ABA problem"
+  },
+  "https://en.wikipedia.org/wiki/Brainfuck": {
+    "description": "Brainfuck is an esoteric programming language created in 1993 by Swiss student Urban Müller. Designed to be extremely minimalistic, the language consists of only eight simple commands, a data pointer, and an instruction pointer.",
+    "image": {
+      "height": 330,
+      "path": "images/link-previews/en-wikipedia-org-wiki-brainfuck-143669927293ebb8.jpg",
+      "width": 330
+    },
+    "title": "Brainfuck"
+  },
+  "https://en.wikipedia.org/wiki/Compare-and-swap": {
+    "description": "In computer science, compare-and-swap (CAS) is an atomic instruction used in multithreading to achieve synchronization. It compares the contents of a memory location with a given value and, only if they are the same, modifies the contents of that memory location to a new given …",
+    "title": "Compare-and-swap"
+  },
+  "https://en.wikipedia.org/wiki/Consistent_Overhead_Byte_Stuffing": {
+    "description": "Consistent Overhead Byte Stuffing (COBS) is an algorithm for encoding data bytes that results in efficient, reliable, unambiguous packet framing regardless of packet content, thus making it easy for receiving applications to recover from malformed packets. It employs a …",
+    "title": "Consistent Overhead Byte Stuffing"
+  },
+  "https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life": {
+    "description": "The Game of Life, also known as Conway's Game of Life or simply Life, is a cellular automaton devised by the British mathematician John Horton Conway in 1970. It is a zero-player game, meaning that its evolution is determined by its initial state, requiring no further input. …",
+    "image": {
+      "height": 180,
+      "path": "images/link-previews/en-wikipedia-org-wiki-conway-27s-game-of-life-59c7651a01608157.jpg",
+      "width": 250
+    },
+    "title": "Conway's Game of Life"
+  },
+  "https://en.wikipedia.org/wiki/Denotational_semantics": {
+    "description": "In computer science, denotational semantics is an approach of formalizing the meanings of programming languages by constructing mathematical objects that describe the meanings of expressions from the languages. Other approaches providing formal semantics of programming …",
+    "title": "Denotational semantics"
+  },
+  "https://en.wikipedia.org/wiki/Diminishing_returns": {
+    "description": "In economics, diminishing returns means the decrease in marginal (incremental) output of a production process as the amount of a single factor of production is incrementally increased, holding all other factors of production equal. The law of diminishing returns states that in …",
+    "image": {
+      "height": 237,
+      "path": "images/link-previews/en-wikipedia-org-wiki-diminishing-returns-72216add2d3a3e88.jpg",
+      "width": 330
+    },
+    "title": "Diminishing returns"
+  },
+  "https://en.wikipedia.org/wiki/Dynamic_programming": {
+    "description": "Dynamic programming (DP) is both a mathematical optimization method and an algorithmic paradigm. The method was developed by Richard Bellman in the 1950s and has found applications in numerous fields, such as aerospace engineering and economics.",
+    "image": {
+      "height": 177,
+      "path": "images/link-previews/en-wikipedia-org-wiki-dynamic-programming-2e8ea1e201c00a72.jpg",
+      "width": 330
+    },
+    "title": "Dynamic programming"
+  },
+  "https://en.wikipedia.org/wiki/Fizz_buzz": {
+    "description": "Fizz buzz is a group word game for children to teach them about division. Players take turns to count incrementally, replacing any number divisible by three with the word \"fizz\", and any number divisible by five with the word \"buzz\", and any number divisible by both three and …",
+    "title": "Fizz buzz"
+  },
+  "https://en.wikipedia.org/wiki/Functional_programming": {
+    "description": "In computer science, functional programming is a programming paradigm where programs are constructed by applying and composing functions. It is a declarative programming paradigm in which function definitions are trees of expressions that map values to other values, rather than …",
+    "title": "Functional programming"
+  },
+  "https://en.wikipedia.org/wiki/G%C3%B6del%27s_incompleteness_theorems": {
+    "description": "Gödel's incompleteness theorems are two theorems of mathematical logic that are concerned with the limits of provability in formal axiomatic theories. These results, published by Kurt Gödel in 1931, are important both in mathematical logic and in philosophy of mathematics. The …",
+    "title": "Gödel's incompleteness theorems"
+  },
+  "https://en.wikipedia.org/wiki/G%C3%B6del,_Escher,_Bach": {
+    "description": "Gödel, Escher, Bach: An Eternal Golden Braid (1979) by Douglas Hofstadter, is a book about the intellectual themes common to the lives and the works of the logician Kurt Gödel, the artist M. C. Escher, and the composer Johann Sebastian Bach, and shows the thematic connections …",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/en-wikipedia-org-wiki-g-c3-b6del-escher-bach-5af63d1c799a47ea.jpg",
+      "width": 312
+    },
+    "title": "Gödel, Escher, Bach"
+  },
+  "https://en.wikipedia.org/wiki/Hand-waving": {
+    "description": "Hand-waving is a pejorative label for attempting to be seen as effective in word, reasoning, or deed, while actually doing nothing effective or substantial. It is often applied to debating techniques that involve fallacies, misdirection and the glossing over of details. It is …",
+    "title": "Hand-waving"
+  },
+  "https://en.wikipedia.org/wiki/Imperative_programming": {
+    "description": "In computer science, imperative programming is a software programming paradigm that provides specific instructions for how computations should take place. This paradigm may use statements that may change a process’s state. In much the same way that the imperative mood in …",
+    "title": "Imperative programming"
+  },
+  "https://en.wikipedia.org/wiki/Knapsack_problem": {
+    "description": "The knapsack problem is the following problem in combinatorial optimization:Given a set of items, each with a weight and a value, determine which items to include in the collection so that the total weight is less than or equal to a given limit and the total value is as large …",
+    "image": {
+      "height": 287,
+      "path": "images/link-previews/en-wikipedia-org-wiki-knapsack-problem-b793e95fba6efc60.jpg",
+      "width": 330
+    },
+    "title": "Knapsack problem"
+  },
+  "https://en.wikipedia.org/wiki/La_Nueve": {
+    "description": "The 9th Company of the Régiment de marche du Tchad, part of the French 2nd Armored Division was nicknamed La Nueve. The company consisted of 160 men under French command, 146 of whom were Spanish republicans including many anarchists, and French soldiers. All had fought during …",
+    "image": {
+      "height": 227,
+      "path": "images/link-previews/en-wikipedia-org-wiki-la-nueve-bff239a26d4ddd43.jpg",
+      "width": 191
+    },
+    "title": "La Nueve"
+  },
+  "https://en.wikipedia.org/wiki/Lisp_(programming_language)": {
+    "description": "Lisp is a family of programming languages with a long history and a distinctive, fully parenthesized prefix notation. Originally specified in the late 1950s, it is the second-oldest high-level programming language still in common use, after Fortran. Lisp has changed since its …",
+    "title": "Lisp (programming language)"
+  },
+  "https://en.wikipedia.org/wiki/Living_document": {
+    "description": "A living document, also known as an evergreen document or dynamic document, is a document that is continually edited and updated. An example of a living document is an article in Wikipedia, an online encyclopedia that permits anyone to freely edit its articles; this is in …",
+    "title": "Living document"
+  },
+  "https://en.wikipedia.org/wiki/Los_Pepes": {
+    "description": "Los Pepes, a name derived from the Spanish phrase Los Perseguidos por Pablo Escobar, was a paramilitary group composed of enemies of Pablo Escobar. They waged a small-scale war against the Medellín Cartel in 1993, which ended the same year following the death of Escobar. The …",
+    "title": "Los Pepes"
+  },
+  "https://en.wikipedia.org/wiki/Operational_semantics": {
+    "description": "Operational semantics is a category of formal programming language semantics in which certain desired properties of a program, such as correctness, safety or security, are verified by constructing proofs from logical statements about its execution and procedures, rather than by …",
+    "title": "Operational semantics"
+  },
+  "https://en.wikipedia.org/wiki/Perceptron": {
+    "description": "In machine learning, the perceptron is an algorithm for supervised learning of binary classifiers. A binary classifier is a function that can decide whether or not an input, represented by a vector of numbers, belongs to some specific class. It is a type of linear classifier, …",
+    "title": "Perceptron"
+  },
+  "https://en.wikipedia.org/wiki/Philippe_Parreno": {
+    "description": "Philippe Parreno is a French contemporary artist, living and working in Paris. His works include films, installations, performances, drawings, and text.",
+    "title": "Philippe Parreno"
+  },
+  "https://en.wikipedia.org/wiki/Race_condition": {
+    "description": "A race condition or race hazard is the condition of an electronics, software, or other system where the system's substantive behavior is dependent on the sequence or timing of uncontrollable events, leading to unexpected or inconsistent results. It becomes a bug when one or …",
+    "image": {
+      "height": 440,
+      "path": "images/link-previews/en-wikipedia-org-wiki-race-condition-2aa0084b706b59cf.jpg",
+      "width": 330
+    },
+    "title": "Race condition"
+  },
+  "https://en.wikipedia.org/wiki/Ready_Player_One": {
+    "description": "Ready Player One is a 2011 science fiction novel, and the debut novel of American author Ernest Cline. The story, set in a dystopia in 2045, follows protagonist Wade Watts on his search for an Easter egg in a worldwide virtual reality game, the discovery of which would lead him …",
+    "image": {
+      "height": 388,
+      "path": "images/link-previews/en-wikipedia-org-wiki-ready-player-one-c6fa4e849a9bd1c8.jpg",
+      "width": 256
+    },
+    "title": "Ready Player One"
+  },
+  "https://en.wikipedia.org/wiki/Recursive_descent_parser": {
+    "description": "In computer science, a recursive descent parser is a kind of top-down parser built from a set of mutually recursive procedures where each such procedure implements one of the nonterminals of the grammar. Thus the structure of the resulting program closely mirrors that of the …",
+    "title": "Recursive descent parser"
+  },
+  "https://en.wikipedia.org/wiki/Referential_transparency": {
+    "description": "In analytic philosophy and computer science, referential transparency and referential opacity are properties of linguistic constructions, and by extension of languages. A linguistic construction is called referentially transparent when for any expression built from it, …",
+    "title": "Referential transparency"
+  },
+  "https://en.wikipedia.org/wiki/Request_for_Comments": {
+    "description": "A Request for Comments (RFC) is a publication in a series from the principal technical development and standards-setting bodies for the Internet, most prominently the Internet Engineering Task Force (IETF). An RFC is authored by individuals or groups of engineers and computer …",
+    "image": {
+      "height": 330,
+      "path": "images/link-previews/en-wikipedia-org-wiki-request-for-comments-d621e364c7f781e.jpg",
+      "width": 330
+    },
+    "title": "Request for Comments"
+  },
+  "https://en.wikipedia.org/wiki/S%26P_500": {
+    "description": "The S&P 500 is a stock market index tracking the stock performance of 500 companies listed on stock exchanges in the United States that are considered to have large market capitalizations. The S&P 500 is a subset of the S&P 1500. It is maintained by S&P Dow Jones Indices and …",
+    "title": "S&P 500"
+  },
+  "https://en.wikipedia.org/wiki/Side_effect_(computer_science)": {
+    "description": "In computer science, an operation or expression is said to have a side effect if it has any observable effect other than its primary effect of reading the value of its arguments and returning a value to the invoker of the operation. Example side effects include modifying a …",
+    "title": "Side effect (computer science)"
+  },
+  "https://en.wikipedia.org/wiki/Skin_in_the_game_(phrase)": {
+    "description": "To have \"skin in the game\" is to have incurred risk by being involved in achieving a goal.",
+    "title": "Skin in the game"
+  },
+  "https://en.wikipedia.org/wiki/Slacktivism": {
+    "description": "Slacktivism is the practice of supporting a political or social cause by means such as social media or online petitions, characterized as involving very little effort or commitment. Additional forms of slacktivism include engaging in online activities such as liking, sharing or …",
+    "image": {
+      "height": 283,
+      "path": "images/link-previews/en-wikipedia-org-wiki-slacktivism-c077255cfa76cdb7.jpg",
+      "width": 330
+    },
+    "title": "Slacktivism"
+  },
+  "https://en.wikipedia.org/wiki/Tag_system": {
+    "description": "In the theory of computation, a tag system is a deterministic model of computation published by Emil Leon Post in 1943 as a simple form of a Post canonical system. A tag system may also be viewed as an abstract machine, called a Post tag machine —briefly, a finite-state machine …",
+    "title": "Tag system"
+  },
+  "https://en.wikipedia.org/wiki/The_Brief_Wondrous_Life_of_Oscar_Wao": {
+    "description": "The Brief Wondrous Life of Oscar Wao is a 2007 novel written by Dominican American author Junot Díaz. The novel is set in New Jersey in the United States, where Díaz was raised, and deals with the Dominican Republic's experience under dictator Rafael Trujillo. The book …",
+    "image": {
+      "height": 364,
+      "path": "images/link-previews/en-wikipedia-org-wiki-the-brief-wondrous-life-of-oscar-wao-27f5cfedaa37f554.jpg",
+      "width": 273
+    },
+    "title": "The Brief Wondrous Life of Oscar Wao"
+  },
+  "https://en.wikipedia.org/wiki/The_Double_(Saramago_novel)": {
+    "description": "The Double is a 2002 novel by Portuguese author José Saramago, who won the Nobel Prize in Literature in 1998. In Portuguese, the title is literally \"The Duplicated Man.\" It was translated into English and published as The Double in 2004.",
+    "image": {
+      "height": 383,
+      "path": "images/link-previews/en-wikipedia-org-wiki-the-double-saramago-novel--b27fd416e8237d70.jpg",
+      "width": 250
+    },
+    "title": "The Double (Saramago novel)"
+  },
+  "https://en.wikipedia.org/wiki/The_Savage_Detectives": {
+    "description": "The Savage Detectives is a novel by Chilean writer Roberto Bolaño published in 1998. Natasha Wimmer's English translation was published by Farrar, Straus and Giroux in 2007. The novel tells the story of the search for a 1920s Mexican poet, Cesárea Tinajero, by two 1970s poets, …",
+    "image": {
+      "height": 408,
+      "path": "images/link-previews/en-wikipedia-org-wiki-the-savage-detectives-1557f9b78c8e78a5.jpg",
+      "width": 250
+    },
+    "title": "The Savage Detectives"
+  },
+  "https://en.wikipedia.org/wiki/Thompson%27s_construction": {
+    "description": "In computer science, Thompson's construction, also called the McNaughton–Yamada–Thompson algorithm, is a method of transforming a regular expression into an equivalent nondeterministic finite automaton (NFA). This NFA can be used to match strings against the regular expression. …",
+    "title": "Thompson's construction"
+  },
+  "https://en.wikipedia.org/wiki/Total_functional_programming": {
+    "description": "Total functional programming is a programming paradigm that restricts the range of programs to those that are provably terminating.",
+    "title": "Total functional programming"
+  },
+  "https://en.wikipedia.org/wiki/Turing_completeness": {
+    "description": "In computability theory, a system of data-manipulation rules is said to be Turing-complete or computationally universal if it can be used to simulate any Turing machine. This means that this system is able to recognize or decode other data-manipulation rule sets. Turing …",
+    "image": {
+      "height": 329,
+      "path": "images/link-previews/en-wikipedia-org-wiki-turing-completeness-4e99568997602c1b.jpg",
+      "width": 330
+    },
+    "title": "Turing completeness"
+  },
+  "https://en.wikipedia.org/wiki/Two-phase_commit_protocol": {
+    "description": "In transaction processing, databases, and computer networking, the two-phase commit protocol is a type of atomic commitment protocol (ACP). It is a distributed algorithm that coordinates all the processes that participate in a distributed atomic transaction on whether to commit …",
+    "image": {
+      "height": 303,
+      "path": "images/link-previews/en-wikipedia-org-wiki-two-phase-commit-protocol-143c64208b83ba9e.jpg",
+      "width": 330
+    },
+    "title": "Two-phase commit protocol"
+  },
+  "https://engineering.twitter.com/university/videos/introducing-stitch": {
+    "unavailable": "HTTP 403"
+  },
+  "https://es.wikipedia.org/wiki/Alberto_Villamizar": {
+    "description": "Alberto Villamizar Cárdenas fue un político y diplomático colombiano.",
+    "title": "Alberto Villamizar"
+  },
+  "https://espanso.org/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://fs2.io/": {
+    "description": "Purely functional, effectful, resource-safe, concurrent streams for Scala",
+    "title": "Fs2"
+  },
+  "https://gimletmedia.com/episode/50-the-cathedral/": {
+    "unavailable": "HTTP 400"
+  },
+  "https://gimletmedia.com/show/reply-all/": {
+    "unavailable": "HTTP 400"
+  },
+  "https://gist.github.com/miguel-vila/8dc9500ab354a587a2cdc3e48c2ccb36": {
+    "description": "GitHub Gist: instantly share code, notes, and snippets.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/gist-github-com-miguel-vila-8dc9500ab354a587a2cdc3e48c2ccb36-8052b85386ccfaf.jpg",
+      "width": 480
+    },
+    "title": "th.hs"
+  },
+  "https://gist.github.com/miguel-vila/9d843a954742d7c3d44c7b23f07f9e54": {
+    "description": "GitHub Gist: instantly share code, notes, and snippets.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/gist-github-com-miguel-vila-9d843a954742d7c3d44c7b23f07f9e54-52eee87e48d2437d.jpg",
+      "width": 480
+    },
+    "title": "sherlock.hs"
+  },
+  "https://github.com/47degrees/fetch": {
+    "description": "Simple & Efficient data access for Scala and Scala.js - xebia-functional/fetch",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-47degrees-fetch-2a4a929f75824098.jpg",
+      "width": 480
+    },
+    "title": "GitHub - xebia-functional/fetch: Simple & Efficient data access for Scala and Scala.js"
+  },
+  "https://github.com/AsyncHttpClient/async-http-client": {
+    "description": "Asynchronous, non-blocking HTTP & WebSocket client for the JVM - AsyncHttpClient/async-http-client",
+    "image": {
+      "height": 281,
+      "path": "images/link-previews/github-com-asynchttpclient-async-http-client-c7eeb807f16852f6.jpg",
+      "width": 480
+    },
+    "title": "GitHub - AsyncHttpClient/async-http-client: Asynchronous, non-blocking HTTP & WebSocket client for the JVM"
+  },
+  "https://github.com/JKiely": {
+    "description": "GitHub is where jkiely builds software.",
+    "image": {
+      "height": 420,
+      "path": "images/link-previews/github-com-jkiely-22e675ee51adfe4a.jpg",
+      "width": 420
+    },
+    "title": "jkiely - Overview"
+  },
+  "https://github.com/JKiely/Totes-Random": {
+    "description": "~~oMG i'M so raNdOm~~. Contribute to jklydev/Totes-Random development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-jkiely-totes-random-33f56249865abc6b.jpg",
+      "width": 480
+    },
+    "title": "GitHub - jklydev/Totes-Random: ~~oMG i'M so raNdOm~~"
+  },
+  "https://github.com/buritica/mgt/blob/master/es/guia-de-rfcs.md": {
+    "description": "Contribute to buritica/mgt development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-buritica-mgt-blob-master-es-guia-de-rfcs-md-18461344367e0b2e.jpg",
+      "width": 480
+    },
+    "title": "mgt/es/guia-de-rfcs.md at master · buritica/mgt"
+  },
+  "https://github.com/emilyxxie": {
+    "description": "🐙 🐠 🌴 https://emilyxie.art. emilyxxie has 26 repositories available. Follow their code on GitHub.",
+    "image": {
+      "height": 460,
+      "path": "images/link-previews/github-com-emilyxxie-c7378b28a63718db.jpg",
+      "width": 460
+    },
+    "title": "emilyxxie - Overview"
+  },
+  "https://github.com/emilyxxie/3d_soundscape": {
+    "unavailable": "HTTP 404"
+  },
+  "https://github.com/facebook/Haxl": {
+    "description": "A Haskell library that simplifies access to remote data, such as databases or web-based services. - meta/Haxl",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-facebook-haxl-a23e19653c721e59.jpg",
+      "width": 480
+    },
+    "title": "GitHub - meta/Haxl: A Haskell library that simplifies access to remote data, such as databases or web-based services."
+  },
+  "https://github.com/getclump/clump": {
+    "description": "A library for expressive and efficient service composition - getclump/clump",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-getclump-clump-1f4640c55bd0f94b.jpg",
+      "width": 480
+    },
+    "title": "GitHub - getclump/clump: A library for expressive and efficient service composition"
+  },
+  "https://github.com/gudnm": {
+    "description": "Learning. gudnm has 31 repositories available. Follow their code on GitHub.",
+    "image": {
+      "height": 460,
+      "path": "images/link-previews/github-com-gudnm-7d5e465716b7252.jpg",
+      "width": 460
+    },
+    "title": "gudnm - Overview"
+  },
+  "https://github.com/hrldcpr": {
+    "description": "hrldcpr has 48 repositories available. Follow their code on GitHub.",
+    "image": {
+      "height": 460,
+      "path": "images/link-previews/github-com-hrldcpr-f431429eab001830.jpg",
+      "width": 460
+    },
+    "title": "hrldcpr - Overview"
+  },
+  "https://github.com/james727": {
+    "description": "james727 has 24 repositories available. Follow their code on GitHub.",
+    "image": {
+      "height": 460,
+      "path": "images/link-previews/github-com-james727-fd81437a4095ab8c.jpg",
+      "width": 460
+    },
+    "title": "james727 - Overview"
+  },
+  "https://github.com/james727/Dynamic-Programming-Workshop": {
+    "description": "Contribute to james727/Dynamic-Programming-Workshop development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-james727-dynamic-programming-workshop-1a424d2dc3d22e3d.jpg",
+      "width": 480
+    },
+    "title": "GitHub - james727/Dynamic-Programming-Workshop"
+  },
+  "https://github.com/joelparkerhenderson/architecture-decision-record/blob/main/templates/decision-record-template-by-michael-nygard/index.md": {
+    "unavailable": "HTTP 404"
+  },
+  "https://github.com/joelparkerhenderson/architecture_decision_record": {
+    "description": "Architecture decision record (ADR) examples for software planning, IT leadership, and template documentation - architecture-decision-record/architecture-decision-record",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-joelparkerhenderson-architecture-decision-record-89d0cba5e30e064e.jpg",
+      "width": 480
+    },
+    "title": "GitHub - architecture-decision-record/architecture-decision-record: Architecture decision record (ADR) examples for software planning, IT leadership, and template documentation"
+  },
+  "https://github.com/judah/haskeline": {
+    "description": "A Haskell library for line input in command-line programs. - haskell/haskeline",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-judah-haskeline-1248a24d523d23fe.jpg",
+      "width": 480
+    },
+    "title": "GitHub - haskell/haskeline: A Haskell library for line input in command-line programs."
+  },
+  "https://github.com/mariellefoster": {
+    "description": "meow. mariellefoster has 25 repositories available. Follow their code on GitHub.",
+    "image": {
+      "height": 460,
+      "path": "images/link-previews/github-com-mariellefoster-49c3f7b6639866da.jpg",
+      "width": 460
+    },
+    "title": "mariellefoster - Overview"
+  },
+  "https://github.com/miguel-vila/conway": {
+    "description": "Conway's game of life on Elm. Contribute to miguel-vila/conway development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-conway-d64c354c4a2dcc06.jpg",
+      "width": 480
+    },
+    "title": "GitHub - miguel-vila/conway: Conway's game of life on Elm"
+  },
+  "https://github.com/miguel-vila/conway/blob/7225158399d5ae41d39e6cac2464c1062743d8eb/src/Model.elm": {
+    "description": "Conway's game of life on Elm. Contribute to miguel-vila/conway development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-conway-blob-7225158399d5ae41d39e6cac2-388c2c964e404dc.jpg",
+      "width": 480
+    },
+    "title": "conway/src/Model.elm at 7225158399d5ae41d39e6cac2464c1062743d8eb · miguel-vila/conway"
+  },
+  "https://github.com/miguel-vila/conway/blob/7225158399d5ae41d39e6cac2464c1062743d8eb/src/Region.elm": {
+    "description": "Conway's game of life on Elm. Contribute to miguel-vila/conway development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-conway-blob-7225158399d5ae41d39e6cac2-d2f49bbf726d9416.jpg",
+      "width": 480
+    },
+    "title": "conway/src/Region.elm at 7225158399d5ae41d39e6cac2464c1062743d8eb · miguel-vila/conway"
+  },
+  "https://github.com/miguel-vila/fetch": {
+    "description": "Una prueba de concepto para implementar haxl en Scala, tal vez ingenuamente. - miguel-vila/fetch",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-fetch-b36fc3f05929309c.jpg",
+      "width": 480
+    },
+    "title": "GitHub - miguel-vila/fetch: Una prueba de concepto para implementar haxl en Scala, tal vez ingenuamente."
+  },
+  "https://github.com/miguel-vila/grupo-concurrencia-paralelismo/blob/b0cd2b63a3daa41bcdc31c1a5b4850ba5c8007df/futuro-y-promesa/src/main/scala/futuro/Promesa.scala": {
+    "description": "Contribute to miguel-vila/grupo-concurrencia-paralelismo development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-grupo-concurrencia-paralelismo-blob-b-37f2a19ad62d7ef3.jpg",
+      "width": 480
+    },
+    "title": "grupo-concurrencia-paralelismo/futuro-y-promesa/src/main/scala/futuro/Promesa.scala at b0cd2b63a3daa41bcdc31c1a5b4850ba5c8007df · miguel-vila/grupo-concurrencia-paralelismo"
+  },
+  "https://github.com/miguel-vila/grupo-concurrencia-paralelismo/tree/b0cd2b63a3daa41bcdc31c1a5b4850ba5c8007df/futuro-y-promesa": {
+    "description": "Contribute to miguel-vila/grupo-concurrencia-paralelismo development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-grupo-concurrencia-paralelismo-tree-b-633ba5a5bdb58c8c.jpg",
+      "width": 480
+    },
+    "title": "grupo-concurrencia-paralelismo/futuro-y-promesa at b0cd2b63a3daa41bcdc31c1a5b4850ba5c8007df · miguel-vila/grupo-concurrencia-paralelismo"
+  },
+  "https://github.com/miguel-vila/grupo-concurrencia-paralelismo/tree/b14bb0a9b90a901593825f887f5e46d793a874a8/futuro-y-promesa": {
+    "description": "Contribute to miguel-vila/grupo-concurrencia-paralelismo development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-grupo-concurrencia-paralelismo-tree-b-68b226bbf356a29c.jpg",
+      "width": 480
+    },
+    "title": "grupo-concurrencia-paralelismo/futuro-y-promesa at b14bb0a9b90a901593825f887f5e46d793a874a8 · miguel-vila/grupo-concurrencia-paralelismo"
+  },
+  "https://github.com/miguel-vila/hoja-calculo": {
+    "description": "A very simple spreadsheet built using scala.js. Contribute to miguel-vila/hoja-calculo development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-hoja-calculo-2f2e83661208b7c7.jpg",
+      "width": 480
+    },
+    "title": "GitHub - miguel-vila/hoja-calculo: A very simple spreadsheet built using scala.js"
+  },
+  "https://github.com/miguel-vila/hoja-calculo/blob/3a2206569a0019117a5488cc533bb4c3a21051b7/client/src/main/scala/spreadsheet/parsing/Parser.scala": {
+    "description": "A very simple spreadsheet built using scala.js. Contribute to miguel-vila/hoja-calculo development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-hoja-calculo-blob-3a2206569a0019117a5-d5ad393d1ae21e1b.jpg",
+      "width": 480
+    },
+    "title": "hoja-calculo/client/src/main/scala/spreadsheet/parsing/Parser.scala at 3a2206569a0019117a5488cc533bb4c3a21051b7 · miguel-vila/hoja-calculo"
+  },
+  "https://github.com/miguel-vila/incremental-compiler": {
+    "description": "My solution to a tutorial on how to build a compiler incrementally - miguel-vila/incremental-compiler",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-incremental-compiler-d7f9367e7128eab1.jpg",
+      "width": 480
+    },
+    "title": "GitHub - miguel-vila/incremental-compiler: My solution to a tutorial on how to build a compiler incrementally"
+  },
+  "https://github.com/miguel-vila/jupyter-notebooks/blob/master/finances/requirements.txt": {
+    "description": "Contribute to miguel-vila/jupyter-notebooks development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-jupyter-notebooks-blob-master-finance-4c9438e72ceca4b4.jpg",
+      "width": 480
+    },
+    "title": "jupyter-notebooks/finances/requirements.txt at master · miguel-vila/jupyter-notebooks"
+  },
+  "https://github.com/miguel-vila/jupyter-notebooks/blob/master/finances/sp500.ipynb": {
+    "description": "Contribute to miguel-vila/jupyter-notebooks development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-jupyter-notebooks-blob-master-finance-990281eafe078351.jpg",
+      "width": 480
+    },
+    "title": "jupyter-notebooks/finances/sp500.ipynb at master · miguel-vila/jupyter-notebooks"
+  },
+  "https://github.com/miguel-vila/miguel-vila.github.io/blob/hakyll/jupyter_notebooks/dp-with-fp.ipynb": {
+    "description": "Contribute to miguel-vila/miguel-vila.github.io development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-miguel-vila-github-io-blob-hakyll-jup-2509d33977ed2da6.jpg",
+      "width": 480
+    },
+    "title": "miguel-vila.github.io/jupyter_notebooks/dp-with-fp.ipynb at hakyll · miguel-vila/miguel-vila.github.io"
+  },
+  "https://github.com/miguel-vila/rust-irc/blob/557c27d3c488424feab9ee53f6cf7bae9b817acb/src/main.rs": {
+    "description": "Contribute to miguel-vila/rust-irc development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-rust-irc-blob-557c27d3c488424feab9ee5-7d3bad960d86e76a.jpg",
+      "width": 480
+    },
+    "title": "rust-irc/src/main.rs at 557c27d3c488424feab9ee53f6cf7bae9b817acb · miguel-vila/rust-irc"
+  },
+  "https://github.com/miguel-vila/scheme-in-haskell/blob/cd333bfa1f777f962a702ffa86683b81f7aa59af/test/EvalSpec.hs": {
+    "description": "Contribute to miguel-vila/scheme-in-haskell development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-scheme-in-haskell-blob-cd333bfa1f777f-199fb120a9579099.jpg",
+      "width": 480
+    },
+    "title": "scheme-in-haskell/test/EvalSpec.hs at cd333bfa1f777f962a702ffa86683b81f7aa59af · miguel-vila/scheme-in-haskell"
+  },
+  "https://github.com/miguel-vila/silly-actors/blob/38df74fa704f6f9cc36dda0e2407ecd336fe428e/COBS.c": {
+    "description": "A small library to create and communicate actors on C. Just for testing some ideas. - miguel-vila/silly-actors",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-silly-actors-blob-38df74fa704f6f9cc36-730613bcb9cffbad.jpg",
+      "width": 480
+    },
+    "title": "silly-actors/COBS.c at 38df74fa704f6f9cc36dda0e2407ecd336fe428e · miguel-vila/silly-actors"
+  },
+  "https://github.com/miguel-vila/silly-actors/tree/38df74fa704f6f9cc36dda0e2407ecd336fe428e": {
+    "description": "A small library to create and communicate actors on C. Just for testing some ideas. - miguel-vila/silly-actors",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-silly-actors-tree-38df74fa704f6f9cc36-f649ec40c44a7b2e.jpg",
+      "width": 480
+    },
+    "title": "GitHub - miguel-vila/silly-actors at 38df74fa704f6f9cc36dda0e2407ecd336fe428e"
+  },
+  "https://github.com/miguel-vila/silly-actors/tree/8e36160c87b9e6f719b7ac75a08e54c6d9a6e2d4": {
+    "description": "A small library to create and communicate actors on C. Just for testing some ideas. - miguel-vila/silly-actors",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-silly-actors-tree-8e36160c87b9e6f719b-72385ad8d4b18103.jpg",
+      "width": 480
+    },
+    "title": "GitHub - miguel-vila/silly-actors at 8e36160c87b9e6f719b7ac75a08e54c6d9a6e2d4"
+  },
+  "https://github.com/miguel-vila/understanding-computation/blob/master/src/main/scala/understanding_computation/chapter2/ast/Expression.scala": {
+    "description": "Contribute to miguel-vila/understanding-computation development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-understanding-computation-blob-master-8e0e0100ab3231ad.jpg",
+      "width": 480
+    },
+    "title": "understanding-computation/src/main/scala/understanding_computation/chapter2/ast/Expression.scala at master · miguel-vila/understanding-computation"
+  },
+  "https://github.com/miguel-vila/understanding-computation/blob/master/src/main/scala/understanding_computation/chapter2/execution/operational_semantics/SmallStepSemantics.scala": {
+    "description": "Contribute to miguel-vila/understanding-computation development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-understanding-computation-blob-master-fda7ec6cf7dc7bd8.jpg",
+      "width": 480
+    },
+    "title": "understanding-computation/src/main/scala/understanding_computation/chapter2/execution/operational_semantics/SmallStepSemantics.scala at master · miguel-vila/understanding-computation"
+  },
+  "https://github.com/miguel-vila/understanding-computation/commit/5ab0d0548e09cae43cb68d38981c1094ff43bfa0": {
+    "description": "Contribute to miguel-vila/understanding-computation development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-understanding-computation-commit-5ab0-137e06b49bacdea5.jpg",
+      "width": 480
+    },
+    "title": "fixes toNFADesign bugs · miguel-vila/understanding-computation@5ab0d05"
+  },
+  "https://github.com/miguel-vila/x-recs-remover": {
+    "description": "Removes recommendation sidebars in X / Twitter (Who to follow, Trends, etc.) - miguel-vila/x-recs-remover",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-miguel-vila-x-recs-remover-61e187dbe7f4d152.jpg",
+      "width": 480
+    },
+    "title": "GitHub - miguel-vila/x-recs-remover: Removes recommendation sidebars in X / Twitter (Who to follow, Trends, etc.)"
+  },
+  "https://github.com/milessabin/shapeless": {
+    "description": "Generic programming for Scala. Contribute to milessabin/shapeless development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-milessabin-shapeless-a13467ee9f1b98fa.jpg",
+      "width": 480
+    },
+    "title": "GitHub - milessabin/shapeless: Generic programming for Scala"
+  },
+  "https://github.com/nikitabobko/AeroSpace": {
+    "description": "AeroSpace is an i3-like tiling window manager for macOS - nikitabobko/AeroSpace",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-nikitabobko-aerospace-e5deac8f2aac06f2.jpg",
+      "width": 480
+    },
+    "title": "GitHub - nikitabobko/AeroSpace: AeroSpace is an i3-like tiling window manager for macOS"
+  },
+  "https://github.com/npryce/adr-tools": {
+    "description": "Command-line tools for working with Architecture Decision Records - npryce/adr-tools",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-npryce-adr-tools-a47e436f3d932399.jpg",
+      "width": 480
+    },
+    "title": "GitHub - npryce/adr-tools: Command-line tools for working with Architecture Decision Records"
+  },
+  "https://github.com/phasedchirp": {
+    "description": "phasedchirp has 17 repositories available. Follow their code on GitHub.",
+    "image": {
+      "height": 460,
+      "path": "images/link-previews/github-com-phasedchirp-21554bcb7d25211e.jpg",
+      "width": 460
+    },
+    "title": "phasedchirp - Overview"
+  },
+  "https://github.com/playframework/playframework/blob/58a150d712bdf3bf4d14709569afcfd9ea97fb7f/framework/src/play-json/src/main/scala/play/api/libs/json/JsValue.scala": {
+    "description": "The Community Maintained High Velocity Web Framework For Java and Scala. - playframework/playframework",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-playframework-playframework-blob-58a150d712bdf3bf-617448689da5cbfe.jpg",
+      "width": 480
+    },
+    "title": "playframework/framework/src/play-json/src/main/scala/play/api/libs/json/JsValue.scala at 58a150d712bdf3bf4d14709569afcfd9ea97fb7f · playframework/playframework"
+  },
+  "https://github.com/scala/scala-parser-combinators": {
+    "description": "simple combinator-based parsing for Scala. formerly part of the Scala standard library, now a separate community-maintained module - scala/scala-parser-combinators",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-scala-scala-parser-combinators-3e162d970098497b.jpg",
+      "width": 480
+    },
+    "title": "GitHub - scala/scala-parser-combinators: simple combinator-based parsing for Scala. formerly part of the Scala standard library, now a separate community-maintained module"
+  },
+  "https://github.com/scala/scala/blob/804a4cc1ff9fa159c576be7c685dbb81220c11da/src/library/scala/concurrent/impl/Promise.scala": {
+    "description": "Scala 2 compiler and standard library. Scala 2 bugs at https://github.com/scala/bug; Scala 3 at https://github.com/scala/scala3 - scala/scala",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-scala-scala-blob-804a4cc1ff9fa159c576be7c685dbb81-46dd8d5b09826325.jpg",
+      "width": 480
+    },
+    "title": "scala/src/library/scala/concurrent/impl/Promise.scala at 804a4cc1ff9fa159c576be7c685dbb81220c11da · scala/scala"
+  },
+  "https://github.com/scalaz/scalaz/": {
+    "description": "Principled Functional Programming in Scala. Contribute to scalaz/scalaz development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-scalaz-scalaz--21e563d890cc2cfa.jpg",
+      "width": 480
+    },
+    "title": "GitHub - scalaz/scalaz: Principled Functional Programming in Scala"
+  },
+  "https://github.com/tayloraburgess": {
+    "description": "GitHub is where tayloraburgess builds software.",
+    "image": {
+      "height": 460,
+      "path": "images/link-previews/github-com-tayloraburgess-e7591be7a8b4d6bd.jpg",
+      "width": 460
+    },
+    "title": "tayloraburgess - Overview"
+  },
+  "https://github.com/toxicafunk": {
+    "description": "toxicafunk has 150 repositories available. Follow their code on GitHub.",
+    "image": {
+      "height": 460,
+      "path": "images/link-previews/github-com-toxicafunk-b0a2c7dd85a00b78.jpg",
+      "width": 460
+    },
+    "title": "toxicafunk - Overview"
+  },
+  "https://github.com/typelevel/cats": {
+    "description": "Lightweight, modular, and extensible library for functional programming. - typelevel/cats",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-typelevel-cats-eb39c888a2e2299a.jpg",
+      "width": 480
+    },
+    "title": "GitHub - typelevel/cats: Lightweight, modular, and extensible library for functional programming."
+  },
+  "https://github.com/typelevel/cats/": {
+    "description": "Lightweight, modular, and extensible library for functional programming. - typelevel/cats",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-typelevel-cats--9559542cc64ca65e.jpg",
+      "width": 480
+    },
+    "title": "GitHub - typelevel/cats: Lightweight, modular, and extensible library for functional programming."
+  },
+  "https://github.com/vaibhavsagar/git-internals-workshop/releases": {
+    "description": "Script for constructing my own history. Contribute to vaibhavsagar/git-internals-workshop development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-vaibhavsagar-git-internals-workshop-releases-1079b706800c240e.jpg",
+      "width": 480
+    },
+    "title": "Releases · vaibhavsagar/git-internals-workshop"
+  },
+  "https://github.com/zio/zio-metrics": {
+    "description": "⛔️ DEPRECATED . Contribute to zio-archive/zio-metrics-legacy development by creating an account on GitHub.",
+    "image": {
+      "height": 196,
+      "path": "images/link-previews/github-com-zio-zio-metrics-cf2ddbed970d6706.jpg",
+      "width": 480
+    },
+    "title": "GitHub - zio-archive/zio-metrics-legacy: ⛔️ DEPRECATED"
+  },
+  "https://github.com/zio/zio-metrics/issues/52": {
+    "unavailable": "HTTP 404"
+  },
+  "https://github.com/zio/zio-metrics/pull/53": {
+    "description": "⛔️ DEPRECATED . Contribute to zio-archive/zio-metrics-legacy development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-zio-zio-metrics-pull-53-975a246357b35565.jpg",
+      "width": 480
+    },
+    "title": "Initial attempt at an API refactor by miguel-vila · Pull Request #53 · zio-archive/zio-metrics-legacy"
+  },
+  "https://github.com/zio/zio-query": {
+    "description": "Add efficient pipelining, batching, and caching to any data source - zio/zio-query",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-zio-zio-query-9431549876cc69c1.jpg",
+      "width": 480
+    },
+    "title": "GitHub - zio/zio-query: Add efficient pipelining, batching, and caching to any data source"
+  },
+  "https://github.com/zio/zio/blob/42f754e459a41013c61902dd2c75926dd87265d7/streams/shared/src/main/scala/zio/stream/ZTransducer.scala": {
+    "description": "ZIO — A type-safe, composable library for async and concurrent programming in Scala - zio/zio",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-zio-zio-blob-42f754e459a41013c61902dd2c75926dd872-e3f9b276f9ad3627.jpg",
+      "width": 480
+    },
+    "title": "zio/streams/shared/src/main/scala/zio/stream/ZTransducer.scala at 42f754e459a41013c61902dd2c75926dd87265d7 · zio/zio"
+  },
+  "https://github.com/zkat/mona": {
+    "description": "Composable parsing for JavaScript. Contribute to zkat/mona development by creating an account on GitHub.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/github-com-zkat-mona-181cc5b2da685765.jpg",
+      "width": 480
+    },
+    "title": "GitHub - zkat/mona: Composable parsing for JavaScript"
+  },
+  "https://gleichmann.wordpress.com/2011/01/30/functional-scala-algebraic-datatypes-enumerated-types/": {
+    "description": "Welcome to another episode of Functional Scala! This episode is the first part of at least two episodes we're gonna take a deeper look at what's called Algebraic datatypes and how you could build some of them on your own in Scala. An algebraic datatype reflects the idea, that a …",
+    "title": "Functional Scala: Algebraic Datatypes – Enumerated Types"
+  },
+  "https://guide.elm-lang.org/architecture/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://hackage.haskell.org/package/attoparsec": {
+    "description": "Fast combinator parsing for bytestrings and text",
+    "title": "attoparsec"
+  },
+  "https://hackage.haskell.org/package/base-4.9.0.0/docs/Prelude.html": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://herdr.dev": {
+    "description": "Herdr is a native app for running coding agents. Your agent can change any part of it, from the sidebar to whole new panels. Close it and your agents keep working.",
+    "image": {
+      "height": 252,
+      "path": "images/link-previews/herdr-dev-f6f5874616c74dcd.jpg",
+      "width": 480
+    },
+    "title": "Herdr: no two look alike"
+  },
+  "https://imagecomics.com/comics/series/paper-girls": {
+    "description": "In the early hours after Halloween of 1988, four 12-year-old newspaper delivery girls uncover the most important story of all time. Stand By Me meets War of the Worlds in this mysterious young adult adventure.",
+    "image": {
+      "height": 252,
+      "path": "images/link-previews/imagecomics-com-comics-series-paper-girls-329e249e3185b53b.jpg",
+      "width": 480
+    },
+    "title": "Paper Girls"
+  },
+  "https://imagecomics.com/comics/series/saga": {
+    "description": "From the award winning creative team of writer BRIAN K. VAUGHAN and artist FIONA STAPLES comes SAGA, a genre-blending sci-fi/fantasy space opera about star-crossed lovers from enemy worlds. Featuring a diverse and eclectic cast of memorable characters, this epic adventure …",
+    "image": {
+      "height": 252,
+      "path": "images/link-previews/imagecomics-com-comics-series-saga-3b5d068cd26b3658.jpg",
+      "width": 480
+    },
+    "title": "Saga"
+  },
+  "https://lobste.rs/s/7wzss8/how_does_one_improve_as_intermediate": {
+    "description": "26 comments",
+    "image": {
+      "height": 144,
+      "path": "images/link-previews/lobste-rs-s-7wzss8-how-does-one-improve-as-intermediate-21457c9390d6f116.jpg",
+      "width": 144
+    },
+    "title": "How Does One Improve as an Intermediate Programmer?"
+  },
+  "https://lucid.app/": {
+    "description": "Go from imagining the future to building it. Log in to access Lucidchart for intelligent diagramming or Lucidspark for virtual whiteboarding. Teams can collaborate, ideate, and build projects in real time.",
+    "title": "Lucid visual collaboration suite: Log in"
+  },
+  "https://martinfowler.com/bliki/AnemicDomainModel.html": {
+    "description": "If you use an object-oriented domain model, and you don't put behavior in your objects, you're missing out on most of the benefits of that pattern.",
+    "image": {
+      "height": 144,
+      "path": "images/link-previews/martinfowler-com-bliki-anemicdomainmodel-html-fe3b9464649f9c32.jpg",
+      "width": 144
+    },
+    "title": "bliki: Anemic Domain Model"
+  },
+  "https://mermaid-js.github.io/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://mitpress.mit.edu/sicp/": {
+    "unavailable": "HTTP 403"
+  },
+  "https://myaccount.google.com/permissions": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap6.pdf": {
+    "unavailable": "not an HTML page (application/pdf)"
+  },
+  "https://plantuml.com/": {
+    "description": "Easily create beautiful UML Diagrams from simple textual description. There are also numerous kind of available diagrams. It's also possible to export images in PNG, LaTeX, EPS, SVG.",
+    "image": {
+      "height": 129,
+      "path": "images/link-previews/plantuml-com--7653e7fa2371c81e.jpg",
+      "width": 119
+    },
+    "title": "Open-source tool that uses simple textual descriptions to draw beautiful UML diagrams."
+  },
+  "https://portail-m4s.s3.montreal.ca/pdf/20210513_decoderdensite_eng_chap1_2_lr_2.pdf": {
+    "unavailable": "curl: (56) Exceeded the maximum allowed file size (10000000) with 10000000 bytes"
+  },
+  "https://processing.org/": {
+    "description": "Processing is a flexible software sketchbook and a language for learning how to code. Since 2001, Processing has promoted software literacy within the visual arts and visual literacy within technology…",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/processing-org--78466ab4729fcc6b.jpg",
+      "width": 480
+    },
+    "title": "Welcome to Processing!"
+  },
+  "https://projecteuler.net/problem=24": {
+    "description": "A website dedicated to the fascinating world of mathematics and programming",
+    "title": "#24 Lexicographic Permutations - Project Euler"
+  },
+  "https://projecteuler.net/problem=81": {
+    "description": "A website dedicated to the fascinating world of mathematics and programming",
+    "title": "#81 Path Sum: Two Ways - Project Euler"
+  },
+  "https://racket-lang.org/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://raft.github.io/": {
+    "description": "Raft is a consensus algorithm that is designed to be easy to understand.",
+    "title": "Raft Consensus Algorithm"
+  },
+  "https://semantic-domain.blogspot.com/2015/07/how-to-implement-spreadsheet.html?utm_source=pocket_reader": {
+    "description": "My friend Lindsey Kuper recently remarked on Twitter that spreadsheets were commonly understood to be the most widely used dataflow program...",
+    "title": "How to implement a spreadsheet"
+  },
+  "https://services.montreal.ca/en/maps/bike-paths": {
+    "description": "Discover the various bicycle paths in the City of Montreal.",
+    "image": {
+      "height": 301,
+      "path": "images/link-previews/services-montreal-ca-en-maps-bike-paths-4921b5ec623b5190.jpg",
+      "width": 480
+    },
+    "title": "Montréal's bicycle network"
+  },
+  "https://smithy.io/2.0/index.html": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://tapir.softwaremill.com/en/latest/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://tech.esper.com/2014/07/30/algebraic-data-types/": {
+    "unavailable": "curl: (6) Could not resolve host: tech.esper.com"
+  },
+  "https://thesquareplanet.com/blog/students-guide-to-raft/": {
+    "description": "For the past few months, I have been a Teaching Assistant for MIT’s 6.824 Distributed Systems class. The class has traditionally had a number of labs building on the Paxos consensus algorithm, but this year, we decided to make the move to Raft. Raft was “designed to be easy to …",
+    "title": "Students' Guide to Raft"
+  },
+  "https://twitter.com/conal/status/468875014461468677": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://twitter.com/elonmusk/status/1364560733472579591": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://twitter.com/marenaltman/status/1376631109652525068": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://vimeo.com/12208838": {
+    "description": "An explanation of the why and how of Generalized Algebraic Data Types in Haskell, using a small language of arithmetic expressions as example.",
+    "image": {
+      "height": 193,
+      "path": "images/link-previews/vimeo-com-12208838-962e6e02d0f99b60.jpg",
+      "width": 480
+    },
+    "title": "Explanation of Generalized Algebraic Data Types"
+  },
+  "https://vimeo.com/151465912": {
+    "description": "Flexible Systems The Power of Generic Operations Abstract Most systems we build work well for the application that they were designed for, but they are brittle in that adapting to even small changes in the problem requires large changes in the code. Can we optimize for …",
+    "title": "Gerald Jay Sussman on Flexible Systems, The Power of Generic Operations"
+  },
+  "https://web.archive.org/web/20071216140227/http://www.cs.indiana.edu/~aghuloum/compilers-tutorial-2006-09-16.pdf": {
+    "unavailable": "not an HTML page (application/pdf)"
+  },
+  "https://wezterm.org/": {
+    "description": "Wez's Terminal Emulator",
+    "image": {
+      "height": 252,
+      "path": "images/link-previews/wezterm-org--48437783c8d75725.jpg",
+      "width": 480
+    },
+    "title": "WezTerm - Wez's Terminal Emulator"
+  },
+  "https://wiki.haskell.org/Existential_type": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://wiki.haskell.org/Foldable_and_Traversable": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://wiki.haskell.org/Parsec": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://www.amazon.com/Asterios-Polyp-Pantheon-Graphic-Novels/dp/0307377326": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://www.amazon.com/G%C3%B6del-Escher-Bach-Eternal-Golden/dp/0465026567": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://www.amazon.com/Notebook-Portfolio-Padfolio-Zippered-Professional/dp/B0CXQ5NMDD": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://www.amazon.com/Programming-Haskell-Graham-Hutton-ebook/dp/B01JGMEA3U/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://www.amazon.com/Two-Cheers-Anarchism-Autonomy-Meaningful-ebook/dp/B0091XBYWK": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://www.amazon.com/Wherever-There-Kabat-Zinn-Hyperion-Paperback/dp/B00DWWRUW4": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://www.amazon.com/dp/0312423608": {
+    "description": "City of Glass (New York Trilogy, 1) [Paul Karasik, David Mazzucchelli, Paul Auster, Art Spiegelman] on Amazon.com. *FREE* shipping on qualifying offers. City of Glass (New York Trilogy, 1)",
+    "title": "City of Glass (New York Trilogy, 1): Paul Karasik, David Mazzucchelli, Paul Auster, Art Spiegelman: 9780312423605: Amazon.com: Books"
+  },
+  "https://www.amazon.com/dp/0544456238/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://www.amazon.com/dp/0553418815/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://www.amazon.com/dp/B0040JHNQG/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://www.asyncapi.com/docs/tutorials/getting-started/event-driven-architectures": {
+    "description": "Many developers, architects, and product managers have used REST APIs and are familiar with the synchronous communication paradigm. You make a request and wait for the response. This is exactly how",
+    "image": {
+      "height": 252,
+      "path": "images/link-previews/www-asyncapi-com-docs-tutorials-getting-started-event-driven-7c17b01fcfa90bc.jpg",
+      "width": 480
+    },
+    "title": "Event-Driven Architectures"
+  },
+  "https://www.coursera.org/course/proglang": {
+    "description": "Offered by University of Washington. This course is an introduction to the basic concepts of programming languages, with a strong emphasis ... Enroll for free.",
+    "image": {
+      "height": 251,
+      "path": "images/link-previews/www-coursera-org-course-proglang-7a5e7f6d59d76aae.jpg",
+      "width": 480
+    },
+    "title": "Programming Languages, Part A"
+  },
+  "https://www.coursera.org/learn/machine-learning": {
+    "description": "In the first course of the Machine Learning Specialization, you will: • Build machine learning models in Python using popular machine ... Enroll for free.",
+    "image": {
+      "height": 251,
+      "path": "images/link-previews/www-coursera-org-learn-machine-learning-9bd09e2cd6e8a5fe.jpg",
+      "width": 480
+    },
+    "title": "Supervised Machine Learning: Regression and Classification"
+  },
+  "https://www.coursera.org/learn/neural-networks/": {
+    "unavailable": "HTTP 404"
+  },
+  "https://www.coursera.org/specializations/algorithms": {
+    "description": "Offered by Stanford Online. Learn To Think Like A Computer Scientist. Master the fundamentals of the design and analysis of algorithms. Enroll for free.",
+    "image": {
+      "height": 251,
+      "path": "images/link-previews/www-coursera-org-specializations-algorithms-6344e67abd68d7c6.jpg",
+      "width": 480
+    },
+    "title": "Algorithms"
+  },
+  "https://www.facebook.com/notes/facebook-engineering/tao-the-power-of-the-graph/10151525983993920/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://www.goodreads.com/book/show/10126453-economics-in-one-lesson": {
+    "description": "Read 2,061 reviews from the world’s largest community for readers. Over a million copies sold! A fundamental influence on modern libertarianism, this class…",
+    "image": {
+      "height": 192,
+      "path": "images/link-previews/www-goodreads-com-book-show-10126453-economics-in-one-lesson-d28c8613d7d703be.jpg",
+      "width": 128
+    },
+    "title": "Economics in One Lesson: The Shortest and Surest Way to Understand Basic Economics by Henry Hazlitt | Goodreads"
+  },
+  "https://www.goodreads.com/book/show/11809938-qu-es-el-tao": {
+    "description": "Read 85 reviews from the world’s largest community for readers. In this overview, Eastern philosophies scholar Alan Watts offers an entertaining and brilli…",
+    "image": {
+      "height": 475,
+      "path": "images/link-previews/www-goodreads-com-book-show-11809938-qu-es-el-tao-142b2325dc3ebec4.jpg",
+      "width": 305
+    },
+    "title": "Qué es el Tao (Spanish Edition)"
+  },
+  "https://www.goodreads.com/book/show/12779057-the-telling": {
+    "description": "Read 1,000 reviews from the world’s largest community for readers. There have been eighty requests to send an Observer into the hinterlands of the planet A…",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-12779057-the-telling-1f83270a784da5bb.jpg",
+      "width": 298
+    },
+    "title": "The Telling"
+  },
+  "https://www.goodreads.com/book/show/13330588-happy-city": {
+    "description": "Read 1,253 reviews from the world’s largest community for readers. Charles Montgomery’s Happy City will revolutionize the way we think about urban life. A…",
+    "image": {
+      "height": 400,
+      "path": "images/link-previews/www-goodreads-com-book-show-13330588-happy-city-a7c39f2945f52b96.jpg",
+      "width": 265
+    },
+    "title": "Happy City: Transforming Our Lives Through Urban Design"
+  },
+  "https://www.goodreads.com/book/show/146509.El_s_ndrome_de_Ulises": {
+    "description": "Read 178 reviews from the world’s largest community for readers. Son vidas alumbradas por la intensidad de sus desgracias, por el colorido recuerdo de vall…",
+    "image": {
+      "height": 475,
+      "path": "images/link-previews/www-goodreads-com-book-show-146509-el-s-ndrome-de-ulises-58f716c3df3ca20d.jpg",
+      "width": 309
+    },
+    "title": "El síndrome de Ulises"
+  },
+  "https://www.goodreads.com/book/show/146509.El_s_ndrome_de_Ulises?from_search=true&from_srp=true&qid=WzoNsBKPp9&rank=1": {
+    "description": "Read 178 reviews from the world’s largest community for readers. Son vidas alumbradas por la intensidad de sus desgracias, por el colorido recuerdo de vall…",
+    "image": {
+      "height": 475,
+      "path": "images/link-previews/www-goodreads-com-book-show-146509-el-s-ndrome-de-ulises-fro-615522d81587313e.jpg",
+      "width": 309
+    },
+    "title": "El síndrome de Ulises"
+  },
+  "https://www.goodreads.com/book/show/17048159-capitalist-realism": {
+    "description": "Read 5,516 reviews from the world’s largest community for readers. After 1989, capitalism has presented itself as the only realistic political-economic sys…",
+    "image": {
+      "height": 400,
+      "path": "images/link-previews/www-goodreads-com-book-show-17048159-capitalist-realism-d04178ddbfadacee.jpg",
+      "width": 259
+    },
+    "title": "Capitalist Realism: Is There No Alternative?"
+  },
+  "https://www.goodreads.com/book/show/178332313-la-par-bola-de-pablo-auge-y-ca-da-de-un-gran-capo-del-narcotr-fico-pa": {
+    "description": "Read 3 reviews from the world’s largest community for readers. Biografía definitiva de Pablo Escobar. Con realismo y gran sentido narrativo compone los cla…",
+    "image": {
+      "height": 400,
+      "path": "images/link-previews/www-goodreads-com-book-show-178332313-la-par-bola-de-pablo-a-e8dc63a8750aaff2.jpg",
+      "width": 262
+    },
+    "title": "La parábola de Pablo. Auge y caída de un gran capo del narcotráfico / Pablo's Parable: The Rise and Fall of a Major Drug Kingpin by Alonso Salazar Jaramillo | Goodreads"
+  },
+  "https://www.goodreads.com/book/show/17841055-1984": {
+    "description": "Read 178k reviews from the world’s largest community for readers. En el año 1984 Londres es una ciudad lúgubre en la que la Policía del Pensamiento control…",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-17841055-1984-100553188066659e.jpg",
+      "width": 310
+    },
+    "title": "1984"
+  },
+  "https://www.goodreads.com/book/show/18215039-the-senior-software-engineer": {
+    "description": "Read 21 reviews from the world’s largest community for readers. A guide for making the most of your career. You already write great code, and can figure o…",
+    "image": {
+      "height": 475,
+      "path": "images/link-previews/www-goodreads-com-book-show-18215039-the-senior-software-eng-1dee4bfe8f6bfb04.jpg",
+      "width": 317
+    },
+    "title": "The Senior Software Engineer"
+  },
+  "https://www.goodreads.com/book/show/18813923-democracy-at-work": {
+    "description": "Read 208 reviews from the world’s largest community for readers. What, and who, are we working for? A thoughtful assessment on our current society from “pr…",
+    "image": {
+      "height": 455,
+      "path": "images/link-previews/www-goodreads-com-book-show-18813923-democracy-at-work-a4d3b853df27d89a.jpg",
+      "width": 318
+    },
+    "title": "Democracy at Work: A Cure for Capitalism"
+  },
+  "https://www.goodreads.com/book/show/18912511-code-simplicity": {
+    "description": "Read 109 reviews from the world’s largest community for readers. Good software development results in simple code. Unfortunately, much of the code existing…",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-18912511-code-simplicity-827918ab46504f8d.jpg",
+      "width": 365
+    },
+    "title": "Code Simplicity: The Fundamentals of Software"
+  },
+  "https://www.goodreads.com/book/show/19164511-happy-city": {
+    "description": "Read 1,253 reviews from the world’s largest community for readers. Happy City is the story of how the solutions to this century's problems - from climate c…",
+    "image": {
+      "height": 475,
+      "path": "images/link-previews/www-goodreads-com-book-show-19164511-happy-city-e2845f4c2c0132b9.jpg",
+      "width": 296
+    },
+    "title": "Happy City: Transforming Our Lives Through Urban Design"
+  },
+  "https://www.goodreads.com/book/show/19376877-los-surcos-del-azar": {
+    "description": "Read 610 reviews from the world’s largest community for readers. A través de los recuerdos de Miguel Ruiz, republicano español exiliado en Francia, Paco Ro…",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-19376877-los-surcos-del-azar-c006a9d5eaf4ab07.jpg",
+      "width": 331
+    },
+    "title": "Los surcos del azar"
+  },
+  "https://www.goodreads.com/book/show/205583001-vida-y-muerte-del-cartel-de-medell-n": {
+    "description": "Read 23 reviews from the world’s largest community for readers. El increíble relato en primera persona de Carlos Lehder sobre su vida como narcotraficante …",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-205583001-vida-y-muerte-del-cart-cfec494f842243aa.jpg",
+      "width": 312
+    },
+    "title": "Vida y muerte del cartel de Medellín (Spanish Edition)"
+  },
+  "https://www.goodreads.com/book/show/205752965-the-bezzle": {
+    "description": "Read 360 reviews from the world’s largest community for readers. A seething rebuke of the privatized prison system that delves deeply into the arcane and b…",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-205752965-the-bezzle-455cd4dfa620f281.jpg",
+      "width": 317
+    },
+    "title": "The Bezzle"
+  },
+  "https://www.goodreads.com/book/show/20638854-plegarias-nocturnas": {
+    "description": "Read 189 reviews from the world’s largest community for readers. Plegarias nocturnas es una novela negra. Plegarias nocturnas es una historia de amor. Man…",
+    "image": {
+      "height": 475,
+      "path": "images/link-previews/www-goodreads-com-book-show-20638854-plegarias-nocturnas-ab4ab98ca8de1a8c.jpg",
+      "width": 278
+    },
+    "title": "Plegarias nocturnas (Spanish Edition)"
+  },
+  "https://www.goodreads.com/book/show/2334393.El_Aleph": {
+    "description": "Read 3,628 reviews from the world’s largest community for readers. Short stories explore the limits of science, human desire, intelligence, identity, and i…",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-2334393-el-aleph-c609b4b56e03265e.jpg",
+      "width": 285
+    },
+    "title": "El Aleph / The Aleph (Spanish Edition)"
+  },
+  "https://www.goodreads.com/book/show/23353251-do-the-work": {
+    "description": "Read 1,420 reviews from the world’s largest community for readers. Could you be getting in your way of producing great work? Have you started a project but…",
+    "image": {
+      "height": 457,
+      "path": "images/link-previews/www-goodreads-com-book-show-23353251-do-the-work-ac439ffd11697dd3.jpg",
+      "width": 318
+    },
+    "title": "Do the Work"
+  },
+  "https://www.goodreads.com/book/show/23453428-satanas": {
+    "description": "Read 1,077 reviews from the world’s largest community for readers. Una mujer hermosa e ingenua que roba con destreza a altos ejecutivos, un pintor habitado…",
+    "image": {
+      "height": 475,
+      "path": "images/link-previews/www-goodreads-com-book-show-23453428-satanas-a2533a5440d2fcde.jpg",
+      "width": 276
+    },
+    "title": "Satanás"
+  },
+  "https://www.goodreads.com/book/show/25238425-the-effective-engineer": {
+    "description": "Read 255 reviews from the world’s largest community for readers. The most effective engineers — the ones who have risen to become distinguished engineers a…",
+    "image": {
+      "height": 475,
+      "path": "images/link-previews/www-goodreads-com-book-show-25238425-the-effective-engineer-44b1b5c8fc9b4eb9.jpg",
+      "width": 316
+    },
+    "title": "The Effective Engineer: How to Leverage Your Efforts In Software Engineering to Make a Disproportionate and Meaningful Impact by Edmond Lau | Goodreads"
+  },
+  "https://www.goodreads.com/book/show/25328607-a-wizard-of-earthsea": {
+    "description": "Read 22.9k reviews from the world’s largest community for readers. An alternative cover edition for this ASIN can be found here. Ged, the greatest sorcerer…",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-goodreads-com-book-show-25328607-a-wizard-of-earthsea-f38918d1fc64693.jpg",
+      "width": 311
+    },
+    "title": "A Wizard of Earthsea (Earthsea Cycle, #1)"
+  },
+  "https://www.goodreads.com/book/show/26404932-noticia-de-un-secuestro": {
+    "description": "Read 1,235 reviews from the world’s largest community for readers. Era, en efecto, el automóvil de Maruja. Había transcurrido por lo menos media hora desde…",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-goodreads-com-book-show-26404932-noticia-de-un-secuestro-19e930a17e545eab.jpg",
+      "width": 282
+    },
+    "title": "Noticia de un secuestro"
+  },
+  "https://www.goodreads.com/book/show/26837308-the-dispossessed": {
+    "description": "Read 16.2k reviews from the world’s largest community for readers. One of the very best must-read novels of all time - with a new introduction by Roddy Doy…",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-goodreads-com-book-show-26837308-the-dispossessed-de3af336292d762f.jpg",
+      "width": 310
+    },
+    "title": "The Dispossessed"
+  },
+  "https://www.goodreads.com/book/show/36064445-skin-in-the-game": {
+    "description": "Read 2,954 reviews from the world’s largest community for readers. From the New York Times bestselling author of The Black Swan, a bold new work that chall…",
+    "image": {
+      "height": 475,
+      "path": "images/link-previews/www-goodreads-com-book-show-36064445-skin-in-the-game-60ebd7eaf49773cb.jpg",
+      "width": 313
+    },
+    "title": "Skin in the Game: The Hidden Asymmetries in Daily Life"
+  },
+  "https://www.goodreads.com/book/show/39996759-a-philosophy-of-software-design": {
+    "description": "Read 578 reviews from the world’s largest community for readers. This book addresses the topic of software how to decompose complex software systems into …",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-39996759-a-philosophy-of-softwar-f23dd93be84df5e9.jpg",
+      "width": 389
+    },
+    "title": "A Philosophy of Software Design"
+  },
+  "https://www.goodreads.com/book/show/40033004-diario-del-fin-del-mundo": {
+    "description": "Read 296 reviews from the world’s largest community for readers. El escritor Mario Mendoza recibe un mensaje de un viejo amigo de Daniel Klein. Entre ambo…",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-40033004-diario-del-fin-del-mund-29124463d247994f.jpg",
+      "width": 315
+    },
+    "title": "Diario del fin del mundo (Autores Españoles e Iberoamericanos) by Mario Mendoza | Goodreads"
+  },
+  "https://www.goodreads.com/book/show/42041926-the-scout-mindset": {
+    "description": "Read 830 reviews from the world’s largest community for readers. When it comes to what we believe, humans see what they want to see. In other words, we hav…",
+    "image": {
+      "height": 400,
+      "path": "images/link-previews/www-goodreads-com-book-show-42041926-the-scout-mindset-fbb907044c684b93.jpg",
+      "width": 265
+    },
+    "title": "The Scout Mindset: Why Some People See Things Clearly and Others Don't by Julia Galef | Goodreads"
+  },
+  "https://www.goodreads.com/book/show/42106244-the-behavioral-investor": {
+    "description": "Read 78 reviews from the world’s largest community for readers. From the New York Times bestselling author of the book named the best investment book of 20…",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-goodreads-com-book-show-42106244-the-behavioral-investor-978fd169088f352b.jpg",
+      "width": 311
+    },
+    "title": "The Behavioral Investor: How psychology shapes wealth, risk, and investment decisions by Daniel Crosby | Goodreads"
+  },
+  "https://www.goodreads.com/book/show/42613408-sin-remedio": {
+    "description": "Read 77 reviews from the world’s largest community for readers. Poeta frustrado, incapaz de vencer el tedio de los días y hacer algo con su vida. Ignacio E…",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-goodreads-com-book-show-42613408-sin-remedio-d3ffa0b75fbf7fba.jpg",
+      "width": 332
+    },
+    "title": "Sin remedio (Andanzas) (Spanish Edition)"
+  },
+  "https://www.goodreads.com/book/show/43373479-the-left-hand-of-darkness": {
+    "description": "Read 24.5k reviews from the world’s largest community for readers. Genly Ai is an ethnologist observing the people of the planet Gethen, a world perpetuall…",
+    "image": {
+      "height": 475,
+      "path": "images/link-previews/www-goodreads-com-book-show-43373479-the-left-hand-of-darkne-66fa7c4679f9ba9f.jpg",
+      "width": 314
+    },
+    "title": "The Left Hand of Darkness"
+  },
+  "https://www.goodreads.com/book/show/43703397-the-algebra-of-happiness": {
+    "description": "Read 834 reviews from the world’s largest community for readers. From the New York Times bestselling author, a provocative book of hard-won wisdom for achi…",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-43703397-the-algebra-of-happines-50e6ab6a0a59ef95.jpg",
+      "width": 313
+    },
+    "title": "The Algebra of Happiness: The pursuit of success, love and what it all means by Scott Galloway | Goodreads"
+  },
+  "https://www.goodreads.com/book/show/45035952-akelarre": {
+    "description": "Read 745 reviews from the world’s largest community for readers. Al investigador privado Frank Molina, borracho, marihuanero y paciente psiquiátrico, lo al…",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-45035952-akelarre-126bb968f581d0fb.jpg",
+      "width": 312
+    },
+    "title": "Akelarre (Fuera de colección) (Spanish Edition)"
+  },
+  "https://www.goodreads.com/book/show/456.Leviathan": {
+    "description": "Read 1,384 reviews from the world’s largest community for readers. New York Times bestselling author Paul Auster (The New York Trilogy) opens Leviathan wit…",
+    "image": {
+      "height": 475,
+      "path": "images/link-previews/www-goodreads-com-book-show-456-leviathan-6422d3364e01f635.jpg",
+      "width": 311
+    },
+    "title": "Leviathan"
+  },
+  "https://www.goodreads.com/book/show/50642837-interfaz": {
+    "description": "Read 4 reviews from the world’s largest community for readers. \"Blinker\" narra la historia de un hombre que tiene la habilidad de poseer las miradas ajenas…",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-goodreads-com-book-show-50642837-interfaz-3d967d79171f74d3.jpg",
+      "width": 311
+    },
+    "title": "Interfaz (Spanish Edition)"
+  },
+  "https://www.goodreads.com/book/show/53513520-the-lathe-of-heaven": {
+    "description": "Read 9,717 reviews from the world’s largest community for readers. This science fiction classic by the Hugo and Nebula Award-winning author is \"a rare and …",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-53513520-the-lathe-of-heaven-3cabec604c1a8396.jpg",
+      "width": 312
+    },
+    "title": "The Lathe of Heaven"
+  },
+  "https://www.goodreads.com/book/show/53554102-el-tiempo-de-las-amazonas": {
+    "description": "Read 165 reviews from the world’s largest community for readers. \"Si no hubiera reivindicado su derecho al placer habría vivido dichosa o al menos tranquil…",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-goodreads-com-book-show-53554102-el-tiempo-de-las-amazon-36e2cb273ffad841.jpg",
+      "width": 300
+    },
+    "title": "El tiempo de las amazonas"
+  },
+  "https://www.goodreads.com/book/show/54865422-parar-para-avanzar": {
+    "description": "Read 10 reviews from the world’s largest community for readers. En este libro se ponen de presente varias de las virtudes de la profesora, doctora y escrit…",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-54865422-parar-para-avanzar-24a7733aa9d2170.jpg",
+      "width": 311
+    },
+    "title": "Parar para avanzar (Spanish Edition)"
+  },
+  "https://www.goodreads.com/book/show/56708844-layered-money": {
+    "description": "Read 105 reviews from the world’s largest community for readers. In this fascinating deep dive into the evolution of monetary systems around the globe, Nik…",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-goodreads-com-book-show-56708844-layered-money-9a429940d7221aef.jpg",
+      "width": 300
+    },
+    "title": "Layered Money: From Gold and Dollars to Bitcoin and Central Bank Digital Currencies by Nik Bhatia | Goodreads"
+  },
+  "https://www.goodreads.com/book/show/7944987-sunset-park": {
+    "description": "Read 1,571 reviews from the world’s largest community for readers. Luminous, passionate, expansive, an emotional tour de force, Sunset Park follows the hop…",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-7944987-sunset-park-22a6a37311587d2.jpg",
+      "width": 319
+    },
+    "title": "Sunset Park"
+  },
+  "https://www.goodreads.com/book/show/7945054-notas-al-pie-en-gaza": {
+    "description": "Read 631 reviews from the world’s largest community for readers. \"Uno de los cien mejores libros de 2009\" Publishers Weekly. \"Mejor Novela Gráfica 2009\" Th…",
+    "image": {
+      "height": 340,
+      "path": "images/link-previews/www-goodreads-com-book-show-7945054-notas-al-pie-en-gaza-4f37d524f6a0c322.jpg",
+      "width": 250
+    },
+    "title": "Notas al pie de Gaza"
+  },
+  "https://www.goodreads.com/book/show/8677004-the-art-of-readable-code": {
+    "description": "Read 100 reviews from the world’s largest community for readers. As programmers, we’ve all seen source code that’s so ugly and buggy it makes our brain ach…",
+    "image": {
+      "height": 417,
+      "path": "images/link-previews/www-goodreads-com-book-show-8677004-the-art-of-readable-code-224408ca1d3c2186.jpg",
+      "width": 318
+    },
+    "title": "The Art of Readable Code: Simple and Practical Techniques for Writing Better Code by Dustin Boswell | Goodreads"
+  },
+  "https://www.hackerrank.com/challenges/sherlock-and-the-beast": {
+    "description": "Find the largest number following some rules having N digits.",
+    "image": {
+      "height": 256,
+      "path": "images/link-previews/www-hackerrank-com-challenges-sherlock-and-the-beast-b35dea78efffe6db.jpg",
+      "width": 480
+    },
+    "title": "Sherlock and The Beast | HackerRank"
+  },
+  "https://www.hammerspoon.org/": {
+    "description": "Staggeringly powerful macOS desktop automation with JavaScript. Making the runtime, funtime.",
+    "title": "Hammerspoon"
+  },
+  "https://www.imdb.com/title/tt14173636/": {
+    "description": "Joe and Angela's marriage is on thin ice. When they invite their enigmatic upstairs neighbors for a dinner party, the night spirals into unexpected places. Have they reignited the spark or lit the match that burns it all down?",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-imdb-com-title-tt14173636--5a7500a69786a63e.jpg",
+      "width": 320
+    },
+    "title": "The Invite"
+  },
+  "https://www.imdb.com/title/tt26657236/": {
+    "description": "A strange doorway appears in the basement of a furniture showroom.",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-imdb-com-title-tt26657236--5cef857f6c805e12.jpg",
+      "width": 320
+    },
+    "title": "Backrooms"
+  },
+  "https://www.imdb.com/title/tt27714581/": {
+    "description": "Sisters Nora and Agnes reunite with their estranged father, the charismatic Gustav, a once-renowned director who offers stage actress Nora a role in what he hopes will be his comeback film. When Nora turns it down, she soon discovers he has given her part to an eager young …",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-imdb-com-title-tt27714581--daf035380ca96454.jpg",
+      "width": 320
+    },
+    "title": "Sentimental Value"
+  },
+  "https://www.imdb.com/title/tt33764258/": {
+    "description": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-imdb-com-title-tt33764258--5a6a7d61a8ff4df5.jpg",
+      "width": 320
+    },
+    "title": "The Odyssey"
+  },
+  "https://www.imdb.com/title/tt37287335/": {
+    "description": "After breaking the mysterious \"One Wish Willow\" to win his crush's heart, a hopeless romantic finds himself getting exactly what he asked for but soon discovers that some desires come at a dark, sinister price.",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-imdb-com-title-tt37287335--9f34625125963943.jpg",
+      "width": 320
+    },
+    "title": "Obsession"
+  },
+  "https://www.imdb.com/title/tt45368240/": {
+    "description": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-imdb-com-title-tt45368240--1a6994ed337a36e9.jpg",
+      "width": 320
+    },
+    "title": "You Can See Everything"
+  },
+  "https://www.industrialempathy.com/posts/design-docs-at-google/": {
+    "description": "One of the key elements of Google's software engineering culture is the use of design docs for defining software designs. These are...",
+    "image": {
+      "height": 390,
+      "path": "images/link-previews/www-industrialempathy-com-posts-design-docs-at-google--89c415a6f85e6c7b.jpg",
+      "width": 480
+    },
+    "title": "Design Docs at Google"
+  },
+  "https://www.infoq.com/presentations/pact/": {
+    "unavailable": "the page has no title"
+  },
+  "https://www.instagram.com/p/BNFcfHTA0K3/": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://www.investopedia.com/terms/d/dollarcostaveraging.asp": {
+    "unavailable": "HTTP 402"
+  },
+  "https://www.irif.fr/~gc/papers/contravarianceagain.pdf": {
+    "unavailable": "not an HTML page (application/pdf)"
+  },
+  "https://www.jekyllandhide.co.uk/products/17-laptop-briefcase-colt": {
+    "unavailable": "HTTP 404"
+  },
+  "https://www.lesswrong.com/posts/NgtYDP3ZtLJaM248W/sotw-be-specific": {
+    "description": "(The Exercise Prize series of posts is the Center for Applied Rationality asking for help inventing exercises that can teach cognitive skills. The d…",
+    "image": {
+      "height": 203,
+      "path": "images/link-previews/www-lesswrong-com-posts-ngtydp3ztljam248w-sotw-be-specific-7978344079dc6bb4.jpg",
+      "width": 480
+    },
+    "title": "SotW: Be Specific — LessWrong"
+  },
+  "https://www.lynalden.com/shiller-pe-cape-ratio/": {
+    "description": "This article provides information on the Shiller PE / CAPE Ratio, along with various other ways to measure stock market valuation.",
+    "image": {
+      "height": 354,
+      "path": "images/link-previews/www-lynalden-com-shiller-pe-cape-ratio--d2b80adb9c76875d.jpg",
+      "width": 480
+    },
+    "title": "The Shiller PE (CAPE) Ratio: Current Market Valuations"
+  },
+  "https://www.manning.com/books/functional-programming-in-scala": {
+    "description": "Learn functional programming in Scala and apply it to your everyday coding challenges. Functional Programming in Scala is a serious tutorial for programmers…",
+    "image": {
+      "height": 454,
+      "path": "images/link-previews/www-manning-com-books-functional-programming-in-scala-3a249044c44d105f.jpg",
+      "width": 360
+    },
+    "title": "Functional Programming in Scala - Paul Chiusano et al."
+  },
+  "https://www.nomatribe.co/": {
+    "description": "NomaTribe organizes all-inclusive group trips across Latin America for remote workers and digital nomads. Work by day, explore by weekend, and join a community that feels like home. Apply now! 💼🌍",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-nomatribe-co--64698db0fb0dd5f6.jpg",
+      "width": 360
+    },
+    "title": "NomaTribe: Group Trips for Remote Workers & Digital Nomads in Latin America"
+  },
+  "https://www.openapis.org/": {
+    "description": "Want to learn more about OpenAPI? Take our new OpenAPI Fundamentals training course — LEARN MORE All OpenAPI Publications How to Get Involved View Latest OpenAPI Spec View Latest Arazzo Spec View New…",
+    "image": {
+      "height": 252,
+      "path": "images/link-previews/www-openapis-org--8719c8c314a74bba.jpg",
+      "width": 480
+    },
+    "title": "OpenAPI Initiative"
+  },
+  "https://www.range.co/blog/better-tech-specs": {
+    "description": "Writing a design document doesn’t need to take a lot of time and ideally saves you time in the future. Learn from a former Google & Medium engineer.",
+    "image": {
+      "height": 227,
+      "path": "images/link-previews/www-range-co-blog-better-tech-specs-db293f3ff52a7619.jpg",
+      "width": 480
+    },
+    "title": "Better Tech Specs: Technical Design Document | Range"
+  },
+  "https://www.recurse.com/": {
+    "description": "The Recurse Center is a self-directed, community-driven educational retreat for programmers in New York City.",
+    "image": {
+      "height": 252,
+      "path": "images/link-previews/www-recurse-com--ce7d1ad8f5fdc044.jpg",
+      "width": 480
+    },
+    "title": "The Recurse Center"
+  },
+  "https://www.ruellesvertesdemontreal.ca/": {
+    "description": "Ce site vise à faire découvrir les ruelles vertes de Montréal et regroupe les projets des éco-quartiers et du Regroupement, en lien avec celle-ci. Vous y trouverez notamment projet de verdissement, de sécurisation et apaisement de la circulation, vidéo promotionnelle, Vue de …",
+    "title": "Montréal | Ruelles vertes de Montréal | Québec"
+  },
+  "https://www.rust-lang.org/": {
+    "description": "A language empowering everyone to build reliable and efficient software.",
+    "image": {
+      "height": 240,
+      "path": "images/link-previews/www-rust-lang-org--cca1c3eea0ef1237.jpg",
+      "width": 480
+    },
+    "title": "Rust Programming Language"
+  },
+  "https://www.safaribooksonline.com/library/view/programming-scala/9780596801908/ch08s12.html": {
+    "unavailable": "HTTP 403"
+  },
+  "https://www.strava.com/activities/824379304": {
+    "description": "Strava connects millions of runners, cyclists, hikers, walkers and other active people through the sports they love – all on our mobile app and website.",
+    "title": "Strava | Running, Cycling & Hiking App - Train, Track & Share"
+  },
+  "https://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html": {
+    "unavailable": "the page gives only a title, and the page names no image"
+  },
+  "https://www.wartremover.org/doc/warts.html": {
+    "description": "A flexible Scala linter",
+    "title": "Wartremover : Built-in Warts"
+  },
+  "https://www.youtube.com/user/measureofdoubt/videos": {
+    "unavailable": "HTTP 404"
+  },
+  "https://www.youtube.com/watch?v=-fny99f8amM": {
+    "description": "crisalist",
+    "image": {
+      "height": 360,
+      "path": "images/link-previews/www-youtube-com-watch-v-fny99f8amm-4db55406a96871f7.jpg",
+      "width": 480
+    },
+    "title": "HyperNormalisation 2016"
+  },
+  "https://www.youtube.com/watch?v=8LusJS5-AGo": {
+    "description": "Tushar Roy - Coding Made Simple",
+    "image": {
+      "height": 360,
+      "path": "images/link-previews/www-youtube-com-watch-v-8lusjs5-ago-d59728a5727513d6.jpg",
+      "width": 480
+    },
+    "title": "0/1 Knapsack Problem Dynamic Programming"
+  },
+  "https://www.youtube.com/watch?v=GKIfu1WtSz4": {
+    "description": "Scala Days Conferences",
+    "image": {
+      "height": 360,
+      "path": "images/link-previews/www-youtube-com-watch-v-gkifu1wtsz4-5ffe8b8c10ce0f8b.jpg",
+      "width": 480
+    },
+    "title": "Roll Your Own Shapeless - by Daniel Spiewak"
+  },
+  "https://www.youtube.com/watch?v=Mw_Jnn_Y5iA": {
+    "description": "InfoQ",
+    "image": {
+      "height": 360,
+      "path": "images/link-previews/www-youtube-com-watch-v-mw-jnn-y5ia-fb5d6cbfb7a3e042.jpg",
+      "width": 480
+    },
+    "title": "Scala Monads: Declutter Your Code With Monadic Design"
+  },
+  "https://www.youtube.com/watch?v=OW-5cyE0ec8": {
+    "unavailable": "HTTP 404"
+  },
+  "https://www.youtube.com/watch?v=QVdBPvOOjBA": {
+    "description": "NYC Haskell User's Group",
+    "image": {
+      "height": 360,
+      "path": "images/link-previews/www-youtube-com-watch-v-qvdbpvoojba-5f300b15c2a1a24.jpg",
+      "width": 480
+    },
+    "title": "Partial Derivatives of Regular Expressions"
+  },
+  "https://www.youtube.com/watch?v=S6fbYi9KRuQ&feature=youtu.be": {
+    "unavailable": "HTTP 403"
+  },
+  "https://www.youtube.com/watch?v=YUCwr1Y6bFI": {
+    "description": "Emily Xie",
+    "image": {
+      "height": 360,
+      "path": "images/link-previews/www-youtube-com-watch-v-yucwr1y6bfi-fe4cd7e6a87b572d.jpg",
+      "width": 480
+    },
+    "title": "OSCON 2016: Dissecting Git's Guts - Git Internals - Emily Xie"
+  },
+  "https://www.youtube.com/watch?v=ZzsK8Am6dKU": {
+    "description": "Stanford",
+    "image": {
+      "height": 360,
+      "path": "images/link-previews/www-youtube-com-watch-v-zzsk8am6dku-b0c21552eba3be1a.jpg",
+      "width": 480
+    },
+    "title": "Parsing with Derivatives"
+  },
+  "https://www.youtube.com/watch?v=e6LOWKVq5sQ": {
+    "description": "dumbmatter",
+    "image": {
+      "height": 360,
+      "path": "images/link-previews/www-youtube-com-watch-v-e6lowkvq5sq-881852a713e61c9c.jpg",
+      "width": 480
+    },
+    "title": "Disco Stu - If these trends continue..."
+  },
+  "https://www.youtube.com/watch?v=hmX2s3pe_qk": {
+    "description": "InfoQ",
+    "image": {
+      "height": 360,
+      "path": "images/link-previews/www-youtube-com-watch-v-hmx2s3pe-qk-ce14b21c889a1b95.jpg",
+      "width": 480
+    },
+    "title": "The Interpreter Pattern Revisited"
+  },
+  "https://www.youtube.com/watch?v=xOlhR_2QCXY": {
+    "description": "CS Dojo",
+    "image": {
+      "height": 360,
+      "path": "images/link-previews/www-youtube-com-watch-v-xolhr-2qcxy-57ed020713f53327.jpg",
+      "width": 480
+    },
+    "title": "0-1 Knapsack Problem (Dynamic Programming)"
+  },
+  "https://www.youtube.com/watch?v=yJpivIXsSSU": {
+    "description": "The Pragmatic Engineer",
+    "image": {
+      "height": 360,
+      "path": "images/link-previews/www-youtube-com-watch-v-yjpivixsssu-12591e2f0b4c9141.jpg",
+      "width": 480
+    },
+    "title": "A Philosophy of Software Design: Book Review and Verdict"
+  },
+  "https://x.st/continued-fraction-streams/": {
+    "description": "Every real number can be represented as a potentially infinite stream of digits and also as a potentially infinite stream of continued fraction coefficients, for example:",
+    "title": "Continued Fraction Streams"
+  },
+  "https://x.st/non-empty-recursion-in-elm/": {
+    "description": "Elm requires functions to be total, one consequence of which is that functions on lists must handle the empty list. For example, since the empty list has no head element, List.head has the type:",
+    "title": "Non-Empty Recursion in Elm"
+  },
+  "https://yazi-rs.github.io/": {
+    "description": "Blazing fast terminal file manager written in Rust, based on async I/O.",
+    "image": {
+      "height": 256,
+      "path": "images/link-previews/yazi-rs-github-io--dd0902157fe584a3.jpg",
+      "width": 256
+    },
+    "title": "Yazi"
+  },
+  "https://youtu.be/Mw_Jnn_Y5iA?t=20m39s": {
+    "description": "InfoQ",
+    "image": {
+      "height": 360,
+      "path": "images/link-previews/youtu-be-mw-jnn-y5ia-t-20m39s-cbb8352f277012eb.jpg",
+      "width": 480
+    },
+    "title": "Scala Monads: Declutter Your Code With Monadic Design"
+  },
+  "https://zio.dev/docs/datatypes/datatypes_managed": {
+    "unavailable": "HTTP 404"
+  },
+  "https://zio.dev/docs/datatypes/datatypes_stream": {
+    "unavailable": "HTTP 404"
+  }
+}

@@ -403,6 +403,110 @@ html.dark .ai-disclosure {
   border-top-color: #555;
 }
 
+/* The card of a link, shown by initLinkPreviews in scripts/main.js while the
+   pointer rests on the link. A picture that is wider than tall lies across the
+   top of the card; an upright one, such as a book cover, stands beside the text. */
+.link-preview {
+  position: absolute;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 320px;
+  max-width: calc(100vw - 16px);
+  overflow: hidden;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #222;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .15s ease, visibility 0s linear .15s;
+}
+
+.link-preview.is-shown {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .15s ease;
+}
+
+.link-preview__image {
+  width: 100%;
+  max-height: 170px;
+  object-fit: cover;
+  background-color: #eee;
+}
+
+.link-preview__text {
+  padding: 10px 12px 11px;
+  min-width: 0;
+}
+
+.link-preview__title {
+  font-weight: bold;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.link-preview__description {
+  margin-top: 5px;
+  color: #555;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.link-preview__site {
+  margin-top: 7px;
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link-preview--upright {
+  display: flex;
+  align-items: flex-start;
+}
+
+.link-preview--upright .link-preview__image {
+  flex: none;
+  width: 96px;
+  max-height: none;
+}
+
+.link-preview--upright .link-preview__text {
+  flex: 1;
+}
+
+html.dark .link-preview {
+  border-color: #555;
+  background-color: #262323;
+  color: #f2f2f2;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+}
+
+html.dark .link-preview__image {
+  background-color: #333;
+}
+
+html.dark .link-preview__description {
+  color: #bbb;
+}
+
+html.dark .link-preview__site {
+  color: #888;
+}
+
 /* Tag links, rendered as pills by tagPillsField in site.hs. The
    `html.dark` rules repeat the border because `html.dark a` is more
    specific than `.tag__pill` alone. */

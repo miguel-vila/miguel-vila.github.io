@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 {-# LANGUAGE OverloadedStrings #-}
 import           Data.Monoid (mappend)
-import           Data.List (sortOn, intersperse, intercalate, isPrefixOf, nub)
+import           Data.List (sortOn, intersperse, intercalate, isPrefixOf, nub, stripPrefix)
 import           Hakyll
 import           Hakyll.Web.Template.Context (getItemUTC)
 import           Control.Applicative
@@ -32,21 +32,27 @@ import qualified Data.Text.Encoding as T
 import           Data.Word (Word8)
 import           Data.Char (toLower)
 import           System.Directory (findExecutable)
-import           System.Environment (lookupEnv)
+import           System.Environment (getArgs, lookupEnv)
 import           System.Exit (ExitCode(..), die)
-import           System.FilePath (dropExtension, replaceExtension, takeExtension)
+import           System.FilePath (dropExtension, replaceExtension, takeExtension, (-<.>))
 import           System.IO (IOMode(ReadMode), withBinaryFile)
 import           System.Process (readProcessWithExitCode)
 import           Text.HTML.TagSoup (Attribute, Tag(TagOpen, TagClose), parseTags)
 -- NB: only the *type* `Image` is imported (no data constructor) so it does not
 -- clash with Pandoc's `Image` inline constructor used in makeImagesResponsive.
 import           Codec.Picture
-                   ( Image, DynamicImage(..), PixelRGB8(..), PixelRGBA8(..)
-                   , decodeImage, convertRGB8, convertRGBA8
+                   ( Image, PixelRGB8(..)
+                   , decodeImage, convertRGB8
                    , generateImage, pixelAt, imageWidth, imageHeight )
-import           Codec.Picture.Types (convertImage, pixelFold, pixelMap)
+import           Codec.Picture.Types (convertImage, pixelFold)
 import           Codec.Picture.Jpg (encodeJpegAtQuality)
 import           Codec.Picture.Extra (crop, scaleBilinear)
+
+import           LinkPreviews
+                   ( Card(..), Thumbnail(..), Retry(..)
+                   , previewStore, linkPreviewRules, withLinkPreviews
+                   , updatePreviewStore )
+import           Raster (flattened, scaleToWidth)
 
 --------------------------------------------------------------------------------
 -- Used to specify whether to take all or some of an item list
@@ -140,6 +146,7 @@ imageUserPattern :: Drafts -> Pattern
 imageUserPattern drafts =
     contentPattern drafts .||. "index.html" .||. "templates/*" .||. "css/*"
         .||. "scripts/*" .||. "code/*" .||. "assets/*"
+        .||. fromList [previewStore]
 
 -- The images whose path is somewhere in the text of a user. Any text counts,
 -- so the image is found in whatever names it: an <img>, the `image:` of a
@@ -409,33 +416,6 @@ resizeToWidth w bytes = do
     return . LBS.toStrict . encodeJpegAtQuality copyQuality
            . convertImage . scaleToWidth w . flattened $ dyn
 
-scaleToWidth :: Int -> Image PixelRGB8 -> Image PixelRGB8
-scaleToWidth w img = scaleBilinear w h img
-  where
-    h = max 1 (round (fromIntegral (imageHeight img) * ratio))
-    ratio = fromIntegral w / fromIntegral (imageWidth img) :: Double
-
--- JPEG has no alpha channel, so transparency is resolved before the scaling
--- that would otherwise bleed the colors hidden under it. White is what both
--- themes show behind an image: the light one directly, the dark one through the
--- invert filter it puts over the whole page.
-flattened :: DynamicImage -> Image PixelRGB8
-flattened dyn
-    | transparent dyn = pixelMap onWhite (convertRGBA8 dyn)
-    | otherwise       = convertRGB8 dyn
-  where
-    onWhite (PixelRGBA8 r g b a) = PixelRGB8 (over r a) (over g a) (over b a)
-    over c a = fromIntegral
-        ((fromIntegral c * fromIntegral a + 255 * (255 - fromIntegral a)) `div` 255 :: Int)
-
-transparent :: DynamicImage -> Bool
-transparent dyn = case dyn of
-    ImageYA8 _    -> True
-    ImageYA16 _   -> True
-    ImageRGBA8 _  -> True
-    ImageRGBA16 _ -> True
-    _             -> False
-
 -- Point every <img> at what was built from its image: a still image gains a
 -- `srcset` of its copies, a GIF gives way to the <video> of its clip. This runs
 -- on the rendered page, after relativizeUrls, because post images are written
@@ -631,8 +611,79 @@ bigEndian n i bs =
     foldl (\acc b -> acc * 256 + fromIntegral b) 0
         <$> mapM (\k -> byteAt k bs) [i .. i + n - 1]
 
+--------------------------------------------------------------------------------
+-- Link previews
+--
+-- The cards themselves are the work of the LinkPreviews module. Here is what
+-- it has to be told about this site.
+
+-- The addresses the site has been published at. A link to any of them leads to
+-- this site.
+siteOrigins :: [String]
+siteOrigins =
+    [ scheme ++ host
+    | scheme <- ["https://", "http://"]
+    , host   <- ["invariante.co", "miguel-vila.github.io"] ]
+
+-- The path on this site that a link leads to, when it leads to this site and
+-- not out of it or to a place in the same page.
+sitePath :: String -> Maybe FilePath
+sitePath href = case mapMaybe (`stripPrefix` page) siteOrigins of
+    path : _ -> Just (dropLeadingSlash path)
+    []       -> case page of
+        '/' : '/' : _ -> Nothing  -- another host, on the scheme of this page
+        '/' : path    -> Just path
+        _             -> Nothing
+  where
+    page = takeWhile (`notElem` ("#?" :: String)) href
+
+-- The card of a link to one of the posts, made from what the post says about
+-- itself. Its picture is the social card of the post.
+postCard :: String -> Compiler (Maybe Card)
+postCard href = case sitePath href of
+    Just path | "posts/" `isPrefixOf` path, takeExtension path == ".html" -> do
+        posts <- getMatches (fromList [fromFilePath (path -<.> "md")])
+        case posts of
+            [post] -> cardOf <$> getMetadata post
+            _      -> return Nothing
+    _ -> return Nothing
+  where
+    cardOf md = do
+        title <- lookupString "title" md
+        return Card
+            { cardTitle       = title
+            , cardDescription = lookupString "description" md
+            , cardImage       = socialCard <$> lookupString "image" md
+            }
+    socialCard image
+        | isRasterImage image =
+            Thumbnail (toOgPath (dropLeadingSlash image)) ogWidth ogHeight
+        -- Its size is not known, and a card lays itself out from the shape of
+        -- its picture. The Open Graph shape is the one that crops it least.
+        | otherwise = Thumbnail (dropLeadingSlash image) ogWidth ogHeight
+
+-- Every content file, drafts too: a draft is written with its cards in place.
+contentFiles :: IO [FilePath]
+contentFiles = do
+    files <- getRecursiveContents (shouldIgnoreFile defaultConfiguration) "."
+    return (filter (matches (contentPattern WithDrafts) . fromFilePath) files)
+
+collectLinkPreviews :: [String] -> IO ()
+collectLinkPreviews options = do
+    retry <- case options of
+        []          -> return KeepUnavailable
+        ["--retry"] -> return RetryUnavailable
+        _           -> die "usage: site previews [--retry]\n\
+                           \  --retry  ask again the pages that gave no card"
+    updated <- updatePreviewStore retry (isJust . sitePath) =<< contentFiles
+    either die return updated
+
 main :: IO ()
-main = draftsFromEnvironment >>= hakyll . site
+main = do
+    arguments <- getArgs
+    case arguments of
+        "previews" : options -> collectLinkPreviews options
+        _                    -> draftsFromEnvironment >>= hakyll . site
 
 site :: Drafts -> Rules ()
 site drafts = do
@@ -676,6 +727,8 @@ site drafts = do
                 route   (customRoute (clipPath file . toFilePath))
                 compile (clipCompiler file)
 
+    linkPreviewRules
+
     match "css/*" $ do
         route   idRoute
         compile compressCssCompiler
@@ -703,6 +756,7 @@ site drafts = do
             route $ setExtension "html"
             compile $ responsiveImagesCompiler
                 >>= loadAndApplyTemplate "templates/post.html" tagsPostCtx
+                >>= withLinkPreviews postCard
                 >>= loadAndApplyTemplate "templates/default.html" tagsPostCtx
                 >>= relativizeUrls
                 >>= serveBuiltMedia manifest
@@ -725,6 +779,7 @@ site drafts = do
         route $ setExtension "html"
         compile $ responsiveImagesCompiler
             >>= loadAndApplyTemplate "templates/post.html" tagsPostCtx
+            >>= withLinkPreviews postCard
             >>= loadAndApplyTemplate "templates/default.html" tagsPostCtx
             >>= relativizeUrls
             >>= serveBuiltMedia manifest
@@ -748,7 +803,10 @@ site drafts = do
         route $ setExtension "html"
         compile $ responsiveImagesCompiler
             >>= loadAndApplyTemplate "templates/post.html"    tagsPostCtx
+            -- The feed is made from this snapshot, so the cards are written
+            -- after it: a feed reader has no use for them.
             >>= saveSnapshot "content"
+            >>= withLinkPreviews postCard
             >>= loadAndApplyTemplate "templates/disqus.html"  tagsPostCtx
             >>= loadAndApplyTemplate "templates/default.html" tagsPostCtx
             >>= relativizeUrls
@@ -812,6 +870,7 @@ nonPostPage manifest name =
     create [ name ] $ do
         route (setExtension ".html")
         compile $ responsiveImagesCompiler
+            >>= withLinkPreviews postCard
             >>= loadAndApplyTemplate "templates/default.html" siteCtx
             >>= relativizeUrls
             >>= serveBuiltMedia manifest
