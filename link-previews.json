@@ -1444,6 +1444,9 @@
   "https://www.facebook.com/notes/facebook-engineering/tao-the-power-of-the-graph/10151525983993920/": {
     "unavailable": "the page gives only a title, and the page names no image"
   },
+  "https://www.goodreads.com/author/show/1974702.Marvel_Moreno": {
+    "unavailable": "its site answers other pages and refuses this one"
+  },
   "https://www.goodreads.com/book/show/10126453-economics-in-one-lesson": {
     "description": "Read 2,061 reviews from the world’s largest community for readers. Over a million copies sold! A fundamental influence on modern libertarianism, this class…",
     "image": {
@@ -1452,6 +1455,15 @@
       "width": 128
     },
     "title": "Economics in One Lesson: The Shortest and Surest Way to Understand Basic Economics by Henry Hazlitt | Goodreads"
+  },
+  "https://www.goodreads.com/book/show/10127019-the-lean-startup": {
+    "description": "Read 5,342 reviews from the world’s largest community for readers. Most new businesses fail. But most of those failures are preventable.The Lean Startup is…",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-10127019-the-lean-startup-12241199c9b3fcf6.jpg",
+      "width": 313
+    },
+    "title": "The Lean Startup"
   },
   "https://www.goodreads.com/book/show/11809938-qu-es-el-tao": {
     "description": "Read 85 reviews from the world’s largest community for readers. In this overview, Eastern philosophies scholar Alan Watts offers an entertaining and brilli…",
@@ -1525,6 +1537,15 @@
     },
     "title": "1984"
   },
+  "https://www.goodreads.com/book/show/18176747-the-hard-thing-about-hard-things": {
+    "description": "Read 4,752 reviews from the world’s largest community for readers. A lot of people talk about how great it is to start a business, but only Ben Horowitz is…",
+    "image": {
+      "height": 400,
+      "path": "images/link-previews/www-goodreads-com-book-show-18176747-the-hard-thing-about-ha-316fe99a9d8c917a.jpg",
+      "width": 265
+    },
+    "title": "The Hard Thing About Hard Things: Building a Business When There Are No Easy Answers―Straight Talk on the Challenges of Entrepreneurship by Ben Horowitz | Goodreads"
+  },
   "https://www.goodreads.com/book/show/18215039-the-senior-software-engineer": {
     "description": "Read 21 reviews from the world’s largest community for readers. A guide for making the most of your career. You already write great code, and can figure o…",
     "image": {
@@ -1570,6 +1591,24 @@
     },
     "title": "Los surcos del azar"
   },
+  "https://www.goodreads.com/book/show/197189641-simone-weil": {
+    "description": "Read 12 reviews from the world’s largest community for readers. This Very Short Introduction provides an overview of the intriguing and provocative life an…",
+    "image": {
+      "height": 154,
+      "path": "images/link-previews/www-goodreads-com-book-show-197189641-simone-weil-a1551900d7766654.jpg",
+      "width": 97
+    },
+    "title": "Simone Weil: A Very Short Introduction"
+  },
+  "https://www.goodreads.com/book/show/204250558-the-genesis-book": {
+    "description": "Read 23 reviews from the world’s largest community for readers. Bitcoin didn't emerge overnight. Long before Satoshi Nakamoto published the Bitcoin white …",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-204250558-the-genesis-book-e0918a5186b88c51.jpg",
+      "width": 320
+    },
+    "title": "The Genesis Book: The Story of the People and Projects That Inspired Bitcoin by Aaron van Wirdum | Goodreads"
+  },
   "https://www.goodreads.com/book/show/205583001-vida-y-muerte-del-cartel-de-medell-n": {
     "description": "Read 23 reviews from the world’s largest community for readers. El increíble relato en primera persona de Carlos Lehder sobre su vida como narcotraficante …",
     "image": {
@@ -1588,6 +1627,15 @@
     },
     "title": "The Bezzle"
   },
+  "https://www.goodreads.com/book/show/20579803-pragmatic-capitalism": {
+    "description": "Read 36 reviews from the world’s largest community for readers. Being successful in the modern world of finance requires a more in-depth understanding of o…",
+    "image": {
+      "height": 475,
+      "path": "images/link-previews/www-goodreads-com-book-show-20579803-pragmatic-capitalism-b695444a10ad74fb.jpg",
+      "width": 313
+    },
+    "title": "Pragmatic Capitalism: What Every Investor Needs to Know about Money and Finance by Cullen Roche | Goodreads"
+  },
   "https://www.goodreads.com/book/show/20638854-plegarias-nocturnas": {
     "description": "Read 189 reviews from the world’s largest community for readers. Plegarias nocturnas es una novela negra. Plegarias nocturnas es una historia de amor. Man…",
     "image": {
@@ -1596,6 +1644,15 @@
       "width": 278
     },
     "title": "Plegarias nocturnas (Spanish Edition)"
+  },
+  "https://www.goodreads.com/book/show/217387756-don-t-talk-about-politics": {
+    "description": "Read 95 reviews from the world’s largest community for readers. Democracy is dying because we are clinging to a dangerous and outdated myth: talking about…",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-goodreads-com-book-show-217387756-don-t-talk-about-polit-de25910a00a6ba76.jpg",
+      "width": 312
+    },
+    "title": "Don't Talk About Politics: How to Change 21st-Century Minds by Sarah Stein Lubrano | Goodreads"
   },
   "https://www.goodreads.com/book/show/2334393.El_Aleph": {
     "description": "Read 3,628 reviews from the world’s largest community for readers. Short stories explore the limits of science, human desire, intelligence, identity, and i…",
@@ -1623,6 +1680,15 @@
       "width": 276
     },
     "title": "Satanás"
+  },
+  "https://www.goodreads.com/book/show/24234145-the-will-to-change": {
+    "description": "Read 5,534 reviews from the world’s largest community for readers. From New York Times bestselling author, feminist pioneer, and cultural icon bell hooks, …",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-goodreads-com-book-show-24234145-the-will-to-change-e1adc56d0e068d43.jpg",
+      "width": 312
+    },
+    "title": "The Will to Change: Men, Masculinity, and Love"
   },
   "https://www.goodreads.com/book/show/25238425-the-effective-engineer": {
     "description": "Read 255 reviews from the world’s largest community for readers. The most effective engineers — the ones who have risen to become distinguished engineers a…",
@@ -1668,6 +1734,15 @@
       "width": 313
     },
     "title": "Skin in the Game: The Hidden Asymmetries in Daily Life"
+  },
+  "https://www.goodreads.com/book/show/38213061-leviathan-wakes": {
+    "description": "Read 23.7k reviews from the world’s largest community for readers. From a New York Times bestselling and Hugo award-winning author comes a modern masterwor…",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-goodreads-com-book-show-38213061-leviathan-wakes-663827cef89fd6b6.jpg",
+      "width": 311
+    },
+    "title": "Leviathan Wakes (The Expanse, #1)"
   },
   "https://www.goodreads.com/book/show/39996759-a-philosophy-of-software-design": {
     "description": "Read 578 reviews from the world’s largest community for readers. This book addresses the topic of software how to decompose complex software systems into …",
@@ -1750,6 +1825,15 @@
     },
     "title": "Leviathan"
   },
+  "https://www.goodreads.com/book/show/48496334-piranesi": {
+    "description": "Read 101k reviews from the world’s largest community for readers. In his notebooks, day after day, he makes a clear and careful record of its wonders: the …",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-48496334-piranesi-8c20f087735a75e3.jpg",
+      "width": 338
+    },
+    "title": "Piranesi"
+  },
   "https://www.goodreads.com/book/show/50642837-interfaz": {
     "description": "Read 4 reviews from the world’s largest community for readers. \"Blinker\" narra la historia de un hombre que tiene la habilidad de poseer las miradas ajenas…",
     "image": {
@@ -1785,6 +1869,15 @@
       "width": 311
     },
     "title": "Parar para avanzar (Spanish Edition)"
+  },
+  "https://www.goodreads.com/book/show/56525263-the-wandering-earth": {
+    "description": "Read 1,187 reviews from the world’s largest community for readers. Cixin Liu is China's bestselling science fiction author and one of the most important vo…",
+    "image": {
+      "height": 479,
+      "path": "images/link-previews/www-goodreads-com-book-show-56525263-the-wandering-earth-d293ca04204b6750.jpg",
+      "width": 315
+    },
+    "title": "The Wandering Earth"
   },
   "https://www.goodreads.com/book/show/56708844-layered-money": {
     "description": "Read 105 reviews from the world’s largest community for readers. In this fascinating deep dive into the evolution of monetary systems around the globe, Nik…",
