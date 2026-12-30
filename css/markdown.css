@@ -44,12 +44,6 @@ article, article * img {
   max-width: 100%;
 }
 
-blockquote {
-  border-left: 1px solid;
-  margin-left: 20px;
-  padding-left: 20px;
-}
-
 @media (max-width: 1000px) {
   body {
     font-size: 190%;

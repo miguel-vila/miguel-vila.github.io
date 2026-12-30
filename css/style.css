@@ -307,6 +307,8 @@ html.dark {
     color: #fff; }
   html.dark .book-cover {
     box-shadow: 0 4px 8px rgba(255,255,255,0.1); }
+  html.dark blockquote:not([class])::before {
+    color: #e0674c; }
   html.dark .homepage__strengths {
     border-left-color: #fff; }
   html.dark .homepage__muted {
@@ -378,9 +380,25 @@ html.dark .theme__icon--dark {
 .info:nth-child(1) {
   margin-bottom: 7px; }
 
-blockquote {
-  margin-left: 12px;
-  padding-left: 12px; }
+/* A quote has no bar. A large opening quotation mark stands in the space that
+   the padding keeps free at its left. A blockquote with a class is the
+   fallback of a third-party embed, which styles itself. */
+blockquote:not([class]) {
+  position: relative;
+  margin: 34px 0;
+  padding: 0 0 0 66px; }
+  blockquote:not([class])::before {
+    content: "\201C";
+    position: absolute;
+    left: 0;
+    top: -4px;
+    font-size: 88px;
+    line-height: 1;
+    color: #c2452d; }
+  blockquote:not([class]) p {
+    margin: 0 0 14px; }
+  blockquote:not([class]) p:last-child {
+    margin-bottom: 0; }
 
 /* AI-assistance notice. A post declares `ai_assistance` in its front matter;
    the disclosure sits at the end of the post. */
@@ -629,9 +647,10 @@ html.dark .tag__pill:hover {
   div.note {
     margin: 0px; }
 
-  blockquote {
-    margin-left: 0px;
-    margin-right: 0px; }
+  blockquote:not([class]) {
+    padding-left: 46px; }
+    blockquote:not([class])::before {
+      font-size: 62px; }
 
   .image__article {
     float: none;
