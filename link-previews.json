@@ -224,6 +224,24 @@
     },
     "title": "IBM Developer"
   },
+  "http://www.imdb.com/title/tt2316411": {
+    "description": "A mild-mannered college professor discovers a look-alike actor and delves into the other man's private affairs.",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-imdb-com-title-tt2316411-88106e02e5397772.jpg",
+      "width": 320
+    },
+    "title": "Enemy"
+  },
+  "http://www.imdb.com/title/tt4645330/": {
+    "description": "Acclaimed writer and historian Deborah E. Lipstadt must battle for historical truth to prove the Holocaust actually occurred when David Irving, a renowned denier, sues her for libel.",
+    "image": {
+      "height": 480,
+      "path": "images/link-previews/www-imdb-com-title-tt4645330--4470389e4e765553.jpg",
+      "width": 320
+    },
+    "title": "Denial"
+  },
   "http://www.lihaoyi.com/fastparse/": {
     "unavailable": "HTTP 404"
   },
