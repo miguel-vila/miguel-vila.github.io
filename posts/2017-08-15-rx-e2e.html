@@ -147,8 +147,8 @@ extraer el <em>token</em> y usarlo para consumir el segundo servicio. Así que l
 es ¿cómo podemos lograr ese “abrir la bandeja de entrada”?</p>
 <p>Voy a mostrar como lo hicimos y como encontramos que <a href="http://reactivex.io/"><em>reactive extensions</em></a> nos podría
 servir para lograrlo.</p>
-<p>Primero cabe decir que para enviar correos usamos <a href="https://aws.amazon.com/ses/"><em>SES</em></a>
-de Amazon. Nuestro código usa el <a href="https://aws.amazon.com/sdk-for-java/"><em>SDK</em></a> que
+<p>Primero cabe decir que para enviar correos usamos <a href="https://aws.amazon.com/ses/" data-preview-title="Cloud Email Sending Service - Amazon Simple Email Service - AWS" data-preview-description="Amazon Simple Email Service (SES) is a cost-effective, flexible, and scalable email service provider that allows developers to send email from within any application."><em>SES</em></a>
+de Amazon. Nuestro código usa el <a href="https://aws.amazon.com/sdk-for-java/" data-preview-title="AWS SDK for Java" data-preview-description="Develop and deploy applications with the AWS SDK for Java. The SDK makes it easy to call AWS services using idiomatic Java APIs."><em>SDK</em></a> que
 realmente solo hace una solicitud HTTP a un servidor de Amazon. Además los <em>tests e2e</em>
 se ejecutan en un proceso distinto al servicio que queríamos <em>testear</em>.</p>
 <p>Decidimos hacer lo siguiente: los <em>tests</em> levantan un servidor embebido que simula ser
@@ -218,7 +218,7 @@ de esta clase van a poder ver el <code>Observable</code> pero no el <code>Behavi
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Dado que <code>BehaviorSubject</code> es una subclase de <code>Observable</code> podemos hacer este último paso
-(si han visto los futuros y promesas sabrán que por ahí hay <a href="https://github.com/scala/scala/blob/804a4cc1ff9fa159c576be7c685dbb81220c11da/src/library/scala/concurrent/impl/Promise.scala#L21">una idea similar</a>)-</p>
+(si han visto los futuros y promesas sabrán que por ahí hay <a href="https://github.com/scala/scala/blob/804a4cc1ff9fa159c576be7c685dbb81220c11da/src/library/scala/concurrent/impl/Promise.scala#L21" data-preview-title="scala/src/library/scala/concurrent/impl/Promise.scala at 804a4cc1ff9fa159c576be7c685dbb81220c11da · scala/scala" data-preview-description="Scala 2 compiler and standard library. Scala 2 bugs at https://github.com/scala/bug; Scala 3 at https://github.com/scala/scala3 - scala/scala" data-preview-image="/images/link-previews/github-com-scala-scala-blob-804a4cc1ff9fa159c576be7c685dbb81-46dd8d5b09826325.jpg" data-preview-image-width="480" data-preview-image-height="240">una idea similar</a>)-</p>
 <p>Ahora veamos como se escribiría un test:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode scala"><code class="sourceCode scala"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> org<span class="op">.</span>scalatest<span class="op">.</span>concurrent<span class="op">.</span>ScalaFutures</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> org<span class="op">.</span>scalatest<span class="op">.</span>_</span>
