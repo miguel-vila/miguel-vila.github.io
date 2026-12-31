@@ -316,11 +316,14 @@ imageWidths = [480, 960, 1440, 1920]
 -- is stated here. Narrower slots - floats, galleries - are left to over-state
 -- their width: the browser then takes a step larger than it needs, never one
 -- too small to stay sharp.
---
--- css/style.css caps the column of the text at 52rem (--column-width) and
--- insets its content by 15 px a side.
+-- markdown.css caps the body at 1000 px and insets the article by 30 px a side.
+bodyWidth, contentWidth :: Int
+bodyWidth    = 1000
+contentWidth = bodyWidth - 60
+
 imageSizes :: String
-imageSizes = "(max-width: 52rem) 100vw, calc(52rem - 30px)"
+imageSizes =
+    "(max-width: " ++ show bodyWidth ++ "px) 100vw, " ++ show contentWidth ++ "px"
 
 copyQuality :: Word8
 copyQuality = 82

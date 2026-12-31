@@ -93,8 +93,7 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
 - Disqus serves the comments of a post. A page loads nothing of Disqus until the
   reader asks for the comments (`scripts/main.js`, `initComments`).
 - A Plotly chart is the `<div class="plotly-graph-div">` and the `<script>` of a
-  Plotly export, pasted as they are, in a post with `include_plotly: true`. A
-  chart is wider than the text column on a wide screen, as a recording is. In a
+  Plotly export, pasted as they are, in a post with `include_plotly: true`. In a
   narrow column `scripts/plotly-charts.js` gives it a layout that can be read
   there, without the labels that are pinned to a value of its x axis: the text
   must say what a chart needs them for.
