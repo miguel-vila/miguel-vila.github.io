@@ -62,7 +62,10 @@
             // Choose the theme before the first paint: with this in scripts/main.js
             // a dark-mode reader saw a white flash on every page load.
             // scripts/main.js owns the toggle from here on.
+            // `js` tells the stylesheet that scripts/main.js will run, so the
+            // first paint already has the layout that the script arrives at.
             (function () {
+                document.documentElement.className += ' js';
                 var saved = null;
                 try { saved = localStorage.getItem('theme'); } catch (e) {}
                 var dark = saved

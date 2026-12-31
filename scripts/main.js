@@ -26,8 +26,8 @@ function initNotes() {
 		if (!content || !header) {
 			return;
 		}
-		content.classList.add('hide');
-		header.addEventListener('click', () => content.classList.toggle('hide'));
+		// The stylesheet keeps a note closed until it has this class
+		header.addEventListener('click', () => content.classList.toggle('is-open'));
 	});
 }
 
@@ -436,6 +436,7 @@ function initGalleries() {
 		controls.append(prev, dots, next);
 
 		gallery.replaceChildren(slides, controls);
+		gallery.classList.add('is-ready');
 
 		let current = 0;
 
