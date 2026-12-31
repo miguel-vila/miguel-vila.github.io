@@ -36,6 +36,7 @@ import           System.Environment (getArgs, lookupEnv)
 import           System.Exit (ExitCode(..), die)
 import           System.FilePath (dropExtension, replaceExtension, takeExtension, (-<.>))
 import           System.IO (IOMode(ReadMode), withBinaryFile)
+import           Network.URI (escapeURIString, isUnescapedInURI)
 import           System.Process (readProcessWithExitCode)
 import           Text.HTML.TagSoup (Attribute, Tag(TagOpen, TagClose), parseTags)
 -- NB: only the *type* `Image` is imported (no data constructor) so it does not
@@ -885,11 +886,37 @@ postCtx =
 
 siteCtx :: Context String
 siteCtx =
+    canonicalField `mappend`
     ogContext `mappend`
     activeClassField `mappend`
     attributeField `mappend`
     enabledField `mappend`
     defaultContext
+
+-- The address of the page on the published site, which the page declares as
+-- the one that search engines and social cards are to use: the site also
+-- answers at its older address.
+canonicalField :: Context a
+canonicalField = field "canonical" $ \item -> do
+    route <- getRoute (itemIdentifier item)
+    maybe (noResult "the item has no route") (return . canonicalUrl) route
+
+-- The home page is the root of the site. The path is escaped because the name
+-- of a tag, which can have spaces and accents, is the name of its page.
+canonicalUrl :: FilePath -> String
+canonicalUrl path = siteUrl ++ "/" ++ escapeURIString isUnescapedInURI page
+  where
+    page | path == "index.html" = ""
+         | otherwise            = path
+
+-- What Open Graph says of a page that is an article: the day it was published
+-- and its tags.
+articleContext :: Context String
+articleContext =
+    dateField "published_date" "%Y-%m-%d" `mappend`
+    listFieldWith "article_tags" (field "tag" (return . itemBody) `mappend` attributeField) tagsOf
+  where
+    tagsOf item = mapM makeItem =<< getTags (itemIdentifier item)
 
 -- A value as it must be written inside an attribute: `$attribute(title)$`.
 -- Without it, a quotation mark in the value ends the attribute.
@@ -907,7 +934,8 @@ enabledField = functionField "enabled" $ \arguments _ -> case arguments of
     _ -> fail "enabled takes one argument, the key to test"
 
 postCtxWithTags :: Tags -> Context String 
-postCtxWithTags tags = tagPillsField "tags" tags `mappend` postCtx
+postCtxWithTags tags =
+    tagPillsField "tags" tags `mappend` articleContext `mappend` postCtx
 
 -- Each tag as a pill, instead of Hakyll's comma-separated links.
 tagPillsField :: String -> Tags -> Context a
