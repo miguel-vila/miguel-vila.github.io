@@ -97,6 +97,10 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
   instead of all of it.
 - The copies are **build artifacts** — like the OG cards they live only in `_site/`,
   never in the source `images/` dir.
+- Each rendered `<img>` also gets the `width` and `height` of its file, which
+  reserve its place before it arrives, and every one after the first of a page gets
+  `loading="lazy"`. An attribute that the post writes itself stands. The `<video>` of
+  a GIF gets its size in the same way.
 - Only images embedded in content are processed. The icons in
   `templates/default.html` are left alone: `sizes` describes the article column and
   would be wrong for them.

@@ -338,21 +338,24 @@ pages =
 contentPattern :: Drafts -> Pattern
 contentPattern drafts = ogSourcePattern drafts .||. fromList pages
 
--- The copies built for an image, and the width of the source they came from.
+-- A still image: its size, and the widths of the copies built for it. An image
+-- too narrow to gain from copies has none.
 -- The source closes the `srcset`: a display that outruns the last copy then
 -- still gets the sharpest file there is, as it did before any of this.
-data ImageCopies = ImageCopies
-    { sourceWidth :: Int
-    , copyWidths  :: [Int]
+data Still = Still
+    { sourceWidth  :: Int
+    , sourceHeight :: Int
+    , copyWidths   :: [Int]
     }
 
--- What the build makes from an image that content embeds.
+-- What the build knows of an image that content embeds.
 data Built
-    = Copies ImageCopies  -- a still image: its width-capped copies
-    | Clip                -- a GIF: its video and poster, see "Clips" below
+    = Copies Still               -- a still image and its width-capped copies
+    | Clip (Maybe (Int, Int))    -- a GIF: its video and poster, see "Clips"
+                                 -- below, and its size when the header gives it
 
--- Keyed by repository path. An image with nothing worth building is absent and
--- is served as it is.
+-- Keyed by repository path. A still image whose header cannot be read is
+-- absent and is served as it is.
 type MediaManifest = M.Map FilePath Built
 
 -- Only the images that content embeds are built from: the site chrome - the
@@ -363,13 +366,16 @@ mediaManifest images content = do
     embedded <- referencedImages content
     M.fromList . catMaybes <$> mapM entry (filter (`elem` embedded) images)
   where
-    entry path
-        | isGif path = return (Just (path, Clip))
-        | otherwise  = fmap (ladderFor path =<<) (readImageSize path)
-    ladderFor path (w, _) =
-        case takeWhile (worthBuilding w) imageWidths of
-            [] -> Nothing
-            ws -> Just (path, Copies ImageCopies { sourceWidth = w, copyWidths = ws })
+    entry path = do
+        size <- readImageSize path
+        return $ if isGif path
+            then Just (path, Clip size)
+            else still path <$> size
+    still path (w, h) = (path, Copies Still
+        { sourceWidth  = w
+        , sourceHeight = h
+        , copyWidths   = takeWhile (worthBuilding w) imageWidths
+        })
     -- A step that is almost as wide as the source saves nothing and can even
     -- come out larger than the file it replaces.
     worthBuilding source step = step * 5 <= source * 4
@@ -394,7 +400,7 @@ referencedImages sources = nub . concat <$> mapM imagesIn sources
 sourcesAtWidth :: MediaManifest -> Int -> [Identifier]
 sourcesAtWidth manifest w =
     [ fromFilePath path
-    | (path, Copies copies) <- M.toList manifest, w `elem` copyWidths copies ]
+    | (path, Copies still) <- M.toList manifest, w `elem` copyWidths still ]
 
 -- "images/foo.png" -> "images/foo-960.jpg". Also used on the URLs of the
 -- rendered page, so it must work on any spelling of the path.
@@ -417,34 +423,57 @@ resizeToWidth w bytes = do
     return . LBS.toStrict . encodeJpegAtQuality copyQuality
            . convertImage . scaleToWidth w . flattened $ dyn
 
--- Point every <img> at what was built from its image: a still image gains a
--- `srcset` of its copies, a GIF gives way to the <video> of its clip. This runs
--- on the rendered page, after relativizeUrls, because post images are written
--- as raw HTML: they reach Pandoc as opaque raw blocks, never as the Image
--- inline that a walk can see.
+-- Point every <img> at what was built from its image: a still image gains its
+-- size, a `srcset` of its copies and the moment to fetch it, a GIF gives way to
+-- the <video> of its clip. This runs on the rendered page, after
+-- relativizeUrls, because post images are written as raw HTML: they reach
+-- Pandoc as opaque raw blocks, never as the Image inline that a walk can see.
 serveBuiltMedia :: MediaManifest -> Item String -> Compiler (Item String)
-serveBuiltMedia manifest = return . fmap (withTagList rewrite)
+serveBuiltMedia manifest = return . fmap (withTagList (rewrite WithThePage))
   where
-    rewrite (TagOpen "img" attrs : rest)
+    -- The first image or clip of the content is the one most likely to be on
+    -- screen when the page opens. The ones after it wait.
+    rewrite fetch (TagOpen "img" attrs : rest)
         | Just src   <- lookup "src" attrs
         , Just built <- M.lookup (repositoryPath src) manifest =
             case built of
-                Copies copies -> TagOpen "img" (withSrcset src copies attrs) : rewrite rest
+                Copies still -> TagOpen "img" (stillAttributes fetch src still attrs)
+                                    : rewrite WhenNear rest
                 -- `<img />` parses as an opening and a closing tag
-                Clip          -> clipTags src attrs ++ rewrite (dropWhile (== TagClose "img") rest)
-    rewrite (tag : rest) = tag : rewrite rest
-    rewrite []           = []
+                Clip size    -> clipTags src size attrs
+                                    ++ rewrite WhenNear (dropWhile (== TagClose "img") rest)
+    rewrite fetch (tag : rest) = tag : rewrite fetch rest
+    rewrite _     []           = []
 
--- A `srcset` the author wrote stands.
-withSrcset :: String -> ImageCopies -> [Attribute String] -> [Attribute String]
-withSrcset src copies attrs
-    | isJust (lookup "srcset" attrs) = attrs
-    | otherwise = attrs ++ [("srcset", srcset), ("sizes", imageSizes)]
+-- When the browser fetches an image.
+data Fetch
+    = WithThePage  -- as the page loads
+    | WhenNear     -- when the reader scrolls close to it
+
+-- The size reserves the place of the image before it arrives, so that the text
+-- under an image that is fetched late does not move. An attribute that the
+-- author wrote stands.
+stillAttributes :: Fetch -> String -> Still -> [Attribute String] -> [Attribute String]
+stillAttributes fetch src still =
+    unlessWritten ["srcset"] responsive
+        . unlessWritten ["loading"] (fetching fetch)
+        . unlessWritten ["width", "height"]
+            [("width", show (sourceWidth still)), ("height", show (sourceHeight still))]
   where
+    fetching WithThePage = []
+    fetching WhenNear    = [("loading", "lazy"), ("decoding", "async")]
+    responsive
+        | null (copyWidths still) = []
+        | otherwise               = [("srcset", srcset), ("sizes", imageSizes)]
     srcset = intercalate ", " $
-        [ candidate (atWidth w src) w | w <- copyWidths copies ]
-        ++ [ candidate src (sourceWidth copies) ]
+        [ candidate (atWidth w src) w | w <- copyWidths still ]
+        ++ [ candidate src (sourceWidth still) ]
     candidate url w = url ++ " " ++ show w ++ "w"
+
+unlessWritten :: [String] -> [Attribute String] -> [Attribute String] -> [Attribute String]
+unlessWritten names added attrs
+    | any (isJust . (`lookup` attrs)) names = attrs
+    | otherwise                             = attrs ++ added
 
 -- "/images/foo.jpeg" and "../images/foo.jpeg" both name "images/foo.jpeg".
 repositoryPath :: String -> FilePath
@@ -471,7 +500,7 @@ data ClipFile
     deriving Show
 
 clipSources :: MediaManifest -> [Identifier]
-clipSources manifest = [ fromFilePath path | (path, Clip) <- M.toList manifest ]
+clipSources manifest = [ fromFilePath path | (path, Clip _) <- M.toList manifest ]
 
 -- "images/foo.gif" -> "images/foo.mp4" and "images/foo-poster.jpg". Also used
 -- on the URLs of the rendered page, so it must work on any spelling of the path.
@@ -511,8 +540,14 @@ clipArguments file gif out = ["-y", "-v", "error", "-i", gif] ++ encoding ++ [ou
             [ "-vf", evenSize, "-frames:v", "1", "-q:v", "3" ]
     -- H.264 as browsers decode it has even dimensions. A row or column is
     -- dropped, in the poster too so that it has the size of the video, because
-    -- rescaling by one pixel would blur every frame.
+    -- rescaling by one pixel would blur every frame. `clipSize` is the same
+    -- rule for the size that the page states.
     evenSize = "crop=trunc(iw/2)*2:trunc(ih/2)*2"
+
+-- The size of the video made from a GIF of the given size.
+clipSize :: (Int, Int) -> (Int, Int)
+clipSize (w, h) = (even' w, even' h)
+  where even' n = n - n `mod` 2
 
 -- Run ffmpeg, or say why it could not do the work.
 ffmpeg :: [String] -> IO (Either String ())
@@ -539,10 +574,10 @@ ffmpegMissing =
 -- did: it starts by itself, loops and has no sound. The controls are what a GIF
 -- lacks: a reader can pause it, step through it and open it full screen, and
 -- can start it where the browser does not, as a phone that is saving power.
-clipTags :: String -> [Attribute String] -> [Tag String]
-clipTags src attrs =
+clipTags :: String -> Maybe (Int, Int) -> [Attribute String] -> [Tag String]
+clipTags src size attrs =
     [ TagOpen "video" $
-        kept ++ label ++
+        unlessWritten ["width", "height"] dimensions kept ++ label ++
         [ ("src", clipPath ClipVideo src), ("poster", clipPath ClipPoster src)
         , ("autoplay", ""), ("loop", ""), ("muted", ""), ("playsinline", "")
         , ("controls", "") ]
@@ -550,14 +585,20 @@ clipTags src attrs =
   where
     kept  = [ attr | attr@(name, _) <- attrs, name `notElem` ["src", "alt"] ]
     label = [ ("aria-label", alt) | Just alt <- [lookup "alt" attrs] ]
+    -- As for a still image, the size keeps the place of the video before it
+    -- arrives.
+    dimensions = case clipSize <$> size of
+        Just (w, h) -> [("width", show w), ("height", show h)]
+        Nothing     -> []
 
 --------------------------------------------------------------------------------
 -- Image headers
 --
 -- JuicyPixels reports the size of an image only by decoding all of it, which is
 -- minutes of work across the images directory and would be paid on every build.
--- The JPEG and PNG headers are read directly instead. A header that cannot be
--- read means no copies for that image: it is served as it is, as before.
+-- The JPEG, PNG and GIF headers are read directly instead. A header that
+-- cannot be read means no copies for that image: it is served as it is, as
+-- before.
 
 readImageSize :: FilePath -> IO (Maybe (Int, Int))
 readImageSize path =
@@ -571,7 +612,12 @@ headerSize :: BS.ByteString -> Maybe (Int, Int)
 headerSize bs
     | BS.pack [0x89, 0x50, 0x4E, 0x47] `BS.isPrefixOf` bs = pngSize bs
     | BS.pack [0xFF, 0xD8]             `BS.isPrefixOf` bs = jpegSize bs
+    | BSC.pack "GIF8"                  `BS.isPrefixOf` bs = gifSize bs
     | otherwise                                           = Nothing
+
+-- The size of the canvas follows the six bytes of the signature.
+gifSize :: BS.ByteString -> Maybe (Int, Int)
+gifSize bs = (,) <$> littleEndian 2 6 bs <*> littleEndian 2 8 bs
 
 -- The IHDR chunk is first and holds the size in its first eight bytes.
 pngSize :: BS.ByteString -> Maybe (Int, Int)
@@ -610,6 +656,11 @@ byteAt i bs
 bigEndian :: Int -> Int -> BS.ByteString -> Maybe Int
 bigEndian n i bs =
     foldl (\acc b -> acc * 256 + fromIntegral b) 0
+        <$> mapM (\k -> byteAt k bs) [i .. i + n - 1]
+
+littleEndian :: Int -> Int -> BS.ByteString -> Maybe Int
+littleEndian n i bs =
+    foldr (\b acc -> acc * 256 + fromIntegral b) 0
         <$> mapM (\k -> byteAt k bs) [i .. i + n - 1]
 
 --------------------------------------------------------------------------------
