@@ -299,7 +299,7 @@ html.dark {
   html.dark div.sourceCode {
     border: 1px solid #fff;
     background-color: #000; }
-  html.dark .menu__mobile > a > span {
+  html.dark .menu__mobile > button > span {
     background-color: #fff; }
   html.dark a {
     color: #fff;
@@ -317,16 +317,34 @@ html.dark {
   html.dark .homepage__muted {
     color: #aaa; }
 
+/* The controls of the header are buttons. Each one is at least 44 px a side,
+   the size that a finger needs, whatever the size of the drawing inside it.
+   Their negative margins keep the larger box from moving the layout. */
+.menu__mobile > button, .dark__mode > button, .close__menu {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0px;
+  border: 0px;
+  background: none;
+  color: inherit;
+  cursor: pointer; }
+
 .dark__mode {
   margin-left: 15px; }
-  .dark__mode > a {
+  .dark__mode > button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-bottom: 0px !important;
-    border: 0px; }
-    .dark__mode > a img {
+    margin: -10px -10px -10px 0px; }
+    .dark__mode > button img {
       max-width: 24px; }
+
+/* The feed icon is 14 px a side. Its link reaches 44 px around it. */
+.bottom__header > nav .nav__icon {
+  display: inline-flex;
+  padding: 15px;
+  margin: -15px;
+  border-bottom: 0px; }
 
 /* Both icons are in the markup and CSS picks the one for the theme you can
    switch to; setting the src from JavaScript showed the wrong icon until the
@@ -577,62 +595,77 @@ html.dark .tag__pill:hover {
   .image__article {
     width: 45%; }
 
-  .dark .close__menu > span {
-    background-color: #fff !important; }
+  html.dark .close__menu > span {
+    background-color: #fff; }
 
+  /* The cross is 30 px a side, in the middle of its button. */
   .close__menu {
     display: inline-flex;
-    width: 30px;
-    height: 30px;
     position: absolute;
-    top: 15px;
-    right: 15px;
+    top: 8px;
+    right: 8px;
     align-items: center;
-    justify-content: center;
-    border-bottom: 0px !important;
-    text-decoration: none !important; }
+    justify-content: center; }
+    .close__menu > span {
+      position: absolute;
+      width: 30px;
+      height: 1px;
+      background-color: #000; }
     .close__menu > span:nth-child(1) {
-      transform: rotate(45deg);
-      width: 100%;
-      height: 1px;
-      background-color: #000;
-      position: absolute;
-      transition: .3s ease all; }
+      transform: rotate(45deg); }
     .close__menu > span:nth-child(2) {
-      transform: rotate(-45deg);
-      width: 100%;
-      height: 1px;
-      position: absolute;
-      background-color: #000;
-      transition: .3s ease all; }
+      transform: rotate(-45deg); }
 
   html.dark .bottom__header > nav {
     background-color: #000; }
 
+  /* The nav is an overlay that slides down over the page. `visibility` takes
+     the closed overlay away from the keyboard and from screen readers, and
+     waits for the slide to end before it does. scripts/main.js (initMenu)
+     opens and closes it. */
   .bottom__header > nav {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    z-index: 8; }
+    justify-content: flex-start;
+    z-index: 8;
+    position: fixed;
+    top: -100%;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    padding-top: 72px;
+    overflow-y: auto;
+    background-color: #fff;
+    visibility: hidden;
+    transition: top .7s ease, visibility 0s linear .7s; }
+    .bottom__header > nav.is-open {
+      top: 0px;
+      visibility: visible;
+      transition: top .7s ease; }
     .bottom__header > nav > ul {
       flex-direction: column; }
     .bottom__header > nav li {
-      margin-bottom: 10px;
       margin-right: 0px; }
       .bottom__header > nav li.spacer {
         display: none; }
-      .bottom__header > nav li:last-child {
-        margin-bottom: 0px; }
+    /* Each link is as tall as a finger needs. Its underline is drawn on the
+       text: a border would be at the bottom of the taller box. */
+    .bottom__header > nav li > a, .bottom__header > nav li > .nav__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0px;
+      margin: 0px;
+      border-bottom: 0px;
+      text-decoration: underline;
+      text-underline-offset: 5px; }
 
-  .bottom__header > nav {
-    position: fixed;
-    top: -100%;
-    width: 100%;
-    left: 0px;
-    height: 100%;
-    background-color: #fff;
-    transition: .7s ease all; }
+  /* The page behind the open overlay does not scroll. */
+  html.has-open-menu, html.has-open-menu body {
+    overflow-y: hidden; }
 
   .bottom__right {
     width: 100%;
@@ -642,24 +675,18 @@ html.dark .tag__pill:hover {
 
   .menu__mobile {
     display: inline-flex; }
-    .menu__mobile > a {
+    .menu__mobile > button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      text-decoration: none;
-      border-bottom: 0px;
       flex-direction: column;
-      border-bottom: 0px !important; }
-      .menu__mobile > a > span {
+      margin: -13.5px -6px; }
+      .menu__mobile > button > span {
         min-width: 32px;
         min-height: 1px;
-        position: relative;
-        top: 0px;
-        transition: .3s ease all;
-        bottom: auto;
         margin-bottom: 7px;
         background-color: #000; }
-        .menu__mobile > a > span:last-child {
+        .menu__mobile > button > span:last-child {
           margin-bottom: 0px; } }
 @media (max-width: 640px) {
   div.note {

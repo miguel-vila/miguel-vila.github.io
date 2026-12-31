@@ -35,44 +35,79 @@ function initNotes() {
 // script in templates/default.html. Here we only change it.
 function initTheme() {
 	const root = document.documentElement;
+	const toggle = document.querySelector('.dark__mode > button');
 
-	document.querySelectorAll('.dark__mode > a').forEach(toggle => {
-		toggle.addEventListener('click', e => {
-			e.preventDefault();
+	function show(dark) {
+		root.classList.toggle('dark', dark);
+		if (toggle) {
+			toggle.setAttribute('aria-pressed', String(dark));
+		}
+	}
+	show(root.classList.contains('dark'));
+
+	if (toggle) {
+		toggle.addEventListener('click', () => {
 			const dark = !root.classList.contains('dark');
-			root.classList.toggle('dark', dark);
+			show(dark);
 			localStorage.setItem('theme', dark ? 'dark' : 'light');
 		});
-	});
+	}
 
 	// Follow the OS while the reader has not chosen a theme here.
 	window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
 		if (!localStorage.getItem('theme')) {
-			root.classList.toggle('dark', e.matches);
+			show(e.matches);
 		}
 	});
 }
 
-// On a phone the nav is an overlay that covers the page.
+// On a phone the stylesheet makes the nav an overlay that covers the page.
+// While it is open, it is all that a keyboard or a screen reader can reach.
+// The stylesheet hides the closed overlay from both.
 function initMenu() {
-	const nav = document.querySelector('.bottom__header > nav');
-	const opener = document.querySelector('.menu__mobile > a');
-	const closer = document.querySelector('.close__menu');
-	if (!nav || !opener || !closer) {
+	const nav = document.getElementById('main-nav');
+	const opener = document.querySelector('.menu__mobile > button');
+	if (!nav || !opener) {
 		return;
 	}
-	const scrollers = [document.documentElement, document.body];
+	const closer = nav.querySelector('.close__menu');
+	let open = false;
 
-	opener.addEventListener('click', e => {
-		e.preventDefault();
-		nav.style.top = '0px';
-		scrollers.forEach(scroller => { scroller.style.overflowY = 'hidden'; });
+	function show(opened) {
+		open = opened;
+		nav.classList.toggle('is-open', open);
+		opener.setAttribute('aria-expanded', String(open));
+		// The page behind the overlay does not scroll
+		document.documentElement.classList.toggle('has-open-menu', open);
+		setInertOutside(nav, open);
+		(open ? closer : opener).focus();
+	}
+
+	opener.addEventListener('click', () => show(true));
+	closer.addEventListener('click', () => show(false));
+	document.addEventListener('keydown', e => {
+		if (open && e.key === 'Escape') {
+			show(false);
+		}
 	});
-	closer.addEventListener('click', e => {
-		e.preventDefault();
-		nav.style.top = '-100%';
-		scrollers.forEach(scroller => { scroller.style.overflowY = 'initial'; });
+	// A window that grows past the phone layout has no overlay left to close.
+	window.addEventListener('resize', () => {
+		if (open && getComputedStyle(nav).position !== 'fixed') {
+			show(false);
+		}
 	});
+}
+
+// Take everything outside the element out of the reach of the keyboard and of
+// assistive technology, or give it back.
+function setInertOutside(element, inert) {
+	for (let node = element; node !== document.body; node = node.parentElement) {
+		for (const sibling of node.parentElement.children) {
+			if (sibling !== node) {
+				sibling.inert = inert;
+			}
+		}
+	}
 }
 
 // A link that the build gave a card (`data-preview-*`, see LinkPreviews.hs)

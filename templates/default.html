@@ -84,17 +84,17 @@
     <header>
         <h1>invariante</h1>
         <div class="bottom__header">
-            <nav class="main__nav">
-                <a href="#" class="close__menu">
+            <nav class="main__nav" id="main-nav" aria-label="Main">
+                <button type="button" class="close__menu" aria-label="Close menu">
                     <span></span>
                     <span></span>
-                </a>
+                </button>
                 <ul>
                     <li><a href="/">Home</a></li>
                     <li><a href="/archive.html">Blog</a></li>
                     <li><a href="/resume_EN.pdf">Resume</a></li>
                     <li><a href="/side-projects.html">Side Projects</a></li>
-                    <li><a href="/feed.xml"><img src="/images/feed-icon.png" height="14" width="14" alt="RSS feed"></a></li>
+                    <li><a href="/feed.xml" class="nav__icon"><img src="/images/feed-icon.png" height="14" width="14" alt="RSS feed"></a></li>
                     <li class="spacer" aria-hidden="true">|</li>
                     <li><a href="https://github.com/miguel-vila/">Github</a></li>
                     <li><a href="https://keybase.io/miguel">Keybase</a></li>
@@ -104,17 +104,17 @@
             </nav>
             <div class="bottom__right">
                 <div class="menu__mobile">
-                    <a href="#">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    </a>
+                    <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
                 </div>
                 <div class="dark__mode">
-                    <a href="#" aria-label="Toggle dark mode">
+                    <button type="button" aria-label="Dark mode" aria-pressed="false">
                         <img src="/images/moon.png" alt="" class="theme__icon theme__icon--light">
                         <img src="/images/sun.png" alt="" class="theme__icon theme__icon--dark">
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
