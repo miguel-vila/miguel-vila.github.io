@@ -155,5 +155,7 @@ loads these, in order:
   restart it. Until then it rebuilds every changed page with the old code, into the
   same `_cache/` and `_site/` that `site build` uses, so a new build looks as if it
   did nothing.
-- **Dark mode** is a `body.dark` class toggled by `scripts/main.js` (persisted in
-  `localStorage`), styled under `body.dark {...}` in `css/style.css`.
+- **Dark mode** is a `dark` class on `<html>`, styled under `html.dark {...}` in
+  `css/style.css`. The inline script in `templates/default.html` sets its first
+  value before the first paint, and `scripts/main.js` owns the toggle (persisted in
+  `localStorage`).
