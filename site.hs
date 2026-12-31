@@ -30,15 +30,15 @@ import qualified Data.ByteString.Lazy as LBS
 import qualified Data.Text as T
 import qualified Data.Text.Encoding as T
 import           Data.Word (Word8)
-import           Data.Char (toLower)
+import           Data.Char (isSpace, toLower)
 import           System.Directory (findExecutable)
 import           System.Environment (getArgs, lookupEnv)
 import           System.Exit (ExitCode(..), die)
 import           System.FilePath (dropExtension, replaceExtension, takeExtension, (-<.>))
 import           System.IO (IOMode(ReadMode), withBinaryFile)
-import           Network.URI (escapeURIString, isUnescapedInURI)
+import           Network.URI (URI, escapeURIString, isUnescapedInURI, parseURI, parseURIReference, relativeTo, uriToString)
 import           System.Process (readProcessWithExitCode)
-import           Text.HTML.TagSoup (Attribute, Tag(TagOpen, TagClose), parseTags)
+import           Text.HTML.TagSoup (Attribute, Tag(TagOpen, TagClose, TagText), parseTags)
 -- NB: only the *type* `Image` is imported (no data constructor) so it does not
 -- clash with Pandoc's `Image` inline constructor used in makeImagesResponsive.
 import           Codec.Picture
@@ -850,10 +850,11 @@ site drafts = do
     match "posts/*" $ do
         route $ setExtension "html"
         compile $ responsiveImagesCompiler
-            >>= loadAndApplyTemplate "templates/post.html"    tagsPostCtx
-            -- The feed is made from this snapshot, so the cards are written
-            -- after it: a feed reader has no use for them.
+            -- The feed is made from this snapshot. So it is taken before the
+            -- date and the tags, which an item of the feed states by itself,
+            -- and before the cards: a feed reader has no use for them.
             >>= saveSnapshot "content"
+            >>= loadAndApplyTemplate "templates/post.html"    tagsPostCtx
             >>= withLinkPreviews postCard
             >>= loadAndApplyTemplate "templates/disqus.html"  tagsPostCtx
             >>= loadAndApplyTemplate "templates/default.html" tagsPostCtx
@@ -925,9 +926,10 @@ site drafts = do
     create ["feed.xml"] $ do
         route   $ idRoute
         compile $ do
-          let feedCtx = postCtx `mappend` bodyField "description"
-          posts <- takeRecentFirst (Only 5) =<< loadAllSnapshots "posts/*" "content"
-          renderRss feedConfig feedCtx posts
+          posts        <- recentFirst =<< loadAllSnapshots "posts/*" "content"
+          feedTemplate <- loadBody "templates/feed.xml"
+          itemTemplate <- loadBody "templates/feed-item.xml"
+          renderRssWithTemplates feedTemplate itemTemplate feedConfig feedCtx posts
 
 --------------------------------------------------------------------------------
 
@@ -1033,6 +1035,54 @@ feedConfig = FeedConfiguration
     , feedAuthorName  = "Miguel Vilá"
     , feedRoot        = siteUrl
     }
+
+-- An item of the feed has the summary of its post, from the front matter, and
+-- the whole post, as `content`.
+feedCtx :: Context String
+feedCtx = field "content" feedContent `mappend` postCtx
+
+-- The body of a post as a feed reader is to show it. A reader shows the post
+-- away from this site and runs no script. So each address in the post becomes
+-- a complete one, and a chart that Plotly was to draw becomes a link to the
+-- post, where it is drawn.
+feedContent :: Item String -> Compiler String
+feedContent item = do
+    route <- getRoute (itemIdentifier item)
+    post  <- maybe (noResult "the post has no address") return (route >>= parseURI . canonicalUrl)
+    return . closedCData . withUrls (absoluteFrom post) . withTagList (scriptless post) $ itemBody item
+  where
+    -- The templates of the feed put the content in a CDATA section. This
+    -- sequence would end the section, so it is split between two of them.
+    closedCData = replaceAll "]]>" (const "]]]]><![CDATA[>")
+
+absoluteFrom :: URI -> String -> String
+absoluteFrom base address =
+    maybe address complete (parseURIReference (escapeURIString isUnescapedInURI address))
+  where
+    complete reference = uriToString id (reference `relativeTo` base) ""
+
+scriptless :: URI -> [Tag String] -> [Tag String]
+scriptless post = go
+  where
+    go (TagOpen "script" _ : rest) = go (drop 1 (dropWhile (/= TagClose "script") rest))
+    go (TagOpen "div" attributes : rest)
+        | "plotly-graph-div" `elem` classes
+        , TagClose "div" : after <- dropWhile blank rest = chartLink ++ go after
+      where
+        classes = words (fromMaybe "" (lookup "class" attributes))
+    go (tag : rest) = tag : go rest
+    go []           = []
+
+    blank (TagText text) = all isSpace text
+    blank _              = False
+
+    chartLink =
+        [ TagOpen "p" []
+        , TagOpen "a" [("href", uriToString id post "")]
+        , TagText "An interactive chart: see it in the post."
+        , TagClose "a"
+        , TagClose "p"
+        ]
 
 -- https://groups.google.com/forum/#!searchin/hakyll/if$20class/hakyll/WGDYRa3Xg-w/nMJZ4KT8OZUJ 
 activeClassField :: Context a 

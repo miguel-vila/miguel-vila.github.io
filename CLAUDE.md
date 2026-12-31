@@ -87,6 +87,9 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
   embed) goes in a `<div class="embed__fit">`. CSS keeps it inside the text
   column and `scripts/main.js` (`fitEmbedsToColumn`) scales it down to the
   column width, so the page never scrolls sideways.
+- `feed.xml` has every post: its `description` as the summary, and its whole body
+  as the content. The body goes out without its scripts, so what a script draws
+  is not in the feed. A Plotly chart becomes a link to the post.
 - Disqus serves the comments of a post. A page loads nothing of Disqus until the
   reader asks for the comments (`scripts/main.js`, `initComments`).
 - A Plotly chart is the `<div class="plotly-graph-div">` and the `<script>` of a
