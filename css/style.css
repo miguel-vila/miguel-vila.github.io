@@ -67,6 +67,32 @@ header, .main__container, footer {
   padding-left: 15px;
   padding-right: 15px; }
 
+/* The column of the text is narrower than the body, so that a line has about
+   80 characters, and stands in its middle. The width is in rem: it follows the
+   size of the text that the reader has set. imageSizes in site.hs states the
+   same width. */
+:root {
+  --column-width: 44rem; }
+
+.main__container, footer {
+  max-width: var(--column-width); }
+
+/* A screen recording cannot be read at the width of a line of text. It leaves
+   the column, half of the difference on each side, and takes the width of the
+   body, which markdown.css caps at 1000px. */
+.inside {
+  --outset: max(0px, calc((min(100vw, 1000px) - var(--column-width)) / 2)); }
+
+.inside > .race {
+  margin-left: calc(-1 * var(--outset));
+  margin-right: calc(-1 * var(--outset)); }
+
+.inside > p > video {
+  position: relative;
+  left: 50%;
+  max-width: calc(100% + 2 * var(--outset));
+  transform: translateX(-50%); }
+
 header > h1 {
   margin: 0px;
   margin-bottom: 25px;

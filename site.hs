@@ -312,18 +312,15 @@ averageColor im =
 imageWidths :: [Int]
 imageWidths = [480, 960, 1440, 1920]
 
--- markdown.css caps the body at 1000 px and insets the article by 30 px a side.
-bodyWidth, contentWidth :: Int
-bodyWidth    = 1000
-contentWidth = bodyWidth - 60
-
 -- A browser picks from the ladder before it knows the layout, so the slot width
 -- is stated here. Narrower slots - floats, galleries - are left to over-state
 -- their width: the browser then takes a step larger than it needs, never one
 -- too small to stay sharp.
+--
+-- css/style.css caps the column of the text at 44rem (--column-width) and
+-- insets its content by 15 px a side.
 imageSizes :: String
-imageSizes =
-    "(max-width: " ++ show bodyWidth ++ "px) 100vw, " ++ show contentWidth ++ "px"
+imageSizes = "(max-width: 44rem) 100vw, calc(44rem - 30px)"
 
 copyQuality :: Word8
 copyQuality = 82
