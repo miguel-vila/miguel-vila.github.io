@@ -47,7 +47,10 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
   published when the draft becomes a post, and an image that nothing names stays in
   the repository.
 - Front matter keys in use: `title`, `description`, `tags`, `image`, `include_plotly`,
-  `include_mermaid`, `og_fit`, `ai_assistance`.
+  `include_mermaid`, `include_mathjax`, `og_fit`, `ai_assistance`.
+- `include_mathjax:` loads MathJax, which typesets display math (`$$ ... $$`). Pandoc
+  renders inline math (`$ ... $`) as HTML by itself, so a post with only inline math
+  does not need the key.
 - `ai_assistance:` declares that a post was written with AI help. Its value is the
   explanation shown at the end of the post, inserted as raw HTML (front matter is not
   run through Pandoc), so write it as a YAML block scalar with `<p>`/`<ul>` tags. Omit

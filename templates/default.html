@@ -66,10 +66,12 @@
         <link rel="stylesheet" type="text/css" href="/css/markdown.css" />
         <link rel="stylesheet" type="text/css" href="/css/syntax.css" />
         <link rel="stylesheet" type="text/css" href="/assets/style.css" />
+        <link rel="stylesheet" href="/css/style.css">
+        $if(include_mathjax)$
         <script type="text/javascript" async
           src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML">
         </script>
-        <link rel="stylesheet" href="/css/style.css">
+        $endif$
         $if(include_plotly)$
         <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
         <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
