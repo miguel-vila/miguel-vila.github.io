@@ -48,6 +48,7 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
   the repository.
 - Front matter keys in use: `title`, `description`, `tags`, `image`, `include_plotly`,
   `include_mermaid`, `include_mathjax`, `og_fit`, `ai_assistance`.
+- An `include_*` key takes `true`. Any other value, or no key, leaves the script out.
 - `include_mathjax:` loads MathJax, which typesets display math (`$$ ... $$`). Pandoc
   renders inline math (`$ ... $`) as HTML by itself, so a post with only inline math
   does not need the key.

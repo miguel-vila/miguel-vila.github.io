@@ -888,6 +888,7 @@ siteCtx =
     ogContext `mappend`
     activeClassField `mappend`
     attributeField `mappend`
+    enabledField `mappend`
     defaultContext
 
 -- A value as it must be written inside an attribute: `$attribute(title)$`.
@@ -896,6 +897,14 @@ attributeField :: Context a
 attributeField = functionField "attribute" $ \arguments _ -> case arguments of
     [value] -> return (escapeHtml value)
     _       -> fail "attribute takes one argument, the value to escape"
+
+-- `$if(enabled(include_plotly))$` holds when the key is set to `true`.
+-- `$if(include_plotly)$` holds for any value of the key, `false` too.
+enabledField :: Context a
+enabledField = functionField "enabled" $ \arguments _ -> case arguments of
+    [value] | map toLower value == "true" -> return value
+            | otherwise                   -> noResult "the key is not set to true"
+    _ -> fail "enabled takes one argument, the key to test"
 
 postCtxWithTags :: Tags -> Context String 
 postCtxWithTags tags = tagPillsField "tags" tags `mappend` postCtx

@@ -67,16 +67,16 @@
         <link rel="stylesheet" type="text/css" href="/css/syntax.css" />
         <link rel="stylesheet" type="text/css" href="/assets/style.css" />
         <link rel="stylesheet" href="/css/style.css">
-        $if(include_mathjax)$
+        $if(enabled(include_mathjax))$
         <script type="text/javascript" async
           src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML">
         </script>
         $endif$
-        $if(include_plotly)$
+        $if(enabled(include_plotly))$
         <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
         <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
         $endif$
-        $if(include_mermaid)$
+        $if(enabled(include_mermaid))$
         <script type="module">
          import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
         </script>
