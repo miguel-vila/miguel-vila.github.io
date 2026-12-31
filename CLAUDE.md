@@ -28,6 +28,8 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
 3. `assets/style.css`
 4. `css/style.css`  ← main stylesheet, most rules live here
 
+- The text font is served from `fonts/`, declared in `assets/style.css` and preloaded
+  by the template. No page loads a font from another host.
 - Hakyll matches `css/*` and runs `compressCssCompiler`, copying/minifying into
   `_site/css/`. A `stack exec site build` (or `watch`) is required for CSS edits to show
   up in `_site/`.

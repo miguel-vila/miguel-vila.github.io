@@ -695,6 +695,7 @@ site drafts = do
     serveFilesAt "code/*"
     serveFilesAt "scripts/*"
     serveFilesAt "assets/*"
+    serveFilesAt "fonts/*"
     serveFilesAt "robots.txt"
     serveFilesAt "pgp.txt"
     serveFilesAt "keybase.txt"
