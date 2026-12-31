@@ -1569,7 +1569,7 @@ pero para esto me pareció útil.</p>
 <span id="cb1-9"><a href="https://invariante.co/posts/2017-01-29-que-he-hecho-esta-semana.html#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">type</span> Out <span class="op">=</span> O</span>
 <span id="cb1-10"><a href="https://invariante.co/posts/2017-01-29-que-he-hecho-esta-semana.html#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">apply</span><span class="op">(</span>l<span class="op">:</span> L<span class="op">):</span> O <span class="op">=</span></span>
 <span id="cb1-11"><a href="https://invariante.co/posts/2017-01-29-que-he-hecho-esta-semana.html#cb1-11" aria-hidden="true" tabindex="-1"></a>      last<span class="op">.</span><span class="fu">apply</span><span class="op">(</span>init<span class="op">.</span><span class="fu">apply</span><span class="op">(</span>l<span class="op">))</span></span>
-<span id="cb1-12"><a href="https://invariante.co/posts/2017-01-29-que-he-hecho-esta-semana.html#cb1-12" aria-hidden="true" tabindex="-1"></a>                        </span>
+<span id="cb1-12"><a href="https://invariante.co/posts/2017-01-29-que-he-hecho-esta-semana.html#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-13"><a href="https://invariante.co/posts/2017-01-29-que-he-hecho-esta-semana.html#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span></code></pre></div>
 <p>En este contexto el “lema” es la existencia de un <code>Init</code> y un <code>Last</code> y el “teorema” es la existencia de un <code>Penultimate</code>.</p>
 <p>Por otra parte usé <a href="http://elm-lang.org/">Elm</a> para graficar el problema del <a href="http://adventofcode.com/2016/day/8">día 8 de <em>Advent Of Code</em></a>:</p>

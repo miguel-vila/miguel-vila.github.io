@@ -131,7 +131,7 @@
     <hr>
     <p>Here’s my second week report:</p>
 <p class="image__article">
-<img src="../images/rc-w2-1.jpg" style="float: right; padding: 0.5em; width: 25%" width="2012" height="3260" srcset="../images/rc-w2-1-480.jpg 480w, ../images/rc-w2-1-960.jpg 960w, ../images/rc-w2-1-1440.jpg 1440w, ../images/rc-w2-1.jpg 2012w" sizes="(max-width: 52rem) 100vw, calc(52rem - 30px)">
+<img src="../images/rc-w2-1.jpg" style="float: right; padding: 0.5em; width: 25%" width="2012" height="3260" srcset="../images/rc-w2-1-480.jpg 480w, ../images/rc-w2-1-960.jpg 960w, ../images/rc-w2-1-1440.jpg 1440w, ../images/rc-w2-1.jpg 2012w" sizes="(max-width: 1000px) 100vw, 940px">
 </p>
 <p>What was supposed to be just a side project, <a href="https://github.com/miguel-vila/silly-actors/tree/38df74fa704f6f9cc36dda0e2407ecd336fe428e#silly-actors" data-preview-title="GitHub - miguel-vila/silly-actors at 38df74fa704f6f9cc36dda0e2407ecd336fe428e" data-preview-description="A small library to create and communicate actors on C. Just for testing some ideas. - miguel-vila/silly-actors" data-preview-image="/images/link-previews/github-com-miguel-vila-silly-actors-tree-38df74fa704f6f9cc36-f649ec40c44a7b2e.jpg" data-preview-image-width="480" data-preview-image-height="240">the small and silly implementation of actors in C</a>, has consumed most of my time. Some of the things I’ve been doing with it:</p>
 <ul>
@@ -145,7 +145,7 @@
 <li>To use an <a href="https://doc.rust-lang.org/std/sync/struct.Arc.html" data-preview-title="Arc in std::sync - Rust" data-preview-description="A thread-safe reference-counting pointer. ‘Arc’ stands for ‘Atomically Reference Counted’."><code>Arc</code></a> to ensure the lifetime of the data (Or at least that’s what I think the <code>Arc</code> is for in this case).</li>
 </ul>
 <p class="image__article">
-<img src="../images/rc-w2-2.jpg" style="float: left; padding: 0.5em; width: 30%" width="2448" height="3264" loading="lazy" decoding="async" srcset="../images/rc-w2-2-480.jpg 480w, ../images/rc-w2-2-960.jpg 960w, ../images/rc-w2-2-1440.jpg 1440w, ../images/rc-w2-2-1920.jpg 1920w, ../images/rc-w2-2.jpg 2448w" sizes="(max-width: 52rem) 100vw, calc(52rem - 30px)">
+<img src="../images/rc-w2-2.jpg" style="float: left; padding: 0.5em; width: 30%" width="2448" height="3264" loading="lazy" decoding="async" srcset="../images/rc-w2-2-480.jpg 480w, ../images/rc-w2-2-960.jpg 960w, ../images/rc-w2-2-1440.jpg 1440w, ../images/rc-w2-2-1920.jpg 1920w, ../images/rc-w2-2.jpg 2448w" sizes="(max-width: 1000px) 100vw, 940px">
 </p>
 <p>Also with respect to Rust I’ve noted that an unexpected benefit of my C experiments is that now I may understand better the why of Rust’s ownership and borrowing system. The cool thing about Rust is that it’s a modern language that enforces safe memory usage. I’m very curious to see what you can do with it.</p>
 <p>And finally on what it’s supposed to be my main project I didn’t advance much. I re-read the leader election part of the raft paper and I think I understand it better now. It looks like learning two things (Raft and Rust) at the same time in order to build something doesn’t sound like a good idea. Instead I think I’ll use a language I know better: Scala. Right now I can even visualize how some of the code will look like in Scala, which is a something I can’t do with Rust at the moment.</p>
@@ -175,12 +175,9 @@
     <footer>
         <hr>
         <p>Built with <a href="http://jaspervdj.be/hakyll/">Hakyll</a>.</p>
-        <p class="rc-scout">
-            <img class="rc-scout__logo" src="../images/recurse-center.svg" alt>
-            Want to become a better programmer?
-            <a class="rc-scout__link" href="https://www.recurse.com/scout/click?t=e913a8c2facd4191d76c6f34cea12f75">Join the Recurse Center!</a>
-        </p>
+        <div class="rc-scout"></div>
     </footer>
+    <script async defer src="https://www.recurse-scout.com/loader.js?t=e913a8c2facd4191d76c6f34cea12f75"></script>
     
     <script type="text/javascript" src="../scripts/main.js"></script>
     </body>

@@ -188,12 +188,12 @@ write it from here on. This chord is the entry point for most of my shortcuts.</
 <h2 id="the-right-aws-console-without-scrolling">The right AWS console, without scrolling</h2>
 <p>One of the first things I did was create a central menu for my job. I tap
 <strong><code>meh + x</code></strong> and that opens the following menu:</p>
-<p><img src="../images/prod-post-imgs/company-shortcut-menu.png" class="article-photo" alt="A Hammerspoon menu" width="1800" height="860" loading="lazy" decoding="async" srcset="../images/prod-post-imgs/company-shortcut-menu-480.jpg 480w, ../images/prod-post-imgs/company-shortcut-menu-960.jpg 960w, ../images/prod-post-imgs/company-shortcut-menu-1440.jpg 1440w, ../images/prod-post-imgs/company-shortcut-menu.png 1800w" sizes="(max-width: 52rem) 100vw, calc(52rem - 30px)"></p>
+<p><img src="../images/prod-post-imgs/company-shortcut-menu.png" class="article-photo" alt="A Hammerspoon menu" width="1800" height="860" loading="lazy" decoding="async" srcset="../images/prod-post-imgs/company-shortcut-menu-480.jpg 480w, ../images/prod-post-imgs/company-shortcut-menu-960.jpg 960w, ../images/prod-post-imgs/company-shortcut-menu-1440.jpg 1440w, ../images/prod-post-imgs/company-shortcut-menu.png 1800w" sizes="(max-width: 1000px) 100vw, 940px"></p>
 <p>This menu stays open for 2 seconds, and the next letter I tap decides what happens
 next (e.g. <strong><code>g</code></strong> opens the GitHub Enterprise menu).</p>
 <p>At work, our AWS setup has separate accounts per environment and workload. So if I want to open, say, DynamoDB, for a particular workload and a
 particular environment, I first need to go to our login page, which looks like this:</p>
-<p><img src="../images/prod-post-imgs/aws-ui-console.png" class="article-photo" alt="An AWS login console for multiple accounts" width="600" height="558" loading="lazy" decoding="async" srcset="../images/prod-post-imgs/aws-ui-console-480.jpg 480w, ../images/prod-post-imgs/aws-ui-console.png 600w" sizes="(max-width: 52rem) 100vw, calc(52rem - 30px)"></p>
+<p><img src="../images/prod-post-imgs/aws-ui-console.png" class="article-photo" alt="An AWS login console for multiple accounts" width="600" height="558" loading="lazy" decoding="async" srcset="../images/prod-post-imgs/aws-ui-console-480.jpg 480w, ../images/prod-post-imgs/aws-ui-console.png 600w" sizes="(max-width: 1000px) 100vw, 940px"></p>
 <p>Each section is a different AWS account for one workload and environment. For
 each account, you select a regular role or an elevated one. The details don’t
 matter much. What matters is that you must find the right entry on this page
@@ -213,7 +213,7 @@ menu I created is already a filtered-down list.)</p>
 PRs. To find one, I used to open the browser, go to the repo, with a bookmark if I
 had one, and then click on its pull requests. Now <strong><code>meh + x</code></strong>, then <strong><code>g</code></strong>,
 opens the following menu:</p>
-<p><img src="../images/prod-post-imgs/gh-selector.png" class="article-photo" alt="A Hammerspoon menu for GitHub Enterprise" width="1890" height="1410" loading="lazy" decoding="async" srcset="../images/prod-post-imgs/gh-selector-480.jpg 480w, ../images/prod-post-imgs/gh-selector-960.jpg 960w, ../images/prod-post-imgs/gh-selector-1440.jpg 1440w, ../images/prod-post-imgs/gh-selector.png 1890w" sizes="(max-width: 52rem) 100vw, calc(52rem - 30px)"></p>
+<p><img src="../images/prod-post-imgs/gh-selector.png" class="article-photo" alt="A Hammerspoon menu for GitHub Enterprise" width="1890" height="1410" loading="lazy" decoding="async" srcset="../images/prod-post-imgs/gh-selector-480.jpg 480w, ../images/prod-post-imgs/gh-selector-960.jpg 960w, ../images/prod-post-imgs/gh-selector-1440.jpg 1440w, ../images/prod-post-imgs/gh-selector.png 1890w" sizes="(max-width: 1000px) 100vw, 940px"></p>
 <p>The most interesting entries here are the ones for PRs. Hammerspoon calls the
 GitHub CLI, so I can search for PRs and sort them in particular orders.
 For example, my team’s open PRs:</p>
@@ -295,12 +295,9 @@ assistant.</p>
     <footer>
         <hr>
         <p>Built with <a href="http://jaspervdj.be/hakyll/">Hakyll</a>.</p>
-        <p class="rc-scout">
-            <img class="rc-scout__logo" src="../images/recurse-center.svg" alt>
-            Want to become a better programmer?
-            <a class="rc-scout__link" href="https://www.recurse.com/scout/click?t=e913a8c2facd4191d76c6f34cea12f75">Join the Recurse Center!</a>
-        </p>
+        <div class="rc-scout"></div>
     </footer>
+    <script async defer src="https://www.recurse-scout.com/loader.js?t=e913a8c2facd4191d76c6f34cea12f75"></script>
     
     <script type="text/javascript" src="../scripts/main.js"></script>
     </body>
