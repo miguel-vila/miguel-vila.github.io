@@ -21,6 +21,9 @@
         <meta property="twitter:description" content="invariante" />
         $endif$
 
+        $if(enabled(noindex))$
+        <meta name="robots" content="noindex">
+        $endif$
         <link rel="canonical" href="$canonical$">
         <meta property="og:url" content="$canonical$" />
         <meta property="og:site_name" content="invariante" />

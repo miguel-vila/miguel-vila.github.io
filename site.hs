@@ -145,7 +145,7 @@ draftPattern WithoutDrafts = fromList []
 -- chrome around it.
 imageUserPattern :: Drafts -> Pattern
 imageUserPattern drafts =
-    contentPattern drafts .||. "index.html" .||. "templates/*" .||. "css/*"
+    contentPattern drafts .||. "index.html" .||. "404.html" .||. "templates/*" .||. "css/*"
         .||. "scripts/*" .||. "code/*" .||. "assets/*"
         .||. fromList [previewStore]
 
@@ -854,6 +854,14 @@ site drafts = do
                 >>= applyAsTemplate indexCtx
                 >>= loadAndApplyTemplate "templates/default.html" indexCtx
                 >>= relativizeUrls
+
+    -- The host shows this page at every address that has no page. Its links
+    -- stay absolute: a relative link would start from an address that is not
+    -- known here.
+    match "404.html" $ do
+        route idRoute
+        compile $ getResourceBody
+            >>= loadAndApplyTemplate "templates/default.html" siteCtx
 
     match "templates/*" $ compile templateCompiler
 

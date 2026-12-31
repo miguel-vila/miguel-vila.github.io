@@ -48,6 +48,7 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
   the repository.
 - Front matter keys in use: `title`, `description`, `tags`, `image`, `include_plotly`,
   `include_mermaid`, `include_mathjax`, `og_fit`, `ai_assistance`, `lang`.
+- `noindex: true` asks search engines to leave the page out.
 - `lang:` is the language of a post, as a BCP 47 tag. Without it the page declares
   English, so a post in Spanish sets `lang: es`.
 - An `include_*` key takes `true`. Any other value, or no key, leaves the script out.
