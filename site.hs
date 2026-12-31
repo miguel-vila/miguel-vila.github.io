@@ -317,10 +317,10 @@ imageWidths = [480, 960, 1440, 1920]
 -- their width: the browser then takes a step larger than it needs, never one
 -- too small to stay sharp.
 --
--- css/style.css caps the column of the text at 44rem (--column-width) and
+-- css/style.css caps the column of the text at 52rem (--column-width) and
 -- insets its content by 15 px a side.
 imageSizes :: String
-imageSizes = "(max-width: 44rem) 100vw, calc(44rem - 30px)"
+imageSizes = "(max-width: 52rem) 100vw, calc(52rem - 30px)"
 
 copyQuality :: Word8
 copyQuality = 82

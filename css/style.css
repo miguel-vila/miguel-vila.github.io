@@ -68,11 +68,11 @@ header, .main__container, footer {
   padding-right: 15px; }
 
 /* The column of the text is narrower than the body, so that a line has about
-   80 characters, and stands in its middle. The width is in rem: it follows the
+   90 characters, and stands in its middle. The width is in rem: it follows the
    size of the text that the reader has set. imageSizes in site.hs states the
    same width. */
 :root {
-  --column-width: 44rem; }
+  --column-width: 52rem; }
 
 .main__container, footer {
   max-width: var(--column-width); }
