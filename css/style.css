@@ -428,20 +428,8 @@ html.dark .theme__icon--light {
 html.dark .theme__icon--dark {
   display: inline; }
 
-/* The referral link of the Recurse Center, in the colors of the widget that its
-   script used to render. */
-.rc-scout__logo {
-  display: inline;
-  width: auto;
-  height: 0.85em; }
-
-.rc-scout__link:link, .rc-scout__link:visited {
-  color: #3dc06c;
-  text-decoration: underline;
-  border-bottom: 0px; }
-
-.rc-scout__link:hover, .rc-scout__link:active {
-  color: #4e8b1d; }
+.rc-scout__link {
+  border-bottom: 0px !important; }
 
 .hero__section p:last-child {
   margin-bottom: 0px; }
