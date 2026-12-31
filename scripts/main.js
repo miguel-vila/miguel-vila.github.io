@@ -415,6 +415,15 @@ function initGalleries() {
 			slides.append(link && gallery.contains(link) ? link : image);
 		});
 
+		// The box of the slides takes the proportions of the tallest image.
+		// The build writes the size of each image, so they are known before
+		// the images arrive.
+		const ratios = images.map(image =>
+			Number(image.getAttribute('width')) / Number(image.getAttribute('height')));
+		if (ratios.every(ratio => Number.isFinite(ratio) && ratio > 0)) {
+			slides.style.setProperty('--gallery-ratio', Math.min(...ratios));
+		}
+
 		// Build the bottom controls: Prev | dots | Next
 		const prev = button('gallery__btn gallery__prev', 'Previous image', '‹');
 		const next = button('gallery__btn gallery__next', 'Next image', '›');
