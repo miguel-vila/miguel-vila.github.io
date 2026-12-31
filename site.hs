@@ -857,6 +857,15 @@ site drafts = do
 
     match "templates/*" $ compile templateCompiler
 
+    -- The pages that a search engine is to find: all of them but the drafts
+    let tagPages = map (tagsMakeId tags . fst) (tagsMap tags)
+    rulesExtraDependencies [tagsDependency tags] $ create ["sitemap.xml"] $ do
+        route idRoute
+        compile $ do
+            posts <- getMatches "posts/*"
+            urls  <- mapM sitemapUrl (["index.html", "archive.html"] ++ pages ++ posts ++ tagPages)
+            makeItem (sitemap urls)
+
     create ["feed.xml"] $ do
         route   $ idRoute
         compile $ do
@@ -897,9 +906,11 @@ siteCtx =
 -- the one that search engines and social cards are to use: the site also
 -- answers at its older address.
 canonicalField :: Context a
-canonicalField = field "canonical" $ \item -> do
-    route <- getRoute (itemIdentifier item)
-    maybe (noResult "the item has no route") (return . canonicalUrl) route
+canonicalField = field "canonical" $ \item ->
+    maybe (noResult "the item has no route") return =<< canonicalOf (itemIdentifier item)
+
+canonicalOf :: Identifier -> Compiler (Maybe String)
+canonicalOf page = fmap canonicalUrl <$> getRoute page
 
 -- The home page is the root of the site. The path is escaped because the name
 -- of a tag, which can have spaces and accents, is the name of its page.
@@ -908,6 +919,19 @@ canonicalUrl path = siteUrl ++ "/" ++ escapeURIString isUnescapedInURI page
   where
     page | path == "index.html" = ""
          | otherwise            = path
+
+sitemapUrl :: Identifier -> Compiler String
+sitemapUrl page =
+    maybe (fail (show page ++ " is in the sitemap and has no route")) return
+        =<< canonicalOf page
+
+-- https://www.sitemaps.org/protocol.html
+sitemap :: [String] -> String
+sitemap urls = unlines $
+    [ "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+    , "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">" ]
+    ++ [ "  <url><loc>" ++ escapeHtml url ++ "</loc></url>" | url <- urls ]
+    ++ [ "</urlset>" ]
 
 -- What Open Graph says of a page that is an article: the day it was published
 -- and its tags.
