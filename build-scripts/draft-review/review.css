@@ -1,0 +1,133 @@
+/* The review of a page's source in the page: see review.mjs. */
+html {
+  --review-old-bg: #fbe1dc;
+  --review-old-ink: #9c2b17;
+  --review-new-bg: #dcf2df;
+  --review-new-ink: #14602a;
+  --review-mark: #fff1bd;
+  --review-mark-strong: #ffd95c;
+  --review-accent: #c2452d;
+  --review-card: #ffffff;
+  --review-line: #d6d0c7;
+  --review-ink: #22201e;
+  --review-mute: #6b655e;
+}
+html.dark {
+  --review-old-bg: #4d2019;
+  --review-old-ink: #ffb5a5;
+  --review-new-bg: #173f24;
+  --review-new-ink: #a9e6b6;
+  --review-mark: #4b3f10;
+  --review-mark-strong: #7a6410;
+  --review-accent: #e0674c;
+  --review-card: #262322;
+  --review-line: #4c4743;
+  --review-ink: #f3efea;
+  --review-mute: #aaa39c;
+}
+
+.review-ui, .review-ui * { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+/* The text of a change, and the number that ties it to its note. */
+mark.review-change { background: var(--review-mark); color: inherit; cursor: pointer; }
+mark.review-change.review-lit, mark.review-change.review-current { background: var(--review-mark-strong); }
+.review-anchor { cursor: pointer; }
+.review-anchor::before, .review-number {
+  display: inline-block;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--review-accent);
+  color: #fff;
+  font: 700 10.5px/17px system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: center;
+  vertical-align: 2px;
+}
+.review-anchor::before { content: attr(data-number); margin: 0 3px; }
+.review-anchor.review-current::before { outline: 2px solid var(--review-ink); outline-offset: 1px; }
+.review-front { font-size: 12px; font-weight: 600; color: var(--review-mute); margin: 8px 0; }
+
+/* A note. */
+.review-card {
+  position: relative;
+  padding: 9px 11px 10px 34px;
+  border: 1px solid var(--review-line);
+  border-left: 3px solid var(--review-accent);
+  border-radius: 6px;
+  background: var(--review-card);
+  color: var(--review-ink);
+  cursor: pointer;
+}
+.review-card .review-number { position: absolute; left: 9px; top: 11px; }
+.review-card.review-lit { border-color: var(--review-accent); }
+.review-card.review-current { border-color: var(--review-ink); box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2); }
+.review-diff { font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.review-diff, .review-diff *, .review-area { font-family: "Libre Baskerville", Georgia, serif; }
+.review-diff ins { background: var(--review-new-bg); color: var(--review-new-ink); text-decoration: none; border-radius: 2px; }
+.review-diff del { background: var(--review-old-bg); color: var(--review-old-ink); text-decoration: line-through; border-radius: 2px; }
+.review-actions, .review-editor { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.review-button {
+  padding: 6px 10px;
+  border: 1px solid var(--review-line);
+  border-radius: 6px;
+  background: var(--review-card);
+  color: var(--review-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+.review-button:hover { border-color: var(--review-ink); }
+.review-button:focus-visible, .review-area:focus-visible { outline: 2px solid var(--review-accent); outline-offset: 1px; }
+.review-apply { background: var(--review-new-ink); border-color: var(--review-new-ink); color: var(--review-card); }
+.review-discard { color: var(--review-old-ink); }
+.review-area {
+  flex: 1 1 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--review-line);
+  border-radius: 6px;
+  background: var(--review-card);
+  color: var(--review-ink);
+  font-size: 14px;
+  line-height: 1.45;
+  resize: vertical;
+}
+html.review-busy .review-card .review-button { opacity: 0.45; pointer-events: none; }
+
+/* Under their block on a narrow screen, in the margin on a wide one. */
+.review-notes { display: grid; gap: 8px; margin: 10px 0 18px; }
+.review-notes.review-front { display: block; }
+@media (min-width: 1000px) {
+  html.review-wide #content { position: relative; padding-right: 350px; }
+  .review-gutter { position: absolute; top: 0; right: 0; width: 326px; height: 100%; pointer-events: none; }
+  .review-gutter .review-card { position: absolute; left: 0; right: 0; pointer-events: auto; }
+}
+
+/* What is left to review, at the corner of the window. */
+.review-pill {
+  position: fixed;
+  z-index: 70;
+  right: 12px;
+  bottom: 12px;
+  max-width: min(340px, calc(100vw - 24px));
+  padding: 8px 12px;
+  border: 1px solid var(--review-line);
+  border-radius: 10px;
+  background: var(--review-card);
+  color: var(--review-ink);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.review-count { font-weight: 700; }
+.review-keys, .review-wait { color: var(--review-mute); }
+.review-message { color: var(--review-old-ink); }
+@media (hover: none) { .review-keys { display: none; } }
+
+/* The text editor: each block of text is a region that can be typed in. */
+html.review-editing .review-region { border-radius: 2px; outline: 1px dashed transparent; outline-offset: 2px; cursor: text; }
+html.review-editing .review-region:hover { outline-color: var(--review-mute); }
+html.review-editing .review-region:focus { outline: 2px solid var(--review-accent); }
+.review-region--changed { background: var(--review-mark); }
+html.review-editing .review-region--refused { outline: 2px solid var(--review-old-ink); background: var(--review-old-bg); }

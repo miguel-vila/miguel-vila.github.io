@@ -152,6 +152,22 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
 - `[text](url){.no-preview}` gives a link no card.
 - The pictures of the cards are published for the drafts too.
 
+## Draft review (changes of a source, on its page)
+
+- `build-scripts/draft-review/serve.py` serves `_site/` at http://localhost:8001
+  with a review layer on every page that has a Markdown source. It needs
+  `site watch` to run beside it: that is what builds a page again after its file
+  changes.
+- Each change of the file that is not staged is a note beside the text that it
+  changed. Apply stages that change, Discard takes it out of the file, Edit
+  rewords it. "Edit text" makes the words of the page editable in place and
+  writes them to the Markdown.
+- It writes to the file and to the git index, never a commit. It answers this
+  machine only.
+- A difference of white space alone is not a change. An edit in the page that
+  would take formatting away is refused: make it in the file.
+- Tests: `node --test build-scripts/draft-review/`.
+
 ## Deploy / branches
 
 - Work happens on the **`hakyll`** branch (source). GitHub Actions
