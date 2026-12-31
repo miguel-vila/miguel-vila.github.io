@@ -2,6 +2,7 @@
 title: Algo de lo que hice esta semana (03/04/2017 - 08/04/2017)
 description: Algo de lo que hice esta semana (03/04/2017 - 08/04/2017)
 tags: Vida
+lang: es
 ---
 
 Hace mucho tiempo no _posteo_ nada entonces esto es más o menos un resumen de lo que he estado haciendo:

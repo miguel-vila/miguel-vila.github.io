@@ -2,6 +2,7 @@
 title: Radicalización
 description: 
 tags: Política, Colombia, Estados Unidos
+lang: es
 ---
 
 Algunos dicen que Trump ganó por que los demócratas no supieron atraer a un sector de los votantes que ha estado inconforme con la gestión de Obama. En Colombia sucedió algo similar: el gobierno nunca supo explicarle a un sector de la población el porqué del proceso de paz y peor aún polarizó opiniones contrarias. El patrón es el siguiente: un gobierno o partido políticos incapaz de conectar con ciertos electores termina alienándolos más. Por ejemplo en Estados Unidos Clinton se refirió a los simpatizantes de Trump como una "canasta de deplorables" y en general han sido calificados de racistas, xenófobos y homofobos. En Colombia la cosa ha sido similar: se habló de que los votantes del no eran guerreristas o Santos afirmó que si no se aprobaba el proceso habría "guerra urbana". 

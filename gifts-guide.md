@@ -1,6 +1,7 @@
 ---
 title: Guía de regalos
 description: Una guía de regalos
+lang: es
 ---
 
 > Última actualización: 26/12/24

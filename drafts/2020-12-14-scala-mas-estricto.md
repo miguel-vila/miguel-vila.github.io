@@ -2,6 +2,7 @@
 title: Scala más estricto con scalafix
 description: Como agregar aún más restricciones con Scalafix, para escribir código más seguro
 tags: Scala
+lang: es
 ---
 
 En proyectos pasados había usado [WartRemover](http://www.wartremover.org/) para forzar algunas verificaciones sobre el código.

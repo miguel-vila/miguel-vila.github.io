@@ -2,6 +2,7 @@
 title: Monoides, homomorfismos y homomorfismos de monoides
 description: Sobre monoides, homomorfismos y otras cosas
 tags: Matemáticas, homomorfismos, isomorfismos, asociatividad
+lang: es
 ---
 
 Un monoide es un conjunto con una operación binaria sobre ese conjunto que sea asociativa y que tenga un elemento identidad. Más formalmente un conjunto $A$ y una operación binaria $+ : (A,A) \Rightarrow A$ forman un monoide si:

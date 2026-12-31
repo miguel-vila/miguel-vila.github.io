@@ -2,6 +2,7 @@
 title: La función mínima
 description: Un pensamiento suelto
 tags: OOP, Diseño
+lang: es
 ---
 
 Hay un "principio", a falta de una mejor palabra, para una idea que he visto al diseñar APIs. Esto es especificamente

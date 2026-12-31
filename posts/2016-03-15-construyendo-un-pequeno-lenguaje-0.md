@@ -2,6 +2,7 @@
 title: Construyendo un pequeño lenguaje de programación (Parte 0)
 description: Parte 0 de una serie de posts en las que se construye un pequeño lenguaje de programación usando Scala - Definiendo las expresiones
 tags: Scala, Interpreter, Functional Programming, ADT, GADT, Construyendo un pequeño lenguaje
+lang: es
 ---
 
 Un ejercicio común en [programación funcional](https://en.wikipedia.org/wiki/Functional_programming) es el de construir un pequeño lenguaje. Más precisamente el ejercicio consiste en construir el intérprete de un lenguaje: algo que recorra un árbol de sintáxis y lo reduzca a un valor. Este ejercicio es bastante común en artículos, libros o cursos de programación funcional.

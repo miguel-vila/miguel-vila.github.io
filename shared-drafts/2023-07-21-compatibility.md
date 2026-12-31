@@ -9,6 +9,7 @@ tags: compatibility, software engineering, system design, event-driven architect
 include_plotly: false
 include_mermaid: true
 image: /images/breaking-chain.jpg
+lang: es
 ---
 
 <p class="image__article">

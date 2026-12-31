@@ -2,6 +2,7 @@
 title: Algo de lo que hice esta semana (22/01/2017 - 29/01/2017)
 description: Algo de lo que hice esta semana (22/01/2017 - 29/01/2017)
 tags: Vida
+lang: es
 ---
 
 Esta semana terminé de leer [_El hombre duplicado_](https://en.wikipedia.org/wiki/The_Double_(Saramago_novel)) de Saramago. No sé como describir la cosa, si decir si me gustó o no. Puedo decir que en su mayoría me gustó.  Ahora recuerdo que la película [_Enemy_](http://www.imdb.com/title/tt2316411), dirigida por Denis Villeneueve, es basada ligeramente en este libro, aunque creo con un distinto desenlace y enfoque. Ahora voy a empezar [_Sunset Park_](https://www.goodreads.com/book/show/7944987-sunset-park) de Paul Auster.

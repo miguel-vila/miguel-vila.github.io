@@ -2,6 +2,7 @@
 title: Sobre sistemas de tipos
 description: Una pequeña opinión sobre sistemas de tipos
 tags: Type Systems, Opinion
+lang: es
 ---
 
 Una de las ventajas de un sistema de tipos fuerte (¿qué es?) es la de evitar, en tiempo de compilación, errores comunes. Un ejemplo sencillo de esto es invocar una función con un argumento que es una cadena de texto cuando realmente la función espera recibir un entero:

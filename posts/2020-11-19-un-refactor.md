@@ -2,6 +2,7 @@
 title: Un pequeño refactor
 description: Un pequeño refactor que hice en zio-metrics
 tags: Scala, ZIO, Open source
+lang: es
 ---
 
 Hace poco hice un Pull Request a una librería de métricas en Scala, con el objetivo de mejorar el API expuesto a usuarios.

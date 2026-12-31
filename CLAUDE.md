@@ -47,7 +47,9 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
   published when the draft becomes a post, and an image that nothing names stays in
   the repository.
 - Front matter keys in use: `title`, `description`, `tags`, `image`, `include_plotly`,
-  `include_mermaid`, `include_mathjax`, `og_fit`, `ai_assistance`.
+  `include_mermaid`, `include_mathjax`, `og_fit`, `ai_assistance`, `lang`.
+- `lang:` is the language of a post, as a BCP 47 tag. Without it the page declares
+  English, so a post in Spanish sets `lang: es`.
 - An `include_*` key takes `true`. Any other value, or no key, leaves the script out.
 - `include_mathjax:` loads MathJax, which typesets display math (`$$ ... $$`). Pandoc
   renders inline math (`$ ... $`) as HTML by itself, so a post with only inline math

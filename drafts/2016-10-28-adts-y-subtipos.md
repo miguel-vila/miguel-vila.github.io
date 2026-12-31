@@ -2,6 +2,7 @@
 title: Sobre Algebraic Data Types y Subtipos
 description: 'Un post corto sobre dos acercamientos distintos: Algebraic Data Types y Subtipos'
 tags: ADT, OOP, FP, Subtipos
+lang: es
 ---
 
 Lo que sigue es en su mayoría una divagación y algunos pensamientos sueltos sobre ADTs y subtipos.

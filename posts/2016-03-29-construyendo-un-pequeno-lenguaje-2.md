@@ -2,6 +2,7 @@
 title: Construyendo un pequeño lenguaje de programación (Parte 2)
 description: Tercera parte de una serie de posts en las que se construye un pequeño lenguaje de programación usando Scala - Evaluando las expresiones con una monada
 tags: Scala, Interpreter, Functional Programming, Programming languages, State Monad, Construyendo un pequeño lenguaje
+lang: es
 ---
 
 En el [anterior _post_](http://miguel-vila.github.io/posts/2016-03-20-construyendo-un-pequeno-lenguaje-1.html) vimos como evaluar las expresiones de nuestro pequeño lenguaje. En este _post_ vamos a aprovechar un patrón funcional para hacer lo mismo que antes pero con ciertas facilidades. Vamos a retomar el mismo acercamiento de _big-step semantics_ pero lo vamos a desarrollar de otra forma.

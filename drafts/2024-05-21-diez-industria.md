@@ -3,6 +3,7 @@ title: Doce años en la industria
 description: Algo de lo que he aprendido después de doce años en la industria
 tags: software engineering, career development
 include_plotly: false
+lang: es
 ---
 
 Llevo alrededor de 12 años en la industria del desarrollo de software. Estas son

@@ -6,6 +6,7 @@ description: |
 tags: software engineering, technical decisions, software architecture, systems design
 image: /images/design.jpg
 use_plotly: false
+lang: es
 ---
 
 <p class="image__article">

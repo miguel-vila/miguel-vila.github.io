@@ -2,6 +2,7 @@
 title: Construyendo un pequeño lenguaje de programación (Parte 1)
 description: Segunda parte de una serie de posts en las que se construye un pequeño lenguaje de programación usando Scala - Evaluando las expresiones
 tags: Scala, Interpreter, Functional Programming, Programming languages, Construyendo un pequeño lenguaje
+lang: es
 ---
 
 En el [anterior _post_](http://miguel-vila.github.io/posts/2016-03-15-construyendo-un-pequeno-lenguaje-0.html) establecimos unas bases para poder construir nuestro pequeño lenguaje. Definimos un tipo llamado `Value` para representar los tipos de valores de nuestro lenguaje y definimos otro tipo `Exp` que representa expresiones.

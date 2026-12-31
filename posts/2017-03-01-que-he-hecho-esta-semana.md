@@ -2,6 +2,7 @@
 title: Algo de lo que hice estas semanas (06/02/2017 - 19/02/2017)
 description: Algo de lo que hice estas semanas (06/02/2017 - 19/02/2017)
 tags: Vida
+lang: es
 ---
 
 Terminé [_Sunset Park_](https://www.goodreads.com/book/show/7944987-sunset-park) de Paul Auster. Me gustó, fue una lectura rápida y al mismo tiempo con algo de profundidad. Empecé a leer [_Leviathan_](https://www.goodreads.com/book/show/456.Leviathan) pero esta vez en inglés. Hasta ahora también me ha gustado.

@@ -2,6 +2,7 @@
 title: 'Entendiendo Haxl usando Scala: (Parte 0)'
 description: Parte 0 de una serie de posts que intentan explicar Haxl usando Scala
 tags: Haxl, Haskell, Scala, Functional Programming, Free Monads, Monads, Applicative Functors, Concurrency
+lang: es
 ---
 
 <img src="/images/haxl-logo.png" style="float: right; padding: 0.5em;">

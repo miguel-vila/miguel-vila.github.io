@@ -2,6 +2,7 @@
 title: Algunas cosas que quiero hacer en el 2017
 description: Algunas cosas que quiero lograr en el 2017
 tags: Año nuevo, Vida
+lang: es
 ---
 
 Algunas cosas que quiero lograr en el 2017:
