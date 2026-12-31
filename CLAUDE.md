@@ -87,6 +87,12 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
   embed) goes in a `<div class="embed__fit">`. CSS keeps it inside the text
   column and `scripts/main.js` (`fitEmbedsToColumn`) scales it down to the
   column width, so the page never scrolls sideways.
+- A Plotly chart is the `<div class="plotly-graph-div">` and the `<script>` of a
+  Plotly export, pasted as they are, in a post with `include_plotly: true`. A
+  chart is wider than the text column on a wide screen, as a recording is. In a
+  narrow column `scripts/plotly-charts.js` gives it a layout that can be read
+  there, without the labels that are pinned to a value of its x axis: the text
+  must say what a chart needs them for.
 
 ## Responsive content images (auto-generated)
 

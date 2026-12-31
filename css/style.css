@@ -77,15 +77,20 @@ header, .main__container, footer {
 .main__container, footer {
   max-width: var(--column-width); }
 
-/* A screen recording cannot be read at the width of a line of text. It leaves
-   the column, half of the difference on each side, and takes the width of the
-   body, which markdown.css caps at 1000px. */
+/* A screen recording or a chart cannot be read at the width of a line of
+   text. It leaves the column, half of the difference on each side, and takes
+   the width of the body, which markdown.css caps at 1000px. */
 .inside {
   --outset: max(0px, calc((min(100vw, 1000px) - var(--column-width)) / 2)); }
 
-.inside > .race {
+.inside > .race, .inside > .plotly-graph-div {
   margin-left: calc(-1 * var(--outset));
   margin-right: calc(-1 * var(--outset)); }
+
+/* The page that Plotly exports sets the width of a chart in its style
+   attribute. */
+.inside > .plotly-graph-div {
+  width: auto !important; }
 
 .inside > p > video {
   position: relative;
@@ -318,6 +323,13 @@ img, video {
   min-width: 0 !important;
   max-width: 100% !important;
 }
+
+/* The toolbar of a Plotly chart covers its title on a narrow screen, and its
+   buttons need a pointer that hovers. scripts/plotly-charts.js does the rest
+   of what a chart needs there. */
+@media (max-width: 640px), (hover: none) {
+  .plotly-graph-div .modebar-container {
+    display: none; } }
 
 /* A MathJax display equation keeps its own width (white-space: nowrap)
    and on a narrow screen it is wider than the column. Let the equation
