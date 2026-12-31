@@ -167,7 +167,7 @@ html.js .note-content:not(.is-open) {
   /* Until initGalleries has built the slideshow, the gallery shows its first
      image in the place of the slides and keeps the place of the controls, so
      the page does not move when the script runs. Without scripts, the images
-     are one under the other. */
+     are one under the other. Like a slide, that first image has no shadow. */
   html.js .gallery:not(.is-ready) {
     padding-bottom: calc(var(--gallery-controls-gap) + var(--gallery-controls-height)); }
   html.js .gallery:not(.is-ready) > p {
@@ -182,12 +182,15 @@ html.js .note-content:not(.is-open) {
     width: 100%;
     max-height: var(--gallery-max-height);
     margin: 0;
-    object-fit: contain; }
+    object-fit: contain;
+    box-shadow: none; }
   /* The slides lie on top of each other in a box as wide as the column. The
      box has the proportions of the tallest slide (--gallery-ratio, which
      initGalleries in scripts/main.js sets from the sizes of the images), so
      that slide fills the width and the others fit inside. max-height stops
-     the box of upright photos from growing past the screen. */
+     the box of upright photos from growing past the screen. So the box of a
+     slide can be wider than its picture, and the shadow of a photo would
+     frame the empty space at its sides: a slide has no shadow. */
   .gallery__slides {
     position: relative;
     width: 100%;
@@ -201,6 +204,7 @@ html.js .note-content:not(.is-open) {
     height: 100%;
     margin: 0;
     object-fit: contain;
+    box-shadow: none;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.4s ease; }
