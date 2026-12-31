@@ -673,8 +673,6 @@ html.dark .tag__pill:hover {
     flex-direction: column;
     align-items: flex-start; } }
 
-/*# sourceMappingURL=style.css.map */
-
 /* A race: recordings that start together; see initRaces in scripts/main.js.
    They are stacked on a phone, where each one needs the whole column, and side
    by side where the column is wide enough to keep both in view. */

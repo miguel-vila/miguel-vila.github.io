@@ -18,20 +18,16 @@ stack exec site clean       # remove _cache/ and _site/
 stack exec site previews    # collect the cards of the links, see "Link previews"
 ```
 
-## CSS is hand-written — do NOT use the SCSS
+## CSS is hand-written
 
-CSS is maintained **by hand as `.css` files**. The template (`templates/default.html`)
-loads these, in order:
+CSS is maintained **by hand as `.css` files**. There is no preprocessor. The template
+(`templates/default.html`) loads these, in order:
 
 1. `css/markdown.css`
 2. `css/syntax.css`
 3. `assets/style.css`
 4. `css/style.css`  ← main stylesheet, most rules live here
 
-- **`css/style.scss` is stale/abandoned. Do not edit it and do not compile it** — it is
-  missing rules that only exist in `css/style.css` (e.g. the global `img{}` block, the
-  `.homepage__*` rules, `header>h1` sizing). Editing the `.scss` and recompiling would
-  silently revert those. Edit the `.css` directly.
 - Hakyll matches `css/*` and runs `compressCssCompiler`, copying/minifying into
   `_site/css/`. A `stack exec site build` (or `watch`) is required for CSS edits to show
   up in `_site/`.
