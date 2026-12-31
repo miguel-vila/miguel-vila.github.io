@@ -15,6 +15,7 @@ import           Data.Time.Clock (UTCTime)
 import           Data.Ord (Down(..))
 
 import           Text.Blaze.Html (toHtml, toValue, (!))
+import           Text.Blaze.Html.Renderer.String (renderHtml)
 import qualified Text.Blaze.Html5 as H
 import qualified Text.Blaze.Html5.Attributes as A
 
@@ -926,13 +927,8 @@ site drafts = do
             urls  <- mapM sitemapUrl (["index.html", "archive.html"] ++ pages ++ posts ++ tagPages)
             makeItem (sitemap urls)
 
-    create ["feed.xml"] $ do
-        route   $ idRoute
-        compile $ do
-          posts        <- recentFirst =<< loadAllSnapshots "posts/*" "content"
-          feedTemplate <- loadBody "templates/feed.xml"
-          itemTemplate <- loadBody "templates/feed-item.xml"
-          renderRssWithTemplates feedTemplate itemTemplate feedConfig feedCtx posts
+    create ["feed.xml"]         $ postFeed feedConfig (mapM wholePost)
+    create ["distribution.xml"] $ postFeed distributionFeedConfig (fmap catMaybes . mapM distributed)
 
 --------------------------------------------------------------------------------
 
@@ -1039,21 +1035,93 @@ feedConfig = FeedConfiguration
     , feedRoot        = siteUrl
     }
 
--- An item of the feed has the summary of its post, from the front matter, and
--- the whole post, as `content`.
-feedCtx :: Context String
-feedCtx = field "content" feedContent `mappend` postCtx
+distributionFeedConfig :: FeedConfiguration
+distributionFeedConfig = feedConfig
+    { feedDescription = "The posts of Miguel Vilá's blog that other platforms carry" }
 
--- The body of a post as a feed reader is to show it. A reader shows the post
+-- A feed of the posts, newest first. `items` gives what the feed has of them:
+-- the body of each item is the content that a reader of the feed gets.
+postFeed :: FeedConfiguration -> ([Item String] -> Compiler [Item String]) -> Rules ()
+postFeed config items = do
+    route idRoute
+    compile $ do
+        posts        <- items =<< recentFirst =<< loadAllSnapshots "posts/*" "content"
+        feedTemplate <- loadBody "templates/feed.xml"
+        itemTemplate <- loadBody "templates/feed-item.xml"
+        renderRssWithTemplates feedTemplate itemTemplate config feedCtx posts
+
+-- An item of a feed has the summary of its post, from the front matter, and
+-- its body as `content`.
+feedCtx :: Context String
+feedCtx = bodyField "content" `mappend` postCtx
+
+--------------------------------------------------------------------------------
+-- Distribution
+--
+-- A post goes to other platforms only when its front matter asks for it, with
+-- `distribute:`. The posts that ask are the items of one feed. A platform
+-- imports that feed, and the author copies from it where a platform has no
+-- import.
+
+-- How a post goes to the other platforms.
+--   FullCopy        = the whole post
+--   SummaryWithLink = its description and a link to it, for a post that needs
+--                     this site to be read as it was written
+data Distribution = FullCopy | SummaryWithLink
+
+parseDistribution :: String -> Either String Distribution
+parseDistribution value = case value of
+    "full"    -> Right FullCopy
+    "summary" -> Right SummaryWithLink
+    _         -> Left ("distribute is " ++ show value ++ ". Set it to full or \
+                       \summary, or leave it out.")
+
+-- A post as the other platforms get it, when its front matter asks for that.
+distributed :: Item String -> Compiler (Maybe (Item String))
+distributed post = do
+    asked <- getMetadataField (itemIdentifier post) "distribute"
+    case traverse parseDistribution asked of
+        Left problem                 -> fail (show (itemIdentifier post) ++ ": " ++ problem)
+        Right Nothing                -> return Nothing
+        Right (Just FullCopy)        -> Just <$> wholePost post
+        Right (Just SummaryWithLink) -> Just <$> summaryWithLink post
+
+-- What stands for a post away from this site when the post is not to be read
+-- there: its description and a link to it.
+summaryWithLink :: Item String -> Compiler (Item String)
+summaryWithLink post = do
+    address <- (\uri -> uriToString id uri "") <$> addressOf post
+    asked   <- getMetadataField (itemIdentifier post) "description"
+    case asked of
+        Nothing -> fail (show (itemIdentifier post) ++ ": distribute is \"summary\" \
+                         \and the post has no description to give.")
+        Just description -> return . flip itemSetBody post . renderHtml $ do
+            H.p (toHtml description)
+            H.p $ do
+                "This post is better seen at "
+                H.a ! A.href (toValue address) $ toHtml address
+                "."
+
+-- The address of a post on the published site.
+addressOf :: Item a -> Compiler URI
+addressOf post = do
+    route <- getRoute (itemIdentifier post)
+    maybe (noResult "the post has no address") return (route >>= parseURI . canonicalUrl)
+
+-- A post as a feed reader is to show it: all of it. A reader shows the post
 -- away from this site and runs no script. So each address in the post becomes
 -- a complete one, and a chart that Plotly was to draw becomes a link to the
--- post, where it is drawn.
-feedContent :: Item String -> Compiler String
-feedContent item = do
-    route <- getRoute (itemIdentifier item)
-    post  <- maybe (noResult "the post has no address") return (route >>= parseURI . canonicalUrl)
-    return . closedCData . withUrls (absoluteFrom post) . withTagList (scriptless post) $ itemBody item
+-- post, where it is drawn. The explanation of `ai_assistance` is the end of
+-- the post, as it is on its page.
+wholePost :: Item String -> Compiler (Item String)
+wholePost post = do
+    address     <- addressOf post
+    explanation <- getMetadataField (itemIdentifier post) "ai_assistance"
+    let portable = withUrls (absoluteFrom address) . withTagList (scriptless address)
+    return (itemSetBody (closedCData (portable (itemBody post) ++ maybe "" aiNote explanation)) post)
   where
+    aiNote explanation =
+        "\n<hr>\n<p><strong>How AI was used in this post</strong></p>\n" ++ explanation
     -- The templates of the feed put the content in a CDATA section. This
     -- sequence would end the section, so it is split between two of them.
     closedCData = replaceAll "]]>" (const "]]]]><![CDATA[>")

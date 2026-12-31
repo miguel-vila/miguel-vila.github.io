@@ -2,6 +2,7 @@
 title: From thought to screen in a few keystrokes with Hammerspoon
 description: How I replaced a lot of typing and scrolling with Hammerspoon menus
 tags: productivity, hammerspoon
+distribute: full
 include_plotly: false
 image: /images/prod-post-imgs/company-shortcut-menu-with-logo.png
 ai_assistance: |

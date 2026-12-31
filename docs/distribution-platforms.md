@@ -2,6 +2,34 @@
 
 The result of the investigation that issue #23 asks for. Researched on 2026-12-30.
 
+## Decisions
+
+Made by the author on 2026-12-31, after the investigation. Where a later section
+says something different, this section is the one that holds.
+
+1. **The goal is a full copy** of a post on each platform, not an excerpt.
+2. **The platforms must be popular**: the readers of their networks are the reason
+   to be there.
+3. **Only the technical posts in English are distributed.** The personal posts and
+   the posts in Spanish stay on the site only. So no platform needs sections, a
+   newsletter per language or a feed per language.
+4. **Each post says if it is distributed**, with `distribute:` in its front matter.
+   The tags do not decide it: no tag is common to the technical posts.
+5. **A post that does not carry over is distributed as a summary**: its
+   description and a link to the post on the site. `distribute:` takes `full` or
+   `summary`. A summary must not go to Medium, which prohibits a story that is cut
+   short to link to the rest.
+6. **The pages of invariante.co get a form that recommends subscribing** on the
+   platform that holds the list of subscribers.
+
+Not decided yet:
+
+- **Which platforms.** The recommendation below gives the candidates.
+- **The canonical link on Substack.** A full copy without a canonical link to
+  the site can take the place of the site in search results. The test of the
+  Substack section below answers it.
+- **`full` or `summary` for each post.** The first values are a proposal.
+
 ## Limits of this investigation
 
 - **No test draft was made.** The method of the issue asks for an unpublished draft
@@ -107,6 +135,7 @@ link of the published copy.
 | Images, edits | Not documented. | | not documented |
 | Languages | A section is a separate list that a subscriber joins or leaves. | https://on.substack.com/p/a-guide-to-publication-sections | documented |
 | Comments | Native. Can be set to no one, per post. | https://support.substack.com/hc/en-us/articles/360037832711 | excerpt |
+| Subscribe form | An iframe for the whole publication, copied from the settings. The page cannot style it. No form for one section was found. | https://supascribe.com/guides/substack-subscribe-form-embed | secondary |
 | Excerpt posts | No rule was found. | | not documented |
 | Cost | Free, with no limit of subscribers. The author owns the list and can export it. | https://substack.com/features | documented |
 
@@ -196,7 +225,7 @@ the import paths either drop the iframe or are not documented.
 ## 4. Design on the side of the site
 
 The site already has one portable rendition of a post: the content of the feed
-(`feedContent` in `site.hs`). It has the body of the post with complete addresses
+(`wholePost` in `site.hs`). It has the body of the post with complete addresses
 and without scripts. It is the right place for the fallback of each feature,
 because the feed readers, an RSS-to-email service and the import of dev.to all
 read the same `content:encoded`.
@@ -223,50 +252,50 @@ What that rendition carries today:
 The feed has both renditions that the goals of section 1 need: the summary in
 `<description>` for an excerpt, and the whole post in `<content:encoded>`.
 
-Two things that the platforms need and the site does not have:
-
-- **A feed per language.** Buttondown sends a feed to one tag, and a Substack
-  section or a LinkedIn newsletter is one list. `lang` in the front matter already
-  says which posts are in Spanish.
-- **A feed of the technical posts**, for dev.to, which is not a place for the posts
-  about travel or books. The tags of the posts can select them.
+The platforms get the distributed posts from a feed of their own,
+`distribution.xml`. An item of it is the same rendition as in `feed.xml`, or the
+summary with a link when the post asks for that.
 
 ## Recommendation
 
-1. **Email with the summary and a link, through Buttondown.** It is the only
-   option that CI can run from the feed, that points each copy to the site by
-   itself, and whose subscribe form needs no third-party script. An excerpt needs
-   no fallback for any feature, and the site stays the only place where a post is
-   read. The cost is $9 a month for RSS-to-email and tags. Below 100 subscribers
-   the free plan can do the same with a call to the API from the publish script,
-   without a tag per language.
-2. **dev.to for the technical posts, as drafts from the feed.** It is free, the
-   import is continuous, it sets the canonical link, and a draft is reviewed by
-   hand before it is published. It needs the feed of the technical posts.
-3. **LinkedIn: a link post for each new post**, by hand or with the official API.
-   Not an article: an article has no canonical link and no import.
-4. **Substack: do not decide before a test.** It is the only platform here that
-   adds both a list that the author owns and readers from a network, and its
-   editor has most of the features. But no path is automatic, an import publishes
-   at once, and nothing documents a canonical link. A test import into an empty
-   publication answers the open questions. If the copies have no canonical link to
-   the site, use it only for excerpts with a link, written by hand. Substack and
-   Buttondown are two lists for the same readers: choose one of them for email.
-5. **Not Medium, Hashnode or Ghost.** Medium has no automatic path, forbids
-   excerpts and does not distribute posts in Spanish. Hashnode asks for a paid
-   plan for any automatic path, is for technical posts only, and its documentation
-   is not reliable now. Ghost would be a second publishing system.
+It follows from the decisions at the start of this document.
 
-Decisions that are the author's: if an email list is wanted at all, the monthly
-cost, and if the readers of Substack's network are worth a manual step for each
-post.
+1. **Substack holds the list of subscribers, with a full copy written by hand.**
+   It is the only platform here that adds both a list that the author owns and
+   readers from a network, and its editor has most of the features. No path is
+   automatic, so each post is pasted into the editor. The technical posts in
+   English are few, so the manual step costs little. Do not use "Import posts"
+   for a new post: it publishes at once and gives no choice of posts. First make
+   the test of the Substack section. If the copy has no canonical link to the
+   site, publish on the site some days before, and start the copy with a line
+   that links to the post.
+2. **dev.to, as drafts from `distribution.xml`.** It is free, the import is
+   continuous, it sets the canonical link, and a draft is reviewed by hand before
+   it is published.
+3. **Medium is optional, for the `full` posts only.** "Import a story" takes one
+   address at a time and sets the canonical link.
+4. **LinkedIn: a link post for each new post**, by hand or with the official API.
+   Not an article: an article has no canonical link and no import.
+5. **Buttondown takes the place of Substack only if** an automatic path and a
+   subscribe form without a third-party script matter more than the readers of a
+   network. Substack and Buttondown are two lists for the same readers: choose
+   one of them.
+6. **Not Hashnode or Ghost.** Hashnode asks for a paid plan for any automatic
+   path, and its documentation is not reliable now. Ghost would be a second
+   publishing system.
+
+The subscribe form of Substack is an iframe that loads Substack's code on every
+page. The site loads nothing from another host before the reader asks for it, as
+with the comments. So the form is loaded when the reader asks, or it is a link to
+the subscribe page.
 
 ## Follow-up work
 
-Not filed as issues. Each one depends on a decision above.
+Not filed as issues.
 
-- A feed per language, and a feed of the technical posts.
-- A subscribe form on the site, and the Buttondown feed and template (recommendation 1).
-- The missing fallbacks of section 4, in `feedContent`. They matter only for a full copy.
-- A test import into Substack, and a test draft on dev.to, with the posts that the
-  issue names.
+- A test post on Substack, and a test draft on dev.to from `distribution.xml`,
+  with the posts that the issue names. Read the canonical link of each published
+  copy.
+- The subscribe form on the pages of the site.
+- The missing fallbacks of section 4, for the `full` posts.
+- `distribute:` on a draft of a technical post in English, when it is published.

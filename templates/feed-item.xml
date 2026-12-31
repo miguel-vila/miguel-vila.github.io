@@ -2,12 +2,7 @@
     <title>$attribute(title)$</title>
     <link>$root$$url$</link>
     <description><![CDATA[$description$]]></description>
-    <content:encoded><![CDATA[$content$
-$if(ai_assistance)$
-<hr>
-<p><strong>How AI was used in this post</strong></p>
-$ai_assistance$
-$endif$]]></content:encoded>
+    <content:encoded><![CDATA[$content$]]></content:encoded>
     <pubDate>$published$</pubDate>
     <guid>$root$$url$</guid>
     <dc:creator>$authorName$</dc:creator>

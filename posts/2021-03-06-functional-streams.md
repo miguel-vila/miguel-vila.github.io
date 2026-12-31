@@ -2,6 +2,7 @@
 title: The unreasonable effectiveness of functional streams
 description: On the unreasonable effectiveness of functional streams
 tags: Scala, Functional Programming, Functional Streams, Concurrency
+distribute: full
 ---
 
 Recently we had an interesting problem to solve which involved some "file" processing.

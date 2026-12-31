@@ -47,7 +47,13 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
   published when the draft becomes a post, and an image that nothing names stays in
   the repository.
 - Front matter keys in use: `title`, `description`, `tags`, `image`, `include_plotly`,
-  `include_mermaid`, `include_mathjax`, `og_fit`, `ai_assistance`, `lang`.
+  `include_mermaid`, `include_mathjax`, `og_fit`, `ai_assistance`, `lang`,
+  `distribute`.
+- `distribute:` sends a post to the other platforms, as an item of
+  `distribution.xml`. `full` gives the whole post, as `feed.xml` has it. `summary`
+  gives its description and a link to it, for a post that needs this site to be read
+  as it was written. Without the key the post stays on the site only. Any other
+  value fails the build. `docs/distribution-platforms.md` has the reasons.
 - `noindex: true` asks search engines to leave the page out.
 - `lang:` is the language of a post, as a BCP 47 tag. Without it the page declares
   English, so a post in Spanish sets `lang: es`.
