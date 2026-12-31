@@ -48,6 +48,9 @@ a {
       min-width: 65px;
       text-align: left;
       display: inline-flex; }
+    /* A date that shows its year, as the lists outside the archive have. */
+    .archive__grid .elem__archive > div .post-meta--with-year {
+      min-width: 105px; }
   .archive__grid .elem__archive > span {
     font-size: 20px;
     margin-top: 0px;
