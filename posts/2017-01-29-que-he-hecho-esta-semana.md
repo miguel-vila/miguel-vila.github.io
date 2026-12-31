@@ -1,13 +1,13 @@
 ---
 title: Algo de lo que hice esta semana (22/01/2017 - 29/01/2017)
 description: Algo de lo que hice esta semana (22/01/2017 - 29/01/2017)
-tags: Vida
+tags: life
 lang: es
 ---
 
 Esta semana terminé de leer [_El hombre duplicado_](https://en.wikipedia.org/wiki/The_Double_(Saramago_novel)) de Saramago. No sé como describir la cosa, si decir si me gustó o no. Puedo decir que en su mayoría me gustó.  Ahora recuerdo que la película [_Enemy_](http://www.imdb.com/title/tt2316411), dirigida por Denis Villeneueve, es basada ligeramente en este libro, aunque creo con un distinto desenlace y enfoque. Ahora voy a empezar [_Sunset Park_](https://www.goodreads.com/book/show/7944987-sunset-park) de Paul Auster.
 
-También terminé el [libro](http://underscore.io/books/shapeless-guide/) sobre [_shapeless_](https://github.com/milessabin/shapeless) que estaba leyendo. Puntos positivos: se enfoca en como usar la librería para hacer cosas útiles y la hace menos intimidante. El único punto negativo que le encuentro es que no tiene ejercicios que le permitan a uno validar si de verdad está entendiendo las cosas. 
+También terminé el [libro](http://underscore.io/books/shapeless-guide/) sobre [_shapeless_](https://github.com/milessabin/shapeless) que estaba leyendo. Puntos positivos: se enfoca en como usar la librería para hacer cosas útiles y la hace menos intimidante. El único punto negativo que le encuentro es que no tiene ejercicios que le permitan a uno validar si de verdad está entendiendo las cosas.
 
 Un detalle curioso: hablan del "patrón lema" que no es otra cosa que reusar operaciones ya existentes para implementar nuevas. El nombre del patrón se origina en las matemáticas: un lema se da cuando para demostrar ciertos teoremas se usan otros teoremas. Estos teoremas, que en el contexto de una demostración ayudan a demostrar otro teorema se denominan lemas. Reusar este término tiene una apariencia pedante para algo que como programadores hacemos en cada momento: invocar otras funciones para implementar otras funciones. Pero aquí el reuso tiene un significado distinto por que los "ops" corresponden a afirmaciones sobre los tipos. El ejemplo que ponen en el libro es el de implementar un "op" para extraer el penúltimo valor de un `HList`, reusando un "op" para sacar el segmento inicial de un `HList` y otro para sacar el último valor. En codigo:
 
@@ -23,7 +23,7 @@ implicit def hlistPenultimate[L <: HList, M <: HList, O](
     type Out = O
     def apply(l: L): O =
       last.apply(init.apply(l))
-                        
+
   }
 ```
 

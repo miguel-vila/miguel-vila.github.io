@@ -1,7 +1,7 @@
 ---
 title: Algo de lo que hice esta semana (03/04/2017 - 08/04/2017)
 description: Algo de lo que hice esta semana (03/04/2017 - 08/04/2017)
-tags: Vida
+tags: life
 lang: es
 ---
 
@@ -17,7 +17,7 @@ Sobre libros: leí [Notas al pie de Gaza](https://www.goodreads.com/book/show/79
 
 También leí [El Aleph](https://www.goodreads.com/book/show/2334393.El_Aleph). Creo que había leído algunos de estos cuentos cuando estaba en el colegio. Algo que me pareció raro es que muchos de los cuentos parecen ser el mismo, algunos tienen una similitud temática muy sútil que me es difícil de concretar. Los diferentes cuentos parecen compartir una temática de dualidad, o de enemistad, de obsesión mutua. No sabría como definirlo concretamente.
 
-Ahora empecé a leer [1984](https://www.goodreads.com/book/show/17841055-1984). Me ha gustado hasta ahora, tal vez excepto por lo inverosímil que me parece el "romance". 
+Ahora empecé a leer [1984](https://www.goodreads.com/book/show/17841055-1984). Me ha gustado hasta ahora, tal vez excepto por lo inverosímil que me parece el "romance".
 
 Ahora estoy intentando dejar de leer _blog posts_, o consumir material técnico a través de _Twitter_. Quiero concentrarme en leer libros y hacer tutoriales más profundos. Esto me recuerda [este](https://lobste.rs/s/7wzss8/how_does_one_improve_as_intermediate) _thread_ en _Lobsters_:
 
