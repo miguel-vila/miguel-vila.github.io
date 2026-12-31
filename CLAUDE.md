@@ -154,10 +154,11 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
 
 ## Draft review (changes of a source, on its page)
 
-- `build-scripts/draft-review/serve.py` serves `_site/` at http://localhost:8001
-  with a review layer on every page that has a Markdown source. It needs
-  `site watch` to run beside it: that is what builds a page again after its file
-  changes.
+- `build-scripts/watch-drafts.sh` runs the preview with the drafts and, beside
+  it, `build-scripts/draft-review/serve.py`. That serves `_site/` at
+  http://localhost:8001 with a review layer on every page that has a Markdown
+  source. The preview is what builds a page again after its file changes.
+  Arguments of the script go to `site watch`.
 - Each change of the file that is not staged is a note beside the text that it
   changed. Apply stages that change, Discard takes it out of the file, Edit
   rewords it. "Edit text" makes the words of the page editable in place and
