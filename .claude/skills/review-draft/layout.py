@@ -40,6 +40,9 @@ DEVICES = (
 # this, and the text of a whole post in one screenshot becomes unreadable.
 SLICE_HEIGHT = 1500
 
+# An image far below the screen is not loaded until the reader gets near it,
+# and the check does not scroll: it asks for every image at once.
+LOAD_EVERY_IMAGE = "for (const image of document.images) image.loading = 'eager'"
 IMAGES_LOADED = "[...document.images].every(image => image.complete)"
 
 # A phone that shrinks the page to fit it has a scale below 1. Content inside
@@ -66,8 +69,10 @@ MEASURE = """() => {
     tooWide: [...document.body.querySelectorAll('*')]
       .filter(el => sticksOut(el) && !sticksOut(el.parentElement) && !scrollsInside(el))
       .map(describe),
+    // An image without a source is one that a script fills later, such as
+    // the picture of the card of a link: it has nothing to load.
     brokenImages: [...document.images]
-      .filter(image => image.naturalWidth === 0)
+      .filter(image => image.hasAttribute('src') && image.naturalWidth === 0)
       .map(image => image.currentSrc || image.src),
   };
 }"""
@@ -130,6 +135,7 @@ def main(url: str, out_dir: Path) -> int:
             try:
                 # A page with a YouTube embed never reaches `networkidle`.
                 response = page.goto(url, wait_until="domcontentloaded")
+                page.evaluate(LOAD_EVERY_IMAGE)
                 page.wait_for_function(IMAGES_LOADED, timeout=30_000)
             except Error as error:
                 print(f"{device.name}: {url} did not load: {error.message}", file=sys.stderr)
