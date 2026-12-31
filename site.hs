@@ -742,9 +742,7 @@ site drafts = do
             posts <- recentFirst =<< loadAll pattern 
             let ctx = constField "title" title
                       `mappend` listField "posts" postCtx (return posts)
-                      `mappend` ogContext
-                      `mappend` activeClassField
-                      `mappend` defaultContext
+                      `mappend` siteCtx
             makeItem "" 
                 >>= loadAndApplyTemplate "templates/tag.html" ctx 
                 >>= loadAndApplyTemplate "templates/default.html" ctx 
@@ -888,7 +886,15 @@ siteCtx :: Context String
 siteCtx =
     ogContext `mappend`
     activeClassField `mappend`
+    attributeField `mappend`
     defaultContext
+
+-- A value as it must be written inside an attribute: `$attribute(title)$`.
+-- Without it, a quotation mark in the value ends the attribute.
+attributeField :: Context a
+attributeField = functionField "attribute" $ \arguments _ -> case arguments of
+    [value] -> return (escapeHtml value)
+    _       -> fail "attribute takes one argument, the value to escape"
 
 postCtxWithTags :: Tags -> Context String 
 postCtxWithTags tags = tagPillsField "tags" tags `mappend` postCtx

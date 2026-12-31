@@ -75,7 +75,7 @@ header > h1 {
   display: flex;
   align-items: center;
   justify-content: space-between; }
-  .bottom__header > nav {
+  .bottom__header > nav > ul {
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -609,14 +609,17 @@ html.dark .tag__pill:hover {
   .bottom__header > nav {
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
     z-index: 8; }
-    .bottom__header > nav > li {
+    .bottom__header > nav > ul {
+      flex-direction: column; }
+    .bottom__header > nav li {
       margin-bottom: 10px;
       margin-right: 0px; }
-      .bottom__header > nav > li.spacer {
+      .bottom__header > nav li.spacer {
         display: none; }
-      .bottom__header > nav > li:last-child {
+      .bottom__header > nav li:last-child {
         margin-bottom: 0px; }
 
   .bottom__header > nav {
