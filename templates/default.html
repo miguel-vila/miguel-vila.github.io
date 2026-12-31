@@ -147,7 +147,8 @@
         $endif$
         $body$
     </div>
-    $if(not(is_homepage))$
+    $if(is_homepage)$
+    $else$
     <footer>
         <hr>
         <p>Built with <a href="http://jaspervdj.be/hakyll/">Hakyll</a>.</p>
