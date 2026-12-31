@@ -1,12 +1,10 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<?xml version="1.0" encoding="UTF-8" ?>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!DOCTYPE html>
+<html lang="en">
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta charset="UTF-8">
         <meta name="author" content="Miguel Vilá" />
         <link href="../images/favicon.ico" rel="icon">
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta http-equiv="Cache-Control" content="max-age=86400, must-revalidate" />
 
         
         <meta property="og:title" content="2024 in books" />
@@ -19,9 +17,19 @@
         <meta property="twitter:description" content="The books I read in 2024" />
         
 
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="invariante" />
+        
+        <link rel="canonical" href="https://invariante.co/posts/2024-12-27-2024-in-books.html">
         <meta property="og:url" content="https://invariante.co/posts/2024-12-27-2024-in-books.html" />
+        <meta property="og:site_name" content="invariante" />
+        
+        <meta property="og:type" content="article" />
+        <meta property="article:published_time" content="2024-12-27" />
+        
+        <meta property="article:tag" content="Vida" />
+        
+        <meta property="article:tag" content="Lecturas" />
+        
+        
         <meta name="theme-color" content="#1a1818" />
         <meta property="twitter:card" content="summary_large_image" />
 
@@ -43,7 +51,10 @@
             // Choose the theme before the first paint: with this in scripts/main.js
             // a dark-mode reader saw a white flash on every page load.
             // scripts/main.js owns the toggle from here on.
+            // `js` tells the stylesheet that scripts/main.js will run, so the
+            // first paint already has the layout that the script arrives at.
             (function () {
+                document.documentElement.className += ' js';
                 var saved = null;
                 try { saved = localStorage.getItem('theme'); } catch (e) {}
                 var dark = saved
@@ -54,54 +65,52 @@
                 }
             })();
         </script>
+        <!-- The font of the text, asked for before the stylesheet that names it is read -->
+        <link rel="preload" href="../fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" type="text/css" href="../css/markdown.css" />
         <link rel="stylesheet" type="text/css" href="../css/syntax.css" />
         <link rel="stylesheet" type="text/css" href="../assets/style.css" />
-        <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville" rel="stylesheet" type="text/css">
-        <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML">
-        </script>
         <link rel="stylesheet" href="../css/style.css">
         
-        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
         
         
 
     </head>
-    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <body>
     <header>
         <h1>invariante</h1>
         <div class="bottom__header">
-            <nav class="main__nav">
-                <a href="#" class="close__menu">
+            <nav class="main__nav" id="main-nav" aria-label="Main">
+                <button type="button" class="close__menu" aria-label="Close menu">
                     <span></span>
                     <span></span>
-                </a>
-                <li><a href="../">Home</a></li>
-                <li><a href="../archive.html">Blog</a></li>
-                <li><a href="../resume_EN.pdf">Resume</a></li>
-                <li><a href="../side-projects.html">Side Projects</a></li>
-                <li><a href="../feed.xml"><img src="../images/feed-icon.png" height="14px" width="14px" alt="rss-feed"></a></li>
-                <li class="spacer">|</li>
-                <li><a href="https://github.com/miguel-vila/">Github</a></li>
-                <li><a href="https://keybase.io/miguel">Keybase</a></li>
-                <li><a href="../pgp.txt">PGP</a></li>
-                <li><a href="https://www.goodreads.com/user/show/64099742-miguel-vil">Goodreads</a></li>
+                </button>
+                <ul>
+                    <li><a href="../">Home</a></li>
+                    <li><a href="../archive.html">Blog</a></li>
+                    <li><a href="../resume_EN.pdf">Resume</a></li>
+                    <li><a href="../side-projects.html">Side Projects</a></li>
+                    <li><a href="../feed.xml" class="nav__icon"><img src="../images/feed-icon.png" height="14" width="14" alt="RSS feed"></a></li>
+                    <li class="spacer" aria-hidden="true">|</li>
+                    <li><a href="https://github.com/miguel-vila/">Github</a></li>
+                    <li><a href="https://keybase.io/miguel">Keybase</a></li>
+                    <li><a href="../pgp.txt">PGP</a></li>
+                    <li><a href="https://www.goodreads.com/user/show/64099742-miguel-vil">Goodreads</a></li>
+                </ul>
             </nav>
             <div class="bottom__right">
                 <div class="menu__mobile">
-                    <a href="#">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    </a>
+                    <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
                 </div>
                 <div class="dark__mode">
-                    <a href="#" aria-label="Toggle dark mode">
+                    <button type="button" aria-label="Dark mode" aria-pressed="false">
                         <img src="../images/moon.png" alt class="theme__icon theme__icon--light">
                         <img src="../images/sun.png" alt class="theme__icon theme__icon--dark">
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
@@ -127,7 +136,7 @@
     <p>These are some notes about the books I read this year:</p>
 <h2 id="non-fiction">Non-fiction</h2>
 <p class="image__article">
-<img src="../images/2024-books.jpg" class="article-photo book-cover" alt="Books I read in 2024" srcset="../images/2024-books-480.jpg 480w, ../images/2024-books.jpg 868w" sizes="(max-width: 1000px) 100vw, 940px">
+<img src="../images/2024-books.jpg" class="article-photo book-cover" alt="Books I read in 2024" width="868" height="1528" srcset="../images/2024-books-480.jpg 480w, ../images/2024-books.jpg 868w" sizes="(max-width: 44rem) 100vw, calc(44rem - 30px)">
 </p>
 <h3 id="skin-in-the-game-by-nassim-nicholas-taleb"><a href="https://www.goodreads.com/book/show/36064445-skin-in-the-game" data-preview-title="Skin in the Game: The Hidden Asymmetries in Daily Life" data-preview-description="Read 2,954 reviews from the world’s largest community for readers. From the New York Times bestselling author of The Black Swan, a bold new work that chall…" data-preview-image="/images/link-previews/www-goodreads-com-book-show-36064445-skin-in-the-game-60ebd7eaf49773cb.jpg" data-preview-image-width="313" data-preview-image-height="475">“Skin in the game” by Nassim Nicholas Taleb</a></h3>
 <p>My first Taleb book and a really good start. The main idea can be summed up like
@@ -170,7 +179,7 @@ sacrifice a lot of your personal life. Some bits I liked:</p>
 <h3 id="capitalist-realism-by-mark-fisher"><a href="https://www.goodreads.com/book/show/17048159-capitalist-realism" data-preview-title="Capitalist Realism: Is There No Alternative?" data-preview-description="Read 5,516 reviews from the world’s largest community for readers. After 1989, capitalism has presented itself as the only realistic political-economic sys…" data-preview-image="/images/link-previews/www-goodreads-com-book-show-17048159-capitalist-realism-d04178ddbfadacee.jpg" data-preview-image-width="259" data-preview-image-height="400">“Capitalist realism” by Mark Fisher</a></h3>
 <p class="image__article">
 <a href="https://www.goodreads.com/book/show/17048159-capitalist-realism" target="_blank" data-preview-title="Capitalist Realism: Is There No Alternative?" data-preview-description="Read 5,516 reviews from the world’s largest community for readers. After 1989, capitalism has presented itself as the only realistic political-economic sys…" data-preview-image="/images/link-previews/www-goodreads-com-book-show-17048159-capitalist-realism-d04178ddbfadacee.jpg" data-preview-image-width="259" data-preview-image-height="400">
-<img src="../images/capitalist-realism.jpg" class="article-photo book-cover" alt="Capitalist Realism book cover">
+<img src="../images/capitalist-realism.jpg" class="article-photo book-cover" alt="Capitalist Realism book cover" width="259" height="400" loading="lazy" decoding="async">
 </a>
 </p>
 <p>Capitalism is bad, apparently. We recognize that capitalism is bad, yet we still
@@ -204,7 +213,7 @@ and army were just a handful of men with no professional training).</p>
 <h3 id="la-parábola-de-pablo-the-parable-of-pablo-by-alonso-salazar"><a href="https://www.goodreads.com/book/show/178332313-la-par-bola-de-pablo-auge-y-ca-da-de-un-gran-capo-del-narcotr-fico-pa" data-preview-title="La parábola de Pablo. Auge y caída de un gran capo del narcotráfico / Pablo's Parable: The Rise and Fall of a Major Drug Kingpin by Alonso Salazar Jaramillo | Goodreads" data-preview-description="Read 3 reviews from the world’s largest community for readers. Biografía definitiva de Pablo Escobar. Con realismo y gran sentido narrativo compone los cla…" data-preview-image="/images/link-previews/www-goodreads-com-book-show-178332313-la-par-bola-de-pablo-a-e8dc63a8750aaff2.jpg" data-preview-image-width="262" data-preview-image-height="400">“La parábola de Pablo” (“The parable of Pablo”) by Alonso Salazar</a></h3>
 <p class="image__article">
 <a href="https://www.goodreads.com/book/show/178332313-la-par-bola-de-pablo-auge-y-ca-da-de-un-gran-capo-del-narcotr-fico-pa" target="_blank" data-preview-title="La parábola de Pablo. Auge y caída de un gran capo del narcotráfico / Pablo's Parable: The Rise and Fall of a Major Drug Kingpin by Alonso Salazar Jaramillo | Goodreads" data-preview-description="Read 3 reviews from the world’s largest community for readers. Biografía definitiva de Pablo Escobar. Con realismo y gran sentido narrativo compone los cla…" data-preview-image="/images/link-previews/www-goodreads-com-book-show-178332313-la-par-bola-de-pablo-a-e8dc63a8750aaff2.jpg" data-preview-image-width="262" data-preview-image-height="400">
-<img src="../images/pablo.jpg" class="article-photo book-cover" alt="La parábola de Pablo book cover">
+<img src="../images/pablo.jpg" class="article-photo book-cover" alt="La parábola de Pablo book cover" width="262" height="400" loading="lazy" decoding="async">
 </a>
 </p>
 <p>A detailed biography of Pablo Escobar, maybe the most notorious Colombian drug-lord. Some interesting bits were:</p>
@@ -217,7 +226,7 @@ and army were just a handful of men with no professional training).</p>
 <h3 id="noticia-de-un-secuestro-news-of-a-kidnapping-by-gabriel-garcía-márquez"><a href="https://www.goodreads.com/book/show/26404932-noticia-de-un-secuestro" data-preview-title="Noticia de un secuestro" data-preview-description="Read 1,235 reviews from the world’s largest community for readers. Era, en efecto, el automóvil de Maruja. Había transcurrido por lo menos media hora desde…" data-preview-image="/images/link-previews/www-goodreads-com-book-show-26404932-noticia-de-un-secuestro-19e930a17e545eab.jpg" data-preview-image-width="282" data-preview-image-height="480">“Noticia de un secuestro” (“News of a Kidnapping”) by Gabriel García Márquez</a></h3>
 <p class="image__article">
 <a href="https://www.goodreads.com/book/show/26404932-noticia-de-un-secuestro" target="_blank" data-preview-title="Noticia de un secuestro" data-preview-description="Read 1,235 reviews from the world’s largest community for readers. Era, en efecto, el automóvil de Maruja. Había transcurrido por lo menos media hora desde…" data-preview-image="/images/link-previews/www-goodreads-com-book-show-26404932-noticia-de-un-secuestro-19e930a17e545eab.jpg" data-preview-image-width="282" data-preview-image-height="480">
-<img src="../images/noticia-secuestro.jpg" class="article-photo book-cover" alt="Noticia de un secuestro book cover">
+<img src="../images/noticia-secuestro.jpg" class="article-photo book-cover" alt="Noticia de un secuestro book cover" width="294" height="500" loading="lazy" decoding="async">
 </a>
 </p>
 <p>This is a masterful chronicle from Gabriel García Márquez about one of the most
@@ -236,7 +245,7 @@ says a lot about how the country was doing back then.</p>
 <h3 id="vida-y-muerte-del-cartel-de-medellín-life-and-death-of-the-medellín-cartel-by-carlos-lehder"><a href="https://www.goodreads.com/book/show/205583001-vida-y-muerte-del-cartel-de-medell-n" data-preview-title="Vida y muerte del cartel de Medellín (Spanish Edition)" data-preview-description="Read 23 reviews from the world’s largest community for readers. El increíble relato en primera persona de Carlos Lehder sobre su vida como narcotraficante …" data-preview-image="/images/link-previews/www-goodreads-com-book-show-205583001-vida-y-muerte-del-cart-cfec494f842243aa.jpg" data-preview-image-width="312" data-preview-image-height="479">“Vida y muerte del cartel de Medellín” (“Life and death of the Medellín Cartel”) by Carlos Lehder</a></h3>
 <p class="image__article">
 <a href="https://www.goodreads.com/book/show/205583001-vida-y-muerte-del-cartel-de-medell-n" target="_blank" data-preview-title="Vida y muerte del cartel de Medellín (Spanish Edition)" data-preview-description="Read 23 reviews from the world’s largest community for readers. El increíble relato en primera persona de Carlos Lehder sobre su vida como narcotraficante …" data-preview-image="/images/link-previews/www-goodreads-com-book-show-205583001-vida-y-muerte-del-cart-cfec494f842243aa.jpg" data-preview-image-width="312" data-preview-image-height="479">
-<img src="../images/cartel-mde.jpg" class="article-photo book-cover" alt="Vida y muerte del cartel de Medellín book cover">
+<img src="../images/cartel-mde.jpg" class="article-photo book-cover" alt="Vida y muerte del cartel de Medellín book cover" width="326" height="500" loading="lazy" decoding="async">
 </a>
 </p>
 <p>An auto-biography of Carlos Lehder, one of the drug lords from the Medellín Cartel.
@@ -248,7 +257,7 @@ say this book gives much insight about the war on drugs.</p>
 <h3 id="the-telling-by-ursula-k.-le-guin"><a href="https://www.goodreads.com/book/show/12779057-the-telling" data-preview-title="The Telling" data-preview-description="Read 1,000 reviews from the world’s largest community for readers. There have been eighty requests to send an Observer into the hinterlands of the planet A…" data-preview-image="/images/link-previews/www-goodreads-com-book-show-12779057-the-telling-1f83270a784da5bb.jpg" data-preview-image-width="298" data-preview-image-height="479">“The Telling” by Ursula K. Le Guin</a></h3>
 <p class="image__article">
 <a href="https://www.goodreads.com/book/show/12779057-the-telling" target="_blank" data-preview-title="The Telling" data-preview-description="Read 1,000 reviews from the world’s largest community for readers. There have been eighty requests to send an Observer into the hinterlands of the planet A…" data-preview-image="/images/link-previews/www-goodreads-com-book-show-12779057-the-telling-1f83270a784da5bb.jpg" data-preview-image-width="298" data-preview-image-height="479">
-<img src="../images/the-telling.jpg" class="article-photo book-cover" alt="The Telling book cover">
+<img src="../images/the-telling.jpg" class="article-photo book-cover" alt="The Telling book cover" width="295" height="475" loading="lazy" decoding="async">
 </a>
 </p>
 <p>Le Guin has become my favorite science fiction writer. Her books are usually
@@ -260,7 +269,7 @@ of “progress”.</p>
 <h3 id="the-bezzle-by-cory-doctorow"><a href="https://www.goodreads.com/book/show/205752965-the-bezzle" data-preview-title="The Bezzle" data-preview-description="Read 360 reviews from the world’s largest community for readers. A seething rebuke of the privatized prison system that delves deeply into the arcane and b…" data-preview-image="/images/link-previews/www-goodreads-com-book-show-205752965-the-bezzle-455cd4dfa620f281.jpg" data-preview-image-width="317" data-preview-image-height="479">“The Bezzle” by Cory Doctorow</a></h3>
 <p class="image__article">
 <a href="https://www.goodreads.com/book/show/205752965-the-bezzle" target="_blank" data-preview-title="The Bezzle" data-preview-description="Read 360 reviews from the world’s largest community for readers. A seething rebuke of the privatized prison system that delves deeply into the arcane and b…" data-preview-image="/images/link-previews/www-goodreads-com-book-show-205752965-the-bezzle-455cd4dfa620f281.jpg" data-preview-image-width="317" data-preview-image-height="479">
-<img src="../images/bezzle.jpg" class="article-photo book-cover" alt="The Bezzle book cover">
+<img src="../images/bezzle.jpg" class="article-photo book-cover" alt="The Bezzle book cover" width="331" height="500" loading="lazy" decoding="async">
 </a>
 </p>
 <p>A story about corruption, rent-seeking and scammers. This is the first book from
@@ -271,21 +280,11 @@ liked it.</p>
 
 <hr>
 <div class="inside">
+    <div class="comments" data-disqus-url="https://invariante.co/posts/2024-12-27-2024-in-books.html" data-disqus-path="posts/2024-12-27-2024-in-books.md">
+        <button type="button" class="comments__load">Show the comments</button>
+        <p class="comments__notice">Disqus serves the comments. With them, it loads advertising and tracking scripts of other companies.</p>
+    </div>
     <div id="disqus_thread"></div>
-    <script>
-        var disqus_config = function () {
-        this.page.url = "http://miguel-vila.github.io/posts/2024-12-27-2024-in-books.html";
-        this.page.identifier = "posts/2024-12-27-2024-in-books.md".replace('posts/','').replace('.md',''); 
-        };
-        (function() { // DON'T EDIT BELOW THIS LINE
-        var d = document, s = d.createElement('script');
-
-        s.src = '//miguel-vila.disqus.com/embed.js';
-
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-        })();
-    </script>
     <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a></noscript>
 </div>
 

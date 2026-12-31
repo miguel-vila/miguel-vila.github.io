@@ -1,12 +1,10 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<?xml version="1.0" encoding="UTF-8" ?>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!DOCTYPE html>
+<html lang="es">
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta charset="UTF-8">
         <meta name="author" content="Miguel Vilá" />
         <link href="../images/favicon.ico" rel="icon">
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta http-equiv="Cache-Control" content="max-age=86400, must-revalidate" />
 
         
         <meta property="og:title" content="Algo de lo que hice esta semana (15/01/2017 - 22/01/2017)" />
@@ -19,9 +17,17 @@
         <meta property="twitter:description" content="Algo de lo que hice esta semana (15/01/2017 - 22/01/2017)" />
         
 
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="invariante" />
+        
+        <link rel="canonical" href="https://invariante.co/posts/2017-01-23-que-he-hecho-esta-semana.html">
         <meta property="og:url" content="https://invariante.co/posts/2017-01-23-que-he-hecho-esta-semana.html" />
+        <meta property="og:site_name" content="invariante" />
+        
+        <meta property="og:type" content="article" />
+        <meta property="article:published_time" content="2017-01-23" />
+        
+        <meta property="article:tag" content="Vida" />
+        
+        
         <meta name="theme-color" content="#1a1818" />
         <meta property="twitter:card" content="summary_large_image" />
 
@@ -39,7 +45,10 @@
             // Choose the theme before the first paint: with this in scripts/main.js
             // a dark-mode reader saw a white flash on every page load.
             // scripts/main.js owns the toggle from here on.
+            // `js` tells the stylesheet that scripts/main.js will run, so the
+            // first paint already has the layout that the script arrives at.
             (function () {
+                document.documentElement.className += ' js';
                 var saved = null;
                 try { saved = localStorage.getItem('theme'); } catch (e) {}
                 var dark = saved
@@ -50,51 +59,52 @@
                 }
             })();
         </script>
+        <!-- The font of the text, asked for before the stylesheet that names it is read -->
+        <link rel="preload" href="../fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" type="text/css" href="../css/markdown.css" />
         <link rel="stylesheet" type="text/css" href="../css/syntax.css" />
         <link rel="stylesheet" type="text/css" href="../assets/style.css" />
-        <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville" rel="stylesheet" type="text/css">
-        <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML">
-        </script>
         <link rel="stylesheet" href="../css/style.css">
+        
         
         
 
     </head>
-    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <body>
     <header>
         <h1>invariante</h1>
         <div class="bottom__header">
-            <nav class="main__nav">
-                <a href="#" class="close__menu">
+            <nav class="main__nav" id="main-nav" aria-label="Main">
+                <button type="button" class="close__menu" aria-label="Close menu">
                     <span></span>
                     <span></span>
-                </a>
-                <li><a href="../">Home</a></li>
-                <li><a href="../archive.html">Blog</a></li>
-                <li><a href="../resume_EN.pdf">Resume</a></li>
-                <li><a href="../side-projects.html">Side Projects</a></li>
-                <li><a href="../feed.xml"><img src="../images/feed-icon.png" height="14px" width="14px" alt="rss-feed"></a></li>
-                <li class="spacer">|</li>
-                <li><a href="https://github.com/miguel-vila/">Github</a></li>
-                <li><a href="https://keybase.io/miguel">Keybase</a></li>
-                <li><a href="../pgp.txt">PGP</a></li>
-                <li><a href="https://www.goodreads.com/user/show/64099742-miguel-vil">Goodreads</a></li>
+                </button>
+                <ul>
+                    <li><a href="../">Home</a></li>
+                    <li><a href="../archive.html">Blog</a></li>
+                    <li><a href="../resume_EN.pdf">Resume</a></li>
+                    <li><a href="../side-projects.html">Side Projects</a></li>
+                    <li><a href="../feed.xml" class="nav__icon"><img src="../images/feed-icon.png" height="14" width="14" alt="RSS feed"></a></li>
+                    <li class="spacer" aria-hidden="true">|</li>
+                    <li><a href="https://github.com/miguel-vila/">Github</a></li>
+                    <li><a href="https://keybase.io/miguel">Keybase</a></li>
+                    <li><a href="../pgp.txt">PGP</a></li>
+                    <li><a href="https://www.goodreads.com/user/show/64099742-miguel-vil">Goodreads</a></li>
+                </ul>
             </nav>
             <div class="bottom__right">
                 <div class="menu__mobile">
-                    <a href="#">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    </a>
+                    <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
                 </div>
                 <div class="dark__mode">
-                    <a href="#" aria-label="Toggle dark mode">
+                    <button type="button" aria-label="Dark mode" aria-pressed="false">
                         <img src="../images/moon.png" alt class="theme__icon theme__icon--light">
                         <img src="../images/sun.png" alt class="theme__icon theme__icon--dark">
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
@@ -118,7 +128,7 @@
     </div>
     <hr>
     <p class="image__article">
-<img src="../images/shapeless-book.png" style="float: right; padding: 0.5em; width: 30%">
+<img src="../images/shapeless-book.png" style="float: right; padding: 0.5em; width: 30%" width="496" height="662">
 </p>
 <p>Ésta fue la segunda semana en mi nuevo trabajo y esta vez fue un poco más movida. Ya tengo acceso de escritura a los repos y he estado haciendo <em>commits</em> y abriendo <em>PRs</em>. Por ahora he cogido tres <em>tickets</em> que son de deuda técnica o arreglar <em>bugs</em> y un solo <em>ticket</em> de un nuevo “<em>feature</em>”. Espero coger <em>tickets</em> más “ambiciosos” la próxima semana.</p>
 <p>También esta semana me llegó por correo un <a href="http://underscore.io/books/shapeless-guide/" data-preview-title="The Type Astronaut's Guide to Shapeless" data-preview-description="Scrap your boilerplate and derive type classes with shapeless. For experienced Scala developers." data-preview-image="/images/link-previews/underscore-io-books-shapeless-guide--91446869499a80f0.jpg" data-preview-image-width="480" data-preview-image-height="480">libro</a> sobre <a href="https://github.com/milessabin/shapeless" data-preview-title="GitHub - milessabin/shapeless: Generic programming for Scala" data-preview-description="Generic programming for Scala. Contribute to milessabin/shapeless development by creating an account on GitHub." data-preview-image="/images/link-previews/github-com-milessabin-shapeless-a13467ee9f1b98fa.jpg" data-preview-image-width="480" data-preview-image-height="240"><em>shapeless</em></a> que había ordenado. <em>Shapeless</em> es una librería de Scala que permite hacer unas cosas bien locas con los tipos. Es más usada por desarrolladores de librerías, que por desarrolladores de aplicaciones. Pero puedo ver que se puede usar en cosas de serialización o por ejemplo para derivar instancias de <em>type classes</em> automáticamente. El libro se puede conseguir gratuitamente en formato digital pero algunos libros me gusta tenerlos en físico para poderlos rayar. También ví <a href="https://www.youtube.com/watch?v=GKIfu1WtSz4" data-preview-title="Roll Your Own Shapeless - by Daniel Spiewak" data-preview-description="Scala Days Conferences" data-preview-image="/images/link-previews/www-youtube-com-watch-v-gkifu1wtsz4-5ffe8b8c10ce0f8b.jpg" data-preview-image-width="480" data-preview-image-height="360">esta</a> charla explicando algunos principios de <em>shapeless</em>. La cosa es una locura: creo que lo que hacen es codificar afirmaciones a través de valores implícitos, en ocasiones de una forma inductiva con casos base y pasos de inducción.</p>
@@ -126,7 +136,7 @@
 <p>(Ahora que lo recuerdo también estaba leyendo <a href="https://en.wikipedia.org/wiki/G%C3%B6del,_Escher,_Bach" data-preview-title="Gödel, Escher, Bach" data-preview-description="Gödel, Escher, Bach: An Eternal Golden Braid (1979) by Douglas Hofstadter, is a book about the intellectual themes common to the lives and the works of the logician Kurt Gödel, the artist M. C. Escher, and the composer Johann Sebastian Bach, and shows the thematic connections …" data-preview-image="/images/link-previews/en-wikipedia-org-wiki-g-c3-b6del-escher-bach-5af63d1c799a47ea.jpg" data-preview-image-width="312" data-preview-image-height="479"><em>GEB</em></a>, debería retomarlo)</p>
 <p>Por otra parte retomé un poco los problemas de <a href="http://adventofcode.com/"><em>Advent of Code</em></a> que empecé en Diciembre pero que dejé por un tiempo. <em>Advent Of Code</em> es una serie de retos de programación diarios en los 25 días previos a navidad. En Diciembre llegué hasta el día 15 saltándome los días 9 y 11. Resulta que mi solución para el día 9 estaba mal por una güevonada: me faltaba un <code>.strip()</code> al <em>input</em>. El día 11 no lo he vuelto a leer. En cambio resolví el día 16 y la primera parte del día 17. Algunos problemas son bastante algorítmicos. Algunos tienen el detalle de que la parte dos del problema implica hacerle cambios a la primera parte del problema. En ocasiones es resolver el mismo problema con un <em>input</em> más grande o resolver otro problema relacionado que implica modificar el código. Los he estado resolviendo en Python y unos pocos en Scala.</p>
 <p class="image__article">
-<img src="../images/bike-jan-2016.jpg" style="float: left; padding: 0.5em; width: 30%" srcset="../images/bike-jan-2016-480.jpg 480w, ../images/bike-jan-2016-960.jpg 960w, ../images/bike-jan-2016-1440.jpg 1440w, ../images/bike-jan-2016-1920.jpg 1920w, ../images/bike-jan-2016.jpg 2726w" sizes="(max-width: 1000px) 100vw, 940px">
+<img src="../images/bike-jan-2016.jpg" style="float: left; padding: 0.5em; width: 30%" width="2726" height="4029" loading="lazy" decoding="async" srcset="../images/bike-jan-2016-480.jpg 480w, ../images/bike-jan-2016-960.jpg 960w, ../images/bike-jan-2016-1440.jpg 1440w, ../images/bike-jan-2016-1920.jpg 1920w, ../images/bike-jan-2016.jpg 2726w" sizes="(max-width: 44rem) 100vw, calc(44rem - 30px)">
 </p>
 <p>Con respecto al curso de redes neuronales de Coursera que estaba haciendo lo abandoné (Oh sorpresa). Creo que mi plan para la tercera semana era ponerme al día el Domingo pero ese día por la mañana salí a montar en cicla y por la tarde fuí a un asado del que volví como a media noche, sin los anímos de pegarme una clavada. Me falta retomar esa poquita disciplina que una vez tuve para los cursitos esos en línea. Recuerdo que hace 4 años, cuando todavía estaba en la universidad logré hacer el curso de <em>Machine Learning</em> y el de algoritmos en Coursera. En esa ocasión aprendí bastante de ellos y fuí bastante juicioso. Todavía tengo los apuntes y cuando los veo por encima me sorprendo de lo ñoño que fuí.</p>
 <p>El sábado presenté el IELTS, uno de los requerimientos para la visa de trabajo. No fue tan complicado. Por lo que alcancé a sentir es un poco más informal que el TOEFL: algunas preguntas NO son de opción multiple y la parte hablada es con un angloparlante nativo. Necesito tener un puntaje encima de 4 (sobre 9) en todas las secciones, lo que creo que no es tán difícil.</p>
@@ -141,21 +151,11 @@
 
 <hr>
 <div class="inside">
+    <div class="comments" data-disqus-url="https://invariante.co/posts/2017-01-23-que-he-hecho-esta-semana.html" data-disqus-path="posts/2017-01-23-que-he-hecho-esta-semana.md">
+        <button type="button" class="comments__load">Show the comments</button>
+        <p class="comments__notice">Disqus serves the comments. With them, it loads advertising and tracking scripts of other companies.</p>
+    </div>
     <div id="disqus_thread"></div>
-    <script>
-        var disqus_config = function () {
-        this.page.url = "http://miguel-vila.github.io/posts/2017-01-23-que-he-hecho-esta-semana.html";
-        this.page.identifier = "posts/2017-01-23-que-he-hecho-esta-semana.md".replace('posts/','').replace('.md',''); 
-        };
-        (function() { // DON'T EDIT BELOW THIS LINE
-        var d = document, s = d.createElement('script');
-
-        s.src = '//miguel-vila.disqus.com/embed.js';
-
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-        })();
-    </script>
     <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a></noscript>
 </div>
 

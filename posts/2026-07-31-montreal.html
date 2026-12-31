@@ -1,12 +1,10 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<?xml version="1.0" encoding="UTF-8" ?>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!DOCTYPE html>
+<html lang="en">
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta charset="UTF-8">
         <meta name="author" content="Miguel Vilá" />
         <link href="../images/favicon.ico" rel="icon">
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta http-equiv="Cache-Control" content="max-age=86400, must-revalidate" />
 
         
         <meta property="og:title" content="Montréal" />
@@ -19,9 +17,27 @@
         <meta property="twitter:description" content="Cool things I've noticed about Montréal" />
         
 
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="invariante" />
+        
+        <link rel="canonical" href="https://invariante.co/posts/2026-07-31-montreal.html">
         <meta property="og:url" content="https://invariante.co/posts/2026-07-31-montreal.html" />
+        <meta property="og:site_name" content="invariante" />
+        
+        <meta property="og:type" content="article" />
+        <meta property="article:published_time" content="2026-07-31" />
+        
+        <meta property="article:tag" content="life" />
+        
+        <meta property="article:tag" content="Canada" />
+        
+        <meta property="article:tag" content="Montréal" />
+        
+        <meta property="article:tag" content="cities" />
+        
+        <meta property="article:tag" content="urban design" />
+        
+        <meta property="article:tag" content="housing" />
+        
+        
         <meta name="theme-color" content="#1a1818" />
         <meta property="twitter:card" content="summary_large_image" />
 
@@ -43,7 +59,10 @@
             // Choose the theme before the first paint: with this in scripts/main.js
             // a dark-mode reader saw a white flash on every page load.
             // scripts/main.js owns the toggle from here on.
+            // `js` tells the stylesheet that scripts/main.js will run, so the
+            // first paint already has the layout that the script arrives at.
             (function () {
+                document.documentElement.className += ' js';
                 var saved = null;
                 try { saved = localStorage.getItem('theme'); } catch (e) {}
                 var dark = saved
@@ -54,54 +73,52 @@
                 }
             })();
         </script>
+        <!-- The font of the text, asked for before the stylesheet that names it is read -->
+        <link rel="preload" href="../fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" type="text/css" href="../css/markdown.css" />
         <link rel="stylesheet" type="text/css" href="../css/syntax.css" />
         <link rel="stylesheet" type="text/css" href="../assets/style.css" />
-        <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville" rel="stylesheet" type="text/css">
-        <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML">
-        </script>
         <link rel="stylesheet" href="../css/style.css">
         
-        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
         
         
 
     </head>
-    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <body>
     <header>
         <h1>invariante</h1>
         <div class="bottom__header">
-            <nav class="main__nav">
-                <a href="#" class="close__menu">
+            <nav class="main__nav" id="main-nav" aria-label="Main">
+                <button type="button" class="close__menu" aria-label="Close menu">
                     <span></span>
                     <span></span>
-                </a>
-                <li><a href="../">Home</a></li>
-                <li><a href="../archive.html">Blog</a></li>
-                <li><a href="../resume_EN.pdf">Resume</a></li>
-                <li><a href="../side-projects.html">Side Projects</a></li>
-                <li><a href="../feed.xml"><img src="../images/feed-icon.png" height="14px" width="14px" alt="rss-feed"></a></li>
-                <li class="spacer">|</li>
-                <li><a href="https://github.com/miguel-vila/">Github</a></li>
-                <li><a href="https://keybase.io/miguel">Keybase</a></li>
-                <li><a href="../pgp.txt">PGP</a></li>
-                <li><a href="https://www.goodreads.com/user/show/64099742-miguel-vil">Goodreads</a></li>
+                </button>
+                <ul>
+                    <li><a href="../">Home</a></li>
+                    <li><a href="../archive.html">Blog</a></li>
+                    <li><a href="../resume_EN.pdf">Resume</a></li>
+                    <li><a href="../side-projects.html">Side Projects</a></li>
+                    <li><a href="../feed.xml" class="nav__icon"><img src="../images/feed-icon.png" height="14" width="14" alt="RSS feed"></a></li>
+                    <li class="spacer" aria-hidden="true">|</li>
+                    <li><a href="https://github.com/miguel-vila/">Github</a></li>
+                    <li><a href="https://keybase.io/miguel">Keybase</a></li>
+                    <li><a href="../pgp.txt">PGP</a></li>
+                    <li><a href="https://www.goodreads.com/user/show/64099742-miguel-vil">Goodreads</a></li>
+                </ul>
             </nav>
             <div class="bottom__right">
                 <div class="menu__mobile">
-                    <a href="#">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    </a>
+                    <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
                 </div>
                 <div class="dark__mode">
-                    <a href="#" aria-label="Toggle dark mode">
+                    <button type="button" aria-label="Dark mode" aria-pressed="false">
                         <img src="../images/moon.png" alt class="theme__icon theme__icon--light">
                         <img src="../images/sun.png" alt class="theme__icon theme__icon--dark">
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
@@ -129,7 +146,7 @@ noticed a few cool things about this city that I wanted to share.</p>
 <h2 id="the-housing-situation">The housing situation</h2>
 <p class="image__article image__article--left">
 <a href="../images/montreal-houses.jpeg">
-<img src="../images/montreal-houses.jpeg" class="article-photo" alt="A Montreal multiplex" srcset="../images/montreal-houses-480.jpg 480w, ../images/montreal-houses-960.jpg 960w, ../images/montreal-houses-1440.jpg 1440w, ../images/montreal-houses-1920.jpg 1920w, ../images/montreal-houses.jpeg 3024w" sizes="(max-width: 1000px) 100vw, 940px">
+<img src="../images/montreal-houses.jpeg" class="article-photo" alt="A Montreal multiplex" width="3024" height="4032" srcset="../images/montreal-houses-480.jpg 480w, ../images/montreal-houses-960.jpg 960w, ../images/montreal-houses-1440.jpg 1440w, ../images/montreal-houses-1920.jpg 1920w, ../images/montreal-houses.jpeg 3024w" sizes="(max-width: 44rem) 100vw, calc(44rem - 30px)">
 </a>
 </p>
 <p>One of the first things you notice about Montreal is the unique housing situation.
@@ -151,16 +168,16 @@ of the terrace, while their neighbors put a BBQ grill on theirs. There’s
 something to be said for sharing a space with your neighbors.</p>
 <div class="gallery">
 <p><a href="../images/montreal-back.jpg">
-<img src="../images/montreal-back.jpg" class="article-photo" alt="The back terrace of a Montréal multiplex" srcset="../images/montreal-back-480.jpg 480w, ../images/montreal-back-960.jpg 960w, ../images/montreal-back-1440.jpg 1440w, ../images/montreal-back-1920.jpg 1920w, ../images/montreal-back.jpg 3024w" sizes="(max-width: 1000px) 100vw, 940px">
+<img src="../images/montreal-back.jpg" class="article-photo" alt="The back terrace of a Montréal multiplex" width="3024" height="4032" loading="lazy" decoding="async" srcset="../images/montreal-back-480.jpg 480w, ../images/montreal-back-960.jpg 960w, ../images/montreal-back-1440.jpg 1440w, ../images/montreal-back-1920.jpg 1920w, ../images/montreal-back.jpg 3024w" sizes="(max-width: 44rem) 100vw, calc(44rem - 30px)">
 </a>
 <a href="../images/montreal-houses-2.jpg">
-<img src="../images/montreal-houses-2.jpg" class="article-photo" alt="A Montréal multiplex" srcset="../images/montreal-houses-2-480.jpg 480w, ../images/montreal-houses-2-960.jpg 960w, ../images/montreal-houses-2-1440.jpg 1440w, ../images/montreal-houses-2-1920.jpg 1920w, ../images/montreal-houses-2.jpg 3024w" sizes="(max-width: 1000px) 100vw, 940px">
+<img src="../images/montreal-houses-2.jpg" class="article-photo" alt="A Montréal multiplex" width="3024" height="4032" loading="lazy" decoding="async" srcset="../images/montreal-houses-2-480.jpg 480w, ../images/montreal-houses-2-960.jpg 960w, ../images/montreal-houses-2-1440.jpg 1440w, ../images/montreal-houses-2-1920.jpg 1920w, ../images/montreal-houses-2.jpg 3024w" sizes="(max-width: 44rem) 100vw, calc(44rem - 30px)">
 </a>
 <a href="../images/montreal-houses-3.jpg">
-<img src="../images/montreal-houses-3.jpg" class="article-photo" alt="A Montréal multiplex" srcset="../images/montreal-houses-3-480.jpg 480w, ../images/montreal-houses-3-960.jpg 960w, ../images/montreal-houses-3-1440.jpg 1440w, ../images/montreal-houses-3-1920.jpg 1920w, ../images/montreal-houses-3.jpg 3024w" sizes="(max-width: 1000px) 100vw, 940px">
+<img src="../images/montreal-houses-3.jpg" class="article-photo" alt="A Montréal multiplex" width="3024" height="4032" loading="lazy" decoding="async" srcset="../images/montreal-houses-3-480.jpg 480w, ../images/montreal-houses-3-960.jpg 960w, ../images/montreal-houses-3-1440.jpg 1440w, ../images/montreal-houses-3-1920.jpg 1920w, ../images/montreal-houses-3.jpg 3024w" sizes="(max-width: 44rem) 100vw, calc(44rem - 30px)">
 </a>
 <a href="../images/montreal-houses-4.jpg">
-<img src="../images/montreal-houses-4.jpg" class="article-photo" alt="A Montréal multiplex" srcset="../images/montreal-houses-4-480.jpg 480w, ../images/montreal-houses-4-960.jpg 960w, ../images/montreal-houses-4-1440.jpg 1440w, ../images/montreal-houses-4-1920.jpg 1920w, ../images/montreal-houses-4.jpg 3024w" sizes="(max-width: 1000px) 100vw, 940px">
+<img src="../images/montreal-houses-4.jpg" class="article-photo" alt="A Montréal multiplex" width="3024" height="4032" loading="lazy" decoding="async" srcset="../images/montreal-houses-4-480.jpg 480w, ../images/montreal-houses-4-960.jpg 960w, ../images/montreal-houses-4-1440.jpg 1440w, ../images/montreal-houses-4-1920.jpg 1920w, ../images/montreal-houses-4.jpg 3024w" sizes="(max-width: 44rem) 100vw, calc(44rem - 30px)">
 </a></p>
 </div>
 <h2 id="ruelles-vertes-green-alleyways">Ruelles vertes / Green alleyways</h2>
@@ -172,19 +189,19 @@ something to be said for sharing a space with your neighbors.</p>
 some have a shared community garden, others have street art.</p>
 <div class="gallery">
 <p><a href="../images/ruelle-verte-1.jpeg">
-<img src="../images/ruelle-verte-1.jpeg" class="article-photo" alt="A Montréal ruelle verte" srcset="../images/ruelle-verte-1-480.jpg 480w, ../images/ruelle-verte-1-960.jpg 960w, ../images/ruelle-verte-1-1440.jpg 1440w, ../images/ruelle-verte-1-1920.jpg 1920w, ../images/ruelle-verte-1.jpeg 4284w" sizes="(max-width: 1000px) 100vw, 940px">
+<img src="../images/ruelle-verte-1.jpeg" class="article-photo" alt="A Montréal ruelle verte" width="4284" height="5712" loading="lazy" decoding="async" srcset="../images/ruelle-verte-1-480.jpg 480w, ../images/ruelle-verte-1-960.jpg 960w, ../images/ruelle-verte-1-1440.jpg 1440w, ../images/ruelle-verte-1-1920.jpg 1920w, ../images/ruelle-verte-1.jpeg 4284w" sizes="(max-width: 44rem) 100vw, calc(44rem - 30px)">
 </a>
 <a href="../images/ruelle-verte-2.jpeg">
-<img src="../images/ruelle-verte-2.jpeg" class="article-photo" alt="A Montréal ruelle verte" srcset="../images/ruelle-verte-2-480.jpg 480w, ../images/ruelle-verte-2-960.jpg 960w, ../images/ruelle-verte-2-1440.jpg 1440w, ../images/ruelle-verte-2-1920.jpg 1920w, ../images/ruelle-verte-2.jpeg 4284w" sizes="(max-width: 1000px) 100vw, 940px">
+<img src="../images/ruelle-verte-2.jpeg" class="article-photo" alt="A Montréal ruelle verte" width="4284" height="5712" loading="lazy" decoding="async" srcset="../images/ruelle-verte-2-480.jpg 480w, ../images/ruelle-verte-2-960.jpg 960w, ../images/ruelle-verte-2-1440.jpg 1440w, ../images/ruelle-verte-2-1920.jpg 1920w, ../images/ruelle-verte-2.jpeg 4284w" sizes="(max-width: 44rem) 100vw, calc(44rem - 30px)">
 </a>
 <a href="../images/ruelle-verte-3.jpeg">
-<img src="../images/ruelle-verte-3.jpeg" class="article-photo" alt="A Montréal ruelle verte" srcset="../images/ruelle-verte-3-480.jpg 480w, ../images/ruelle-verte-3-960.jpg 960w, ../images/ruelle-verte-3-1440.jpg 1440w, ../images/ruelle-verte-3-1920.jpg 1920w, ../images/ruelle-verte-3.jpeg 4284w" sizes="(max-width: 1000px) 100vw, 940px">
+<img src="../images/ruelle-verte-3.jpeg" class="article-photo" alt="A Montréal ruelle verte" width="4284" height="5712" loading="lazy" decoding="async" srcset="../images/ruelle-verte-3-480.jpg 480w, ../images/ruelle-verte-3-960.jpg 960w, ../images/ruelle-verte-3-1440.jpg 1440w, ../images/ruelle-verte-3-1920.jpg 1920w, ../images/ruelle-verte-3.jpeg 4284w" sizes="(max-width: 44rem) 100vw, calc(44rem - 30px)">
 </a></p>
 </div>
 <h2 id="bike-paths">Bike paths</h2>
 <p class="image__article image__article--full">
 <a href="https://services.montreal.ca/en/maps/bike-paths" data-preview-title="Montréal's bicycle network" data-preview-description="Discover the various bicycle paths in the City of Montreal." data-preview-image="/images/link-previews/services-montreal-ca-en-maps-bike-paths-4921b5ec623b5190.jpg" data-preview-image-width="480" data-preview-image-height="301">
-<img src="../images/montreal-bike-paths.jpg" class="article-photo" alt="A map of Montréal bike paths" srcset="../images/montreal-bike-paths-480.jpg 480w, ../images/montreal-bike-paths-960.jpg 960w, ../images/montreal-bike-paths-1440.jpg 1440w, ../images/montreal-bike-paths-1920.jpg 1920w, ../images/montreal-bike-paths.jpg 2788w" sizes="(max-width: 1000px) 100vw, 940px">
+<img src="../images/montreal-bike-paths.jpg" class="article-photo" alt="A map of Montréal bike paths" width="2788" height="1802" loading="lazy" decoding="async" srcset="../images/montreal-bike-paths-480.jpg 480w, ../images/montreal-bike-paths-960.jpg 960w, ../images/montreal-bike-paths-1440.jpg 1440w, ../images/montreal-bike-paths-1920.jpg 1920w, ../images/montreal-bike-paths.jpg 2788w" sizes="(max-width: 44rem) 100vw, calc(44rem - 30px)">
 </a>
 </p>
 <p>Montréal also has a decent network of bike paths, with some protected lanes,
@@ -207,21 +224,11 @@ to know more about Montréal urban planning projects:</p>
 
 <hr>
 <div class="inside">
+    <div class="comments" data-disqus-url="https://invariante.co/posts/2026-07-31-montreal.html" data-disqus-path="posts/2026-07-31-montreal.md">
+        <button type="button" class="comments__load">Show the comments</button>
+        <p class="comments__notice">Disqus serves the comments. With them, it loads advertising and tracking scripts of other companies.</p>
+    </div>
     <div id="disqus_thread"></div>
-    <script>
-        var disqus_config = function () {
-        this.page.url = "http://miguel-vila.github.io/posts/2026-07-31-montreal.html";
-        this.page.identifier = "posts/2026-07-31-montreal.md".replace('posts/','').replace('.md',''); 
-        };
-        (function() { // DON'T EDIT BELOW THIS LINE
-        var d = document, s = d.createElement('script');
-
-        s.src = '//miguel-vila.disqus.com/embed.js';
-
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-        })();
-    </script>
     <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a></noscript>
 </div>
 

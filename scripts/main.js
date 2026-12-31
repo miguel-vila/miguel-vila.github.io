@@ -1,54 +1,154 @@
+// The script is loaded at the end of <body>, so the page is already parsed.
+initNotes();
+initTheme();
+initMenu();
+
+// Turn any <div class="gallery"> into a slideshow
+initGalleries();
+
+// Start the recordings of any <div class="race"> together
+initRaces();
+
+// Initialize responsive images
+makeImagesResponsive();
+
+// Scale down embeds that are wider than the text column
+fitEmbedsToColumn();
+
+// Show the card of a link while the pointer rests on it
+initLinkPreviews();
+
+// Load the comments of a post when the reader asks for them
+initComments();
+
 // Para mostrar y esconder las notas apartes:
-$('.note .note-content').toggleClass('hide');
-
-$('.note .aside-header').click(function (ev) {
-	var noteContentElement = $(ev.target.parentElement.parentElement).find('.note-content');
-	noteContentElement.toggleClass('hide');
-});
-
-$(document).ready(function () {
-	// The theme is already on <html>, set before the first paint by the inline
-	// script in templates/default.html. Here we only change it.
-	$('.dark__mode>a').on("click", function (e) {
-		e.preventDefault();
-		const dark = !$("html").hasClass("dark");
-		$("html").toggleClass("dark", dark);
-		localStorage.setItem('theme', dark ? 'dark' : 'light');
+function initNotes() {
+	document.querySelectorAll('.note').forEach(note => {
+		const content = note.querySelector('.note-content');
+		const header = note.querySelector('.aside-header');
+		if (!content || !header) {
+			return;
+		}
+		// The stylesheet keeps a note closed until it has this class
+		header.addEventListener('click', () => content.classList.toggle('is-open'));
 	});
+}
+
+// Disqus brings the scripts of advertisers and of identity brokers with it. So
+// a post loads its comments only when the reader asks for them, with the button
+// or with a link to one comment.
+function initComments() {
+	const comments = document.querySelector('.comments');
+	if (!comments) {
+		return;
+	}
+	const button = comments.querySelector('.comments__load');
+	const notice = comments.querySelector('.comments__notice');
+	const load = () => {
+		const { disqusUrl, disqusPath } = comments.dataset;
+		// Disqus reads this global when its script starts
+		window.disqus_config = function () {
+			this.page.url = disqusUrl;
+			// Disqus finds a thread by this identifier. The threads that exist
+			// were made with identifiers of this form.
+			this.page.identifier = disqusPath.replace('posts/', '').replace('.md', '');
+		};
+		button.disabled = true;
+		button.textContent = 'Loading the comments…';
+		const script = document.createElement('script');
+		script.src = 'https://miguel-vila.disqus.com/embed.js';
+		script.setAttribute('data-timestamp', Date.now());
+		script.addEventListener('load', () => comments.remove());
+		script.addEventListener('error', () => {
+			button.remove();
+			notice.textContent = 'The comments did not load. A content blocker can be the cause.';
+		});
+		document.head.appendChild(script);
+	};
+	button.addEventListener('click', load, { once: true });
+	if (location.hash.startsWith('#comment-')) {
+		load();
+	}
+}
+
+// The theme is already on <html>, set before the first paint by the inline
+// script in templates/default.html. Here we only change it.
+function initTheme() {
+	const root = document.documentElement;
+	const toggle = document.querySelector('.dark__mode > button');
+
+	function show(dark) {
+		root.classList.toggle('dark', dark);
+		if (toggle) {
+			toggle.setAttribute('aria-pressed', String(dark));
+		}
+	}
+	show(root.classList.contains('dark'));
+
+	if (toggle) {
+		toggle.addEventListener('click', () => {
+			const dark = !root.classList.contains('dark');
+			show(dark);
+			localStorage.setItem('theme', dark ? 'dark' : 'light');
+		});
+	}
 
 	// Follow the OS while the reader has not chosen a theme here.
-	window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+	window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
 		if (!localStorage.getItem('theme')) {
-			$("html").toggleClass("dark", e.matches);
+			show(e.matches);
 		}
 	});
+}
 
-	$(".menu__mobile>a").on("click", function (e) {
-		e.preventDefault();
-		$('.bottom__header > nav').css("top", "0px");
-		$('body,html').css("overflow-y", "hidden");
+// On a phone the stylesheet makes the nav an overlay that covers the page.
+// While it is open, it is all that a keyboard or a screen reader can reach.
+// The stylesheet hides the closed overlay from both.
+function initMenu() {
+	const nav = document.getElementById('main-nav');
+	const opener = document.querySelector('.menu__mobile > button');
+	if (!nav || !opener) {
+		return;
+	}
+	const closer = nav.querySelector('.close__menu');
+	let open = false;
+
+	function show(opened) {
+		open = opened;
+		nav.classList.toggle('is-open', open);
+		opener.setAttribute('aria-expanded', String(open));
+		// The page behind the overlay does not scroll
+		document.documentElement.classList.toggle('has-open-menu', open);
+		setInertOutside(nav, open);
+		(open ? closer : opener).focus();
+	}
+
+	opener.addEventListener('click', () => show(true));
+	closer.addEventListener('click', () => show(false));
+	document.addEventListener('keydown', e => {
+		if (open && e.key === 'Escape') {
+			show(false);
+		}
 	});
-	$('.close__menu').on("click", function (e) {
-		e.preventDefault();
-		$('.bottom__header > nav').css("top", "-100%");
-		$('body,html').css("overflow-y", "initial");
+	// A window that grows past the phone layout has no overlay left to close.
+	window.addEventListener('resize', () => {
+		if (open && getComputedStyle(nav).position !== 'fixed') {
+			show(false);
+		}
 	});
-	
-	// Turn any <div class="gallery"> into a slideshow
-	initGalleries();
+}
 
-	// Start the recordings of any <div class="race"> together
-	initRaces();
-
-	// Initialize responsive images
-	makeImagesResponsive();
-
-	// Scale down embeds that are wider than the text column
-	fitEmbedsToColumn();
-
-	// Show the card of a link while the pointer rests on it
-	initLinkPreviews();
-});
+// Take everything outside the element out of the reach of the keyboard and of
+// assistive technology, or give it back.
+function setInertOutside(element, inert) {
+	for (let node = element; node !== document.body; node = node.parentElement) {
+		for (const sibling of node.parentElement.children) {
+			if (sibling !== node) {
+				sibling.inert = inert;
+			}
+		}
+	}
+}
 
 // A link that the build gave a card (`data-preview-*`, see LinkPreviews.hs)
 // shows it at the pointer when the pointer rests on the link, and under the
@@ -325,17 +425,20 @@ function initRaces() {
 // Author writes:  <div class="gallery"> <img ...> <img ...> </div>
 // This wraps the images in a slides container and adds Prev/Next + dot controls.
 function initGalleries() {
-	$('.gallery').each(function () {
-		const $gallery = $(this);
-		if ($gallery.data('gallery-init')) {
-			return; // already enhanced
-		}
-		$gallery.data('gallery-init', true);
+	const button = (className, label, text) => {
+		const element = document.createElement('button');
+		element.type = 'button';
+		element.className = className;
+		element.setAttribute('aria-label', label);
+		element.textContent = text;
+		return element;
+	};
 
+	document.querySelectorAll('.gallery').forEach(gallery => {
 		// Find images at any depth: Pandoc wraps raw <img> tags in a <p>,
 		// so they're usually not direct children of .gallery.
-		const $images = $gallery.find('img');
-		if ($images.length < 2) {
+		const images = [...gallery.querySelectorAll('img')];
+		if (images.length < 2) {
 			return; // nothing to cycle through
 		}
 
@@ -344,40 +447,48 @@ function initGalleries() {
 		// (e.g. Pandoc's <p>). A slide is the <a> that links the image when
 		// the author wrapped it in one, so clicking a slide opens the full
 		// image; otherwise it's the bare <img>.
-		$images.addClass('gallery__slide');
-		const $slides = $('<div class="gallery__slides"></div>');
-		$images.each(function () {
-			const $img = $(this);
-			const $link = $img.closest('a');
-			const $slide = ($link.length && $gallery.has($link).length) ? $link : $img;
-			$slide.appendTo($slides);
+		const slides = document.createElement('div');
+		slides.className = 'gallery__slides';
+		images.forEach(image => {
+			image.classList.add('gallery__slide');
+			const link = image.closest('a');
+			slides.append(link && gallery.contains(link) ? link : image);
 		});
-		$gallery.empty().append($slides);
+
+		// The box of the slides takes the proportions of the tallest image.
+		// The build writes the size of each image, so they are known before
+		// the images arrive.
+		const ratios = images.map(image =>
+			Number(image.getAttribute('width')) / Number(image.getAttribute('height')));
+		if (ratios.every(ratio => Number.isFinite(ratio) && ratio > 0)) {
+			slides.style.setProperty('--gallery-ratio', Math.min(...ratios));
+		}
 
 		// Build the bottom controls: Prev | dots | Next
-		const $prev = $('<button type="button" class="gallery__btn gallery__prev" aria-label="Previous image">‹</button>');
-		const $next = $('<button type="button" class="gallery__btn gallery__next" aria-label="Next image">›</button>');
-		const $dots = $('<div class="gallery__dots"></div>');
-		$images.each(function (i) {
-			$('<button type="button" class="gallery__dot" aria-label="Go to image ' + (i + 1) + '"></button>').appendTo($dots);
-		});
+		const prev = button('gallery__btn gallery__prev', 'Previous image', '‹');
+		const next = button('gallery__btn gallery__next', 'Next image', '›');
+		const dotButtons = images.map((_, i) => button('gallery__dot', 'Go to image ' + (i + 1), ''));
+		const dots = document.createElement('div');
+		dots.className = 'gallery__dots';
+		dots.append(...dotButtons);
+		const controls = document.createElement('div');
+		controls.className = 'gallery__controls';
+		controls.append(prev, dots, next);
 
-		const $controls = $('<div class="gallery__controls"></div>');
-		$controls.append($prev, $dots, $next);
-		$gallery.append($controls);
+		gallery.replaceChildren(slides, controls);
+		gallery.classList.add('is-ready');
 
-		const $dotButtons = $dots.children();
 		let current = 0;
 
 		function show(index) {
-			current = (index + $images.length) % $images.length; // wrap around
-			$images.removeClass('is-active').eq(current).addClass('is-active');
-			$dotButtons.removeClass('is-active').eq(current).addClass('is-active');
+			current = (index + images.length) % images.length; // wrap around
+			images.forEach((image, i) => image.classList.toggle('is-active', i === current));
+			dotButtons.forEach((dot, i) => dot.classList.toggle('is-active', i === current));
 		}
 
-		$prev.on('click', function () { show(current - 1); });
-		$next.on('click', function () { show(current + 1); });
-		$dotButtons.on('click', function () { show($(this).index()); });
+		prev.addEventListener('click', () => show(current - 1));
+		next.addEventListener('click', () => show(current + 1));
+		dotButtons.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
 
 		// Swipe support for touch devices, in addition to the arrow buttons.
 		let touchStartX = 0;
@@ -385,15 +496,16 @@ function initGalleries() {
 		let swiping = false;
 		const SWIPE_THRESHOLD = 40; // px of horizontal travel to change slide
 
-		$slides.on('touchstart', function (e) {
-			const touch = e.originalEvent.touches[0];
+		slides.addEventListener('touchstart', e => {
+			const touch = e.touches[0];
 			touchStartX = touch.clientX;
 			touchStartY = touch.clientY;
 			swiping = false;
-		});
+		}, { passive: true });
 
-		$slides.on('touchmove', function (e) {
-			const touch = e.originalEvent.touches[0];
+		// Not passive: a swipe has to stop the page from scrolling.
+		slides.addEventListener('touchmove', e => {
+			const touch = e.touches[0];
 			const dx = touch.clientX - touchStartX;
 			const dy = touch.clientY - touchStartY;
 			// Once the gesture is clearly horizontal, treat it as a swipe:
@@ -403,13 +515,13 @@ function initGalleries() {
 				swiping = true;
 				e.preventDefault();
 			}
-		});
+		}, { passive: false });
 
-		$slides.on('touchend', function (e) {
+		slides.addEventListener('touchend', e => {
 			if (!swiping) {
 				return; // a plain tap: let the link open the image
 			}
-			const dx = e.originalEvent.changedTouches[0].clientX - touchStartX;
+			const dx = e.changedTouches[0].clientX - touchStartX;
 			if (Math.abs(dx) > SWIPE_THRESHOLD) {
 				show(dx < 0 ? current + 1 : current - 1); // left = next, right = prev
 			}
@@ -417,27 +529,13 @@ function initGalleries() {
 
 		// Suppress the click the browser fires after a swipe so it doesn't
 		// navigate to the linked image.
-		$slides.on('click', function (e) {
+		slides.addEventListener('click', e => {
 			if (swiping) {
 				e.preventDefault();
 			}
 		});
 
 		show(0);
-	});
-}
-
-if ($(".post-meta").length) {
-	let post = 0;
-	$('.post-meta').each(function (index, elem) {
-		if (post == 0) {
-			if ($(elem).text().length > 7) {
-				post = 1;
-				$(".post-meta").css("min-width", "105px");
-			} else {
-				$(".post-meta").css("min-width", "65px");
-			}
-		}
 	});
 }
 

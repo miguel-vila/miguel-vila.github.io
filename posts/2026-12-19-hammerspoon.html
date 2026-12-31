@@ -1,12 +1,10 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<?xml version="1.0" encoding="UTF-8" ?>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!DOCTYPE html>
+<html lang="en">
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta charset="UTF-8">
         <meta name="author" content="Miguel Vilá" />
         <link href="../images/favicon.ico" rel="icon">
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta http-equiv="Cache-Control" content="max-age=86400, must-revalidate" />
 
         
         <meta property="og:title" content="From thought to screen in a few keystrokes with Hammerspoon" />
@@ -19,9 +17,19 @@
         <meta property="twitter:description" content="How I replaced a lot of typing and scrolling with Hammerspoon menus" />
         
 
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="invariante" />
+        
+        <link rel="canonical" href="https://invariante.co/posts/2026-12-19-hammerspoon.html">
         <meta property="og:url" content="https://invariante.co/posts/2026-12-19-hammerspoon.html" />
+        <meta property="og:site_name" content="invariante" />
+        
+        <meta property="og:type" content="article" />
+        <meta property="article:published_time" content="2026-12-19" />
+        
+        <meta property="article:tag" content="productivity" />
+        
+        <meta property="article:tag" content="hammerspoon" />
+        
+        
         <meta name="theme-color" content="#1a1818" />
         <meta property="twitter:card" content="summary_large_image" />
 
@@ -43,7 +51,10 @@
             // Choose the theme before the first paint: with this in scripts/main.js
             // a dark-mode reader saw a white flash on every page load.
             // scripts/main.js owns the toggle from here on.
+            // `js` tells the stylesheet that scripts/main.js will run, so the
+            // first paint already has the layout that the script arrives at.
             (function () {
+                document.documentElement.className += ' js';
                 var saved = null;
                 try { saved = localStorage.getItem('theme'); } catch (e) {}
                 var dark = saved
@@ -54,54 +65,52 @@
                 }
             })();
         </script>
+        <!-- The font of the text, asked for before the stylesheet that names it is read -->
+        <link rel="preload" href="../fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" type="text/css" href="../css/markdown.css" />
         <link rel="stylesheet" type="text/css" href="../css/syntax.css" />
         <link rel="stylesheet" type="text/css" href="../assets/style.css" />
-        <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville" rel="stylesheet" type="text/css">
-        <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML">
-        </script>
         <link rel="stylesheet" href="../css/style.css">
         
-        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
         
         
 
     </head>
-    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <body>
     <header>
         <h1>invariante</h1>
         <div class="bottom__header">
-            <nav class="main__nav">
-                <a href="#" class="close__menu">
+            <nav class="main__nav" id="main-nav" aria-label="Main">
+                <button type="button" class="close__menu" aria-label="Close menu">
                     <span></span>
                     <span></span>
-                </a>
-                <li><a href="../">Home</a></li>
-                <li><a href="../archive.html">Blog</a></li>
-                <li><a href="../resume_EN.pdf">Resume</a></li>
-                <li><a href="../side-projects.html">Side Projects</a></li>
-                <li><a href="../feed.xml"><img src="../images/feed-icon.png" height="14px" width="14px" alt="rss-feed"></a></li>
-                <li class="spacer">|</li>
-                <li><a href="https://github.com/miguel-vila/">Github</a></li>
-                <li><a href="https://keybase.io/miguel">Keybase</a></li>
-                <li><a href="../pgp.txt">PGP</a></li>
-                <li><a href="https://www.goodreads.com/user/show/64099742-miguel-vil">Goodreads</a></li>
+                </button>
+                <ul>
+                    <li><a href="../">Home</a></li>
+                    <li><a href="../archive.html">Blog</a></li>
+                    <li><a href="../resume_EN.pdf">Resume</a></li>
+                    <li><a href="../side-projects.html">Side Projects</a></li>
+                    <li><a href="../feed.xml" class="nav__icon"><img src="../images/feed-icon.png" height="14" width="14" alt="RSS feed"></a></li>
+                    <li class="spacer" aria-hidden="true">|</li>
+                    <li><a href="https://github.com/miguel-vila/">Github</a></li>
+                    <li><a href="https://keybase.io/miguel">Keybase</a></li>
+                    <li><a href="../pgp.txt">PGP</a></li>
+                    <li><a href="https://www.goodreads.com/user/show/64099742-miguel-vil">Goodreads</a></li>
+                </ul>
             </nav>
             <div class="bottom__right">
                 <div class="menu__mobile">
-                    <a href="#">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    </a>
+                    <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
                 </div>
                 <div class="dark__mode">
-                    <a href="#" aria-label="Toggle dark mode">
+                    <button type="button" aria-label="Dark mode" aria-pressed="false">
                         <img src="../images/moon.png" alt class="theme__icon theme__icon--light">
                         <img src="../images/sun.png" alt class="theme__icon theme__icon--dark">
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
@@ -129,8 +138,8 @@ me about 31 seconds: a launcher, a bookmark, and a long list of accounts to
 scroll through. Now, using Hammerspoon, it takes about 9 seconds. Here are both
 ways, started at the same moment:</p>
 <div class="race">
-<p><video class="article-photo" data-label="By hand" data-finish="30.7" aria-label="Opening the DynamoDB console by hand: a launcher, a bookmark, a long list of AWS accounts to scroll through, and a search" src="../images/prod-post-imgs/aws-dynamodb-prod-playbackwl-manual.mp4" poster="../images/prod-post-imgs/aws-dynamodb-prod-playbackwl-manual-poster.jpg" autoplay loop muted playsinline controls></video>
-<video class="article-photo" data-label="With Hammerspoon" data-finish="9.4" aria-label="Opening the same DynamoDB console with a few keystrokes in a sequence of Hammerspoon menus" src="../images/prod-post-imgs/aws-dynamodb-prod-playbackwl-fast.mp4" poster="../images/prod-post-imgs/aws-dynamodb-prod-playbackwl-fast-poster.jpg" autoplay loop muted playsinline controls></video></p>
+<p><video class="article-photo" data-label="By hand" data-finish="30.7" width="1280" height="826" aria-label="Opening the DynamoDB console by hand: a launcher, a bookmark, a long list of AWS accounts to scroll through, and a search" src="../images/prod-post-imgs/aws-dynamodb-prod-playbackwl-manual.mp4" poster="../images/prod-post-imgs/aws-dynamodb-prod-playbackwl-manual-poster.jpg" autoplay loop muted playsinline controls></video>
+<video class="article-photo" data-label="With Hammerspoon" data-finish="9.4" width="1280" height="826" aria-label="Opening the same DynamoDB console with a few keystrokes in a sequence of Hammerspoon menus" src="../images/prod-post-imgs/aws-dynamodb-prod-playbackwl-fast.mp4" poster="../images/prod-post-imgs/aws-dynamodb-prod-playbackwl-fast-poster.jpg" autoplay loop muted playsinline controls></video></p>
 </div>
 <div class="note">
 <p class="aside-header">
@@ -179,12 +188,12 @@ write it from here on. This chord is the entry point for most of my shortcuts.</
 <h2 id="the-right-aws-console-without-scrolling">The right AWS console, without scrolling</h2>
 <p>One of the first things I did was create a central menu for my job. I tap
 <strong><code>meh + x</code></strong> and that opens the following menu:</p>
-<p><img src="../images/prod-post-imgs/company-shortcut-menu.png" class="article-photo" alt="A Hammerspoon menu" srcset="../images/prod-post-imgs/company-shortcut-menu-480.jpg 480w, ../images/prod-post-imgs/company-shortcut-menu-960.jpg 960w, ../images/prod-post-imgs/company-shortcut-menu-1440.jpg 1440w, ../images/prod-post-imgs/company-shortcut-menu.png 1800w" sizes="(max-width: 1000px) 100vw, 940px"></p>
+<p><img src="../images/prod-post-imgs/company-shortcut-menu.png" class="article-photo" alt="A Hammerspoon menu" width="1800" height="860" loading="lazy" decoding="async" srcset="../images/prod-post-imgs/company-shortcut-menu-480.jpg 480w, ../images/prod-post-imgs/company-shortcut-menu-960.jpg 960w, ../images/prod-post-imgs/company-shortcut-menu-1440.jpg 1440w, ../images/prod-post-imgs/company-shortcut-menu.png 1800w" sizes="(max-width: 44rem) 100vw, calc(44rem - 30px)"></p>
 <p>This menu stays open for 2 seconds, and the next letter I tap decides what happens
 next (e.g. <strong><code>g</code></strong> opens the GitHub Enterprise menu).</p>
 <p>At work, our AWS setup has separate accounts per environment and workload. So if I want to open, say, DynamoDB, for a particular workload and a
 particular environment, I first need to go to our login page, which looks like this:</p>
-<p><img src="../images/prod-post-imgs/aws-ui-console.png" class="article-photo" alt="An AWS login console for multiple accounts" srcset="../images/prod-post-imgs/aws-ui-console-480.jpg 480w, ../images/prod-post-imgs/aws-ui-console.png 600w" sizes="(max-width: 1000px) 100vw, 940px"></p>
+<p><img src="../images/prod-post-imgs/aws-ui-console.png" class="article-photo" alt="An AWS login console for multiple accounts" width="600" height="558" loading="lazy" decoding="async" srcset="../images/prod-post-imgs/aws-ui-console-480.jpg 480w, ../images/prod-post-imgs/aws-ui-console.png 600w" sizes="(max-width: 44rem) 100vw, calc(44rem - 30px)"></p>
 <p>Each section is a different AWS account for one workload and environment. For
 each account, you select a regular role or an elevated one. The details don’t
 matter much. What matters is that you must find the right entry on this page
@@ -196,7 +205,7 @@ option (<strong><code>meh + x</code></strong>, then <strong><code>a</code></stro
 something on DynamoDB on prod with the regular role” to the DynamoDB console in
 just a few seconds. That is the Hammerspoon recording at the top of this post. Here
 is a slower take that shows each option:</p>
-<p><video class="article-photo" aria-label="A sequence of Hammerspoon menus that opens DynamoDB in an AWS account" src="../images/prod-post-imgs/aws-dynamodb-playbackwl-prod.mp4" poster="../images/prod-post-imgs/aws-dynamodb-playbackwl-prod-poster.jpg" autoplay loop muted playsinline controls></video></p>
+<p><video class="article-photo" width="1280" height="826" aria-label="A sequence of Hammerspoon menus that opens DynamoDB in an AWS account" src="../images/prod-post-imgs/aws-dynamodb-playbackwl-prod.mp4" poster="../images/prod-post-imgs/aws-dynamodb-playbackwl-prod-poster.jpg" autoplay loop muted playsinline controls></video></p>
 <p>(<code>playback</code> and <code>playbackwl</code> are the workloads I currently work on, so the
 menu I created is already a filtered-down list.)</p>
 <h2 id="my-teams-prs-in-a-few-keystrokes">My team’s PRs, in a few keystrokes</h2>
@@ -204,11 +213,11 @@ menu I created is already a filtered-down list.)</p>
 PRs. To find one, I used to open the browser, go to the repo, with a bookmark if I
 had one, and then click on its pull requests. Now <strong><code>meh + x</code></strong>, then <strong><code>g</code></strong>,
 opens the following menu:</p>
-<p><img src="../images/prod-post-imgs/gh-selector.png" class="article-photo" alt="A Hammerspoon menu for GitHub Enterprise" srcset="../images/prod-post-imgs/gh-selector-480.jpg 480w, ../images/prod-post-imgs/gh-selector-960.jpg 960w, ../images/prod-post-imgs/gh-selector-1440.jpg 1440w, ../images/prod-post-imgs/gh-selector.png 1890w" sizes="(max-width: 1000px) 100vw, 940px"></p>
+<p><img src="../images/prod-post-imgs/gh-selector.png" class="article-photo" alt="A Hammerspoon menu for GitHub Enterprise" width="1890" height="1410" loading="lazy" decoding="async" srcset="../images/prod-post-imgs/gh-selector-480.jpg 480w, ../images/prod-post-imgs/gh-selector-960.jpg 960w, ../images/prod-post-imgs/gh-selector-1440.jpg 1440w, ../images/prod-post-imgs/gh-selector.png 1890w" sizes="(max-width: 44rem) 100vw, calc(44rem - 30px)"></p>
 <p>The most interesting entries here are the ones for PRs. Hammerspoon calls the
 GitHub CLI, so I can search for PRs and sort them in particular orders.
 For example, my team’s open PRs:</p>
-<p><video class="article-photo" aria-label="A Hammerspoon menu for my team's open PRs" src="../images/prod-post-imgs/ghe-team-pull-requests.mp4" poster="../images/prod-post-imgs/ghe-team-pull-requests-poster.jpg" autoplay loop muted playsinline controls></video></p>
+<p><video class="article-photo" width="1280" height="826" aria-label="A Hammerspoon menu for my team's open PRs" src="../images/prod-post-imgs/ghe-team-pull-requests.mp4" poster="../images/prod-post-imgs/ghe-team-pull-requests-poster.jpg" autoplay loop muted playsinline controls></video></p>
 <p>They are sorted by whether I am an assigned reviewer, whether I have commented,
 age, etc.</p>
 <p>And when I select one of them, the browser opens it, or focuses its tab if it
@@ -222,7 +231,7 @@ Herdr, press <strong><code>cmd + p</code></strong>, and pick the agent from ther
 info such as the harness and whether each one is waiting for my input, working,
 idle, or has unread output. I select one of them and Herdr opens, focused on
 that agent:</p>
-<p><video class="article-photo" aria-label="A Hammerspoon menu for Herdr" src="../images/prod-post-imgs/herdr-agent-chooser.mp4" poster="../images/prod-post-imgs/herdr-agent-chooser-poster.jpg" autoplay loop muted playsinline controls></video></p>
+<p><video class="article-photo" width="1280" height="826" aria-label="A Hammerspoon menu for Herdr" src="../images/prod-post-imgs/herdr-agent-chooser.mp4" poster="../images/prod-post-imgs/herdr-agent-chooser-poster.jpg" autoplay loop muted playsinline controls></video></p>
 <h2 id="simpler-shortcuts">Simpler shortcuts</h2>
 <p>The remaining examples are smaller, but I use them every day.</p>
 <h3 id="opening-or-focusing-urls-in-one-go">Opening or focusing URLs in one go</h3>
@@ -232,7 +241,7 @@ focuses an app if it is already open. But I wanted the same for browser tabs:
 focus on the tab if the URL is already open in the browser, otherwise open it in
 a new tab.</p>
 <p>For example, I set up <strong><code>meh + k</code></strong> to open my Google Calendar:</p>
-<p><video class="article-photo" aria-label="A shortcut that opens Google Calendar in a new browser tab" src="../images/prod-post-imgs/calendar-new-tab.mp4" poster="../images/prod-post-imgs/calendar-new-tab-poster.jpg" autoplay loop muted playsinline controls></video></p>
+<p><video class="article-photo" width="1280" height="826" aria-label="A shortcut that opens Google Calendar in a new browser tab" src="../images/prod-post-imgs/calendar-new-tab.mp4" poster="../images/prod-post-imgs/calendar-new-tab-poster.jpg" autoplay loop muted playsinline controls></video></p>
 <p>Firefox didn’t support inspecting its tabs to find one that is already open, so I ended
 up switching to Brave, and with the help of <code>osascript</code> I was able to get this
 behavior.</p>
@@ -245,16 +254,16 @@ for this. It opens a menu of my repos, ranked by how many commits I made in
 each one recently. Each row shows the path, the number of commits in the last
 90 days, and the current branch. I type part of a name, press enter, and VS Code opens that
 folder:</p>
-<p><video class="article-photo" aria-label="A Hammerspoon menu that opens a repo in VS Code" src="../images/prod-post-imgs/meh-c-vscode-repo.mp4" poster="../images/prod-post-imgs/meh-c-vscode-repo-poster.jpg" autoplay loop muted playsinline controls></video></p>
+<p><video class="article-photo" width="1280" height="826" aria-label="A Hammerspoon menu that opens a repo in VS Code" src="../images/prod-post-imgs/meh-c-vscode-repo.mp4" poster="../images/prod-post-imgs/meh-c-vscode-repo-poster.jpg" autoplay loop muted playsinline controls></video></p>
 <p>If the repo has git worktrees, a second menu asks which one to open.</p>
 <h3 id="chatting-in-a-few-keystrokes">Chatting in a few keystrokes</h3>
 <p>To write to someone on Slack, I used to focus on Slack, press <strong><code>cmd + k</code></strong>, and
 type the name of the channel or person. Now I use <strong><code>meh + s</code></strong> from anywhere.
 It opens a menu with the channels and people I message most:</p>
-<p><video class="article-photo" aria-label="A Hammerspoon menu for Slack" src="../images/prod-post-imgs/meh-s-slack-channel.mp4" poster="../images/prod-post-imgs/meh-s-slack-channel-poster.jpg" autoplay loop muted playsinline controls></video></p>
+<p><video class="article-photo" width="1280" height="826" aria-label="A Hammerspoon menu for Slack" src="../images/prod-post-imgs/meh-s-slack-channel.mp4" poster="../images/prod-post-imgs/meh-s-slack-channel-poster.jpg" autoplay loop muted playsinline controls></video></p>
 <p>Selecting one focuses Slack on that channel or person.</p>
 <p>Similarly, I reserved <strong><code>meh + ;</code></strong> for WhatsApp:</p>
-<p><video class="article-photo" aria-label="A Hammerspoon menu for WhatsApp" src="../images/prod-post-imgs/whatsapp-ma.mp4" poster="../images/prod-post-imgs/whatsapp-ma-poster.jpg" autoplay loop muted playsinline controls></video></p>
+<p><video class="article-photo" width="1280" height="826" aria-label="A Hammerspoon menu for WhatsApp" src="../images/prod-post-imgs/whatsapp-ma.mp4" poster="../images/prod-post-imgs/whatsapp-ma-poster.jpg" autoplay loop muted playsinline controls></video></p>
 <h2 id="conclusions">Conclusions</h2>
 <p>The whole point of this was to remove the intermediate steps that add friction
 when I want to switch context quickly. I’ve been using this setup for more than
@@ -273,21 +282,11 @@ assistant.</p>
 
 <hr>
 <div class="inside">
+    <div class="comments" data-disqus-url="https://invariante.co/posts/2026-12-19-hammerspoon.html" data-disqus-path="posts/2026-12-19-hammerspoon.md">
+        <button type="button" class="comments__load">Show the comments</button>
+        <p class="comments__notice">Disqus serves the comments. With them, it loads advertising and tracking scripts of other companies.</p>
+    </div>
     <div id="disqus_thread"></div>
-    <script>
-        var disqus_config = function () {
-        this.page.url = "http://miguel-vila.github.io/posts/2026-12-19-hammerspoon.html";
-        this.page.identifier = "posts/2026-12-19-hammerspoon.md".replace('posts/','').replace('.md',''); 
-        };
-        (function() { // DON'T EDIT BELOW THIS LINE
-        var d = document, s = d.createElement('script');
-
-        s.src = '//miguel-vila.disqus.com/embed.js';
-
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-        })();
-    </script>
     <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a></noscript>
 </div>
 

@@ -1,12 +1,10 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<?xml version="1.0" encoding="UTF-8" ?>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!DOCTYPE html>
+<html lang="es">
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta charset="UTF-8">
         <meta name="author" content="Miguel Vilá" />
         <link href="../images/favicon.ico" rel="icon">
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta http-equiv="Cache-Control" content="max-age=86400, must-revalidate" />
 
         
         <meta property="og:title" content="Algo de lo que estoy leyendo y que me gustaría terminar en 2017" />
@@ -19,9 +17,21 @@
         <meta property="twitter:description" content="Lo que estoy leyendo y que me gustaría terminar en 2017" />
         
 
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="invariante" />
+        
+        <link rel="canonical" href="https://invariante.co/posts/2016-12-31-lecturas.html">
         <meta property="og:url" content="https://invariante.co/posts/2016-12-31-lecturas.html" />
+        <meta property="og:site_name" content="invariante" />
+        
+        <meta property="og:type" content="article" />
+        <meta property="article:published_time" content="2016-12-31" />
+        
+        <meta property="article:tag" content="Vida" />
+        
+        <meta property="article:tag" content="Lecturas" />
+        
+        <meta property="article:tag" content="Comics" />
+        
+        
         <meta name="theme-color" content="#1a1818" />
         <meta property="twitter:card" content="summary_large_image" />
 
@@ -43,7 +53,10 @@
             // Choose the theme before the first paint: with this in scripts/main.js
             // a dark-mode reader saw a white flash on every page load.
             // scripts/main.js owns the toggle from here on.
+            // `js` tells the stylesheet that scripts/main.js will run, so the
+            // first paint already has the layout that the script arrives at.
             (function () {
+                document.documentElement.className += ' js';
                 var saved = null;
                 try { saved = localStorage.getItem('theme'); } catch (e) {}
                 var dark = saved
@@ -54,51 +67,52 @@
                 }
             })();
         </script>
+        <!-- The font of the text, asked for before the stylesheet that names it is read -->
+        <link rel="preload" href="../fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" type="text/css" href="../css/markdown.css" />
         <link rel="stylesheet" type="text/css" href="../css/syntax.css" />
         <link rel="stylesheet" type="text/css" href="../assets/style.css" />
-        <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville" rel="stylesheet" type="text/css">
-        <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML">
-        </script>
         <link rel="stylesheet" href="../css/style.css">
+        
         
         
 
     </head>
-    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <body>
     <header>
         <h1>invariante</h1>
         <div class="bottom__header">
-            <nav class="main__nav">
-                <a href="#" class="close__menu">
+            <nav class="main__nav" id="main-nav" aria-label="Main">
+                <button type="button" class="close__menu" aria-label="Close menu">
                     <span></span>
                     <span></span>
-                </a>
-                <li><a href="../">Home</a></li>
-                <li><a href="../archive.html">Blog</a></li>
-                <li><a href="../resume_EN.pdf">Resume</a></li>
-                <li><a href="../side-projects.html">Side Projects</a></li>
-                <li><a href="../feed.xml"><img src="../images/feed-icon.png" height="14px" width="14px" alt="rss-feed"></a></li>
-                <li class="spacer">|</li>
-                <li><a href="https://github.com/miguel-vila/">Github</a></li>
-                <li><a href="https://keybase.io/miguel">Keybase</a></li>
-                <li><a href="../pgp.txt">PGP</a></li>
-                <li><a href="https://www.goodreads.com/user/show/64099742-miguel-vil">Goodreads</a></li>
+                </button>
+                <ul>
+                    <li><a href="../">Home</a></li>
+                    <li><a href="../archive.html">Blog</a></li>
+                    <li><a href="../resume_EN.pdf">Resume</a></li>
+                    <li><a href="../side-projects.html">Side Projects</a></li>
+                    <li><a href="../feed.xml" class="nav__icon"><img src="../images/feed-icon.png" height="14" width="14" alt="RSS feed"></a></li>
+                    <li class="spacer" aria-hidden="true">|</li>
+                    <li><a href="https://github.com/miguel-vila/">Github</a></li>
+                    <li><a href="https://keybase.io/miguel">Keybase</a></li>
+                    <li><a href="../pgp.txt">PGP</a></li>
+                    <li><a href="https://www.goodreads.com/user/show/64099742-miguel-vil">Goodreads</a></li>
+                </ul>
             </nav>
             <div class="bottom__right">
                 <div class="menu__mobile">
-                    <a href="#">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    </a>
+                    <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
                 </div>
                 <div class="dark__mode">
-                    <a href="#" aria-label="Toggle dark mode">
+                    <button type="button" aria-label="Dark mode" aria-pressed="false">
                         <img src="../images/moon.png" alt class="theme__icon theme__icon--light">
                         <img src="../images/sun.png" alt class="theme__icon theme__icon--dark">
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
@@ -124,7 +138,7 @@
     <h2 id="el-2016">El 2016</h2>
 <h3 id="no-técnicos">No técnicos</h3>
 <p class="image__article">
-<img src="../images/libros-2016.jpg" class="article-photo" style="float: right" srcset="../images/libros-2016-480.jpg 480w, ../images/libros-2016-960.jpg 960w, ../images/libros-2016-1440.jpg 1440w, ../images/libros-2016-1920.jpg 1920w, ../images/libros-2016.jpg 3024w" sizes="(max-width: 1000px) 100vw, 940px">
+<img src="../images/libros-2016.jpg" class="article-photo" style="float: right" width="3024" height="4032" srcset="../images/libros-2016-480.jpg 480w, ../images/libros-2016-960.jpg 960w, ../images/libros-2016-1440.jpg 1440w, ../images/libros-2016-1920.jpg 1920w, ../images/libros-2016.jpg 3024w" sizes="(max-width: 44rem) 100vw, calc(44rem - 30px)">
 </p>
 <p>El 2016 fue un mal año para mis lecturas no técnicas. Solamente recuerdo haber leído <a href="https://en.wikipedia.org/wiki/The_Brief_Wondrous_Life_of_Oscar_Wao" data-preview-title="The Brief Wondrous Life of Oscar Wao" data-preview-description="The Brief Wondrous Life of Oscar Wao is a 2007 novel written by Dominican American author Junot Díaz. The novel is set in New Jersey in the United States, where Díaz was raised, and deals with the Dominican Republic's experience under dictator Rafael Trujillo. The book …" data-preview-image="/images/link-previews/en-wikipedia-org-wiki-the-brief-wondrous-life-of-oscar-wao-27f5cfedaa37f554.jpg" data-preview-image-width="273" data-preview-image-height="364"><em>“La maravillosa vida breve de Oscar Wao”</em></a> de Junot Díaz. Me gustó bastante: es medio triste pero lo que recuerdo con más claridad es el narrador, cuya personalidad (y por lo tanto narración) contrasta con la del protagonista. Aparte de eso creo que no leí ninguna otra novela. Recuerdo vagamente <a href="https://en.wikipedia.org/wiki/Ready_Player_One" data-preview-title="Ready Player One" data-preview-description="Ready Player One is a 2011 science fiction novel, and the debut novel of American author Ernest Cline. The story, set in a dystopia in 2045, follows protagonist Wade Watts on his search for an Easter egg in a worldwide virtual reality game, the discovery of which would lead him …" data-preview-image="/images/link-previews/en-wikipedia-org-wiki-ready-player-one-c6fa4e849a9bd1c8.jpg" data-preview-image-width="256" data-preview-image-height="388"><em>“Ready Player One”</em></a> pero esa me pareció muuuy mala. Creo que el público objetivo de esa novela son adolescentes, tal vez. Empecé a leer <a href="https://en.wikipedia.org/wiki/2666" data-preview-title="2666" data-preview-description="2666 is the final novel by Chilean writer Roberto Bolaño. It was released posthumously in 2004, a year following his death. It is over 1100 pages long in the original Spanish. It is divided into five parts. An English-language translation by Natasha Wimmer was published in the …" data-preview-image="/images/link-previews/en-wikipedia-org-wiki-2666-b8df0fd75a1d7cf6.jpg" data-preview-image-width="250" data-preview-image-height="389"><em>“2666”</em></a> de Roberto Bolaño y me he colgado. Cuando me leí <a href="https://en.wikipedia.org/wiki/The_Savage_Detectives" data-preview-title="The Savage Detectives" data-preview-description="The Savage Detectives is a novel by Chilean writer Roberto Bolaño published in 1998. Natasha Wimmer's English translation was published by Farrar, Straus and Giroux in 2007. The novel tells the story of the search for a 1920s Mexican poet, Cesárea Tinajero, by two 1970s poets, …" data-preview-image="/images/link-previews/en-wikipedia-org-wiki-the-savage-detectives-1557f9b78c8e78a5.jpg" data-preview-image-width="250" data-preview-image-height="408"><em>“Los Detectives Salvajes”</em></a>, también de Bolaño, me gustó mucho la habilidad que tiene el autor para cambiar de un narrador a otro y crear por cada capítulo un nuevo mundo, una nueva forma de ver el mundo. Si bien en <em>“2666”</em> hay multiples personajes de distintas nacionalidades no pasa lo mismo: el narrador es omnisciente y parece ser único. Además el ritmo es más lento, lo que me ha dificultado avanzarlo. También empecé a leer <a href="https://www.amazon.com/Wherever-There-Kabat-Zinn-Hyperion-Paperback/dp/B00DWWRUW4"><em>“Wherever you go , there you are”</em></a> de Jon Kabat-Zinn. Es un libro sobre meditación y esta medianamente relacionado con la onda de <em>mindfulness</em> que es algo que me ha empezado a interesar últimamente. Voy por la mitad y es un libro relativamente fácil de digerir y retomar. Creo que la intención es que sea una especie de “manual” de meditación al que uno puede volver de tanto en tanto. También empecé a leer <a href="https://www.amazon.com/Two-Cheers-Anarchism-Autonomy-Meaningful-ebook/dp/B0091XBYWK"><em>“Two cheers for anarchism”</em></a> de James C. Scott. Son una colección de escritos por el mismo autor que pretenden motivar, de forma “orgánica”, el anarquismo.</p>
 <p>También, después de 5 o 6 años, retomé <a href="https://www.amazon.com/G%C3%B6del-Escher-Bach-Eternal-Golden/dp/0465026567"><em>“Gödel, Escher, Bach”</em></a> de Douglas R. Hofstadter. Es difícil describir de qué trata: el punto es que como su nombre describe combina los descubrimientos matemáticos de Gödel con las gráficas surreales de Escher y la música de Bach. Es un libro medianamente pesado y abstracto, pero también divertido y con miles de detalles por descubrir. Tengo entendido que inspiró a toda una generación de personas a estudiar <em>Computer Science</em> en Estados Unidos.</p>
@@ -150,21 +164,11 @@
 
 <hr>
 <div class="inside">
+    <div class="comments" data-disqus-url="https://invariante.co/posts/2016-12-31-lecturas.html" data-disqus-path="posts/2016-12-31-lecturas.md">
+        <button type="button" class="comments__load">Show the comments</button>
+        <p class="comments__notice">Disqus serves the comments. With them, it loads advertising and tracking scripts of other companies.</p>
+    </div>
     <div id="disqus_thread"></div>
-    <script>
-        var disqus_config = function () {
-        this.page.url = "http://miguel-vila.github.io/posts/2016-12-31-lecturas.html";
-        this.page.identifier = "posts/2016-12-31-lecturas.md".replace('posts/','').replace('.md',''); 
-        };
-        (function() { // DON'T EDIT BELOW THIS LINE
-        var d = document, s = d.createElement('script');
-
-        s.src = '//miguel-vila.disqus.com/embed.js';
-
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-        })();
-    </script>
     <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a></noscript>
 </div>
 

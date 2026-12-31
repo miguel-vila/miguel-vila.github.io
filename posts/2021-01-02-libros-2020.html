@@ -1,12 +1,10 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<?xml version="1.0" encoding="UTF-8" ?>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!DOCTYPE html>
+<html lang="es">
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta charset="UTF-8">
         <meta name="author" content="Miguel Vilá" />
         <link href="../images/favicon.ico" rel="icon">
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta http-equiv="Cache-Control" content="max-age=86400, must-revalidate" />
 
         
         <meta property="og:title" content="2020 en libros" />
@@ -19,9 +17,19 @@
         <meta property="twitter:description" content="Algo de lo que leí en 2020" />
         
 
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="invariante" />
+        
+        <link rel="canonical" href="https://invariante.co/posts/2021-01-02-libros-2020.html">
         <meta property="og:url" content="https://invariante.co/posts/2021-01-02-libros-2020.html" />
+        <meta property="og:site_name" content="invariante" />
+        
+        <meta property="og:type" content="article" />
+        <meta property="article:published_time" content="2021-01-02" />
+        
+        <meta property="article:tag" content="Vida" />
+        
+        <meta property="article:tag" content="Lecturas" />
+        
+        
         <meta name="theme-color" content="#1a1818" />
         <meta property="twitter:card" content="summary_large_image" />
 
@@ -43,7 +51,10 @@
             // Choose the theme before the first paint: with this in scripts/main.js
             // a dark-mode reader saw a white flash on every page load.
             // scripts/main.js owns the toggle from here on.
+            // `js` tells the stylesheet that scripts/main.js will run, so the
+            // first paint already has the layout that the script arrives at.
             (function () {
+                document.documentElement.className += ' js';
                 var saved = null;
                 try { saved = localStorage.getItem('theme'); } catch (e) {}
                 var dark = saved
@@ -54,51 +65,52 @@
                 }
             })();
         </script>
+        <!-- The font of the text, asked for before the stylesheet that names it is read -->
+        <link rel="preload" href="../fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" type="text/css" href="../css/markdown.css" />
         <link rel="stylesheet" type="text/css" href="../css/syntax.css" />
         <link rel="stylesheet" type="text/css" href="../assets/style.css" />
-        <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville" rel="stylesheet" type="text/css">
-        <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML">
-        </script>
         <link rel="stylesheet" href="../css/style.css">
+        
         
         
 
     </head>
-    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <body>
     <header>
         <h1>invariante</h1>
         <div class="bottom__header">
-            <nav class="main__nav">
-                <a href="#" class="close__menu">
+            <nav class="main__nav" id="main-nav" aria-label="Main">
+                <button type="button" class="close__menu" aria-label="Close menu">
                     <span></span>
                     <span></span>
-                </a>
-                <li><a href="../">Home</a></li>
-                <li><a href="../archive.html">Blog</a></li>
-                <li><a href="../resume_EN.pdf">Resume</a></li>
-                <li><a href="../side-projects.html">Side Projects</a></li>
-                <li><a href="../feed.xml"><img src="../images/feed-icon.png" height="14px" width="14px" alt="rss-feed"></a></li>
-                <li class="spacer">|</li>
-                <li><a href="https://github.com/miguel-vila/">Github</a></li>
-                <li><a href="https://keybase.io/miguel">Keybase</a></li>
-                <li><a href="../pgp.txt">PGP</a></li>
-                <li><a href="https://www.goodreads.com/user/show/64099742-miguel-vil">Goodreads</a></li>
+                </button>
+                <ul>
+                    <li><a href="../">Home</a></li>
+                    <li><a href="../archive.html">Blog</a></li>
+                    <li><a href="../resume_EN.pdf">Resume</a></li>
+                    <li><a href="../side-projects.html">Side Projects</a></li>
+                    <li><a href="../feed.xml" class="nav__icon"><img src="../images/feed-icon.png" height="14" width="14" alt="RSS feed"></a></li>
+                    <li class="spacer" aria-hidden="true">|</li>
+                    <li><a href="https://github.com/miguel-vila/">Github</a></li>
+                    <li><a href="https://keybase.io/miguel">Keybase</a></li>
+                    <li><a href="../pgp.txt">PGP</a></li>
+                    <li><a href="https://www.goodreads.com/user/show/64099742-miguel-vil">Goodreads</a></li>
+                </ul>
             </nav>
             <div class="bottom__right">
                 <div class="menu__mobile">
-                    <a href="#">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    </a>
+                    <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
                 </div>
                 <div class="dark__mode">
-                    <a href="#" aria-label="Toggle dark mode">
+                    <button type="button" aria-label="Dark mode" aria-pressed="false">
                         <img src="../images/moon.png" alt class="theme__icon theme__icon--light">
                         <img src="../images/sun.png" alt class="theme__icon theme__icon--dark">
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
@@ -124,7 +136,7 @@
     <p>El año pasado volví a leer un poco más, acá un rápido resumen:</p>
 <h2 id="ficción">Ficción</h2>
 <p class="image__article">
-<img src="../images/libros-2020.png" class="article-photo" style="float: right">
+<img src="../images/libros-2020.png" class="article-photo" style="float: right" width="387" height="864">
 </p>
 <p>De ficción leí solo autores colombianos.</p>
 <p><a href="https://www.goodreads.com/book/show/42613408-sin-remedio" data-preview-title="Sin remedio (Andanzas) (Spanish Edition)" data-preview-description="Read 77 reviews from the world’s largest community for readers. Poeta frustrado, incapaz de vencer el tedio de los días y hacer algo con su vida. Ignacio E…" data-preview-image="/images/link-previews/www-goodreads-com-book-show-42613408-sin-remedio-d3ffa0b75fbf7fba.jpg" data-preview-image-width="332" data-preview-image-height="480"><em>Sin remedio</em></a> de Caballero es una novela situada en Bogotá durante los 70/80s. Creo que de mérito tiene que las voces de los
@@ -159,7 +171,7 @@ parte de los comediantes de “Con ánimo de ofender”. Es una colección de cu
 y entretenidos. Hay varias temáticas en común: personajes neuróticos y obsesivos, cuentos que nacen de experimentos mentales y así.</p>
 <h2 id="no-ficción">No ficción</h2>
 <p class="image__article">
-<img src="../images/happy-city.jpeg" class="article-photo" style="float: right">
+<img src="../images/happy-city.jpeg" class="article-photo" style="float: right" width="296" height="475" loading="lazy" decoding="async">
 </p>
 <p>De no ficción mi favorito fué <a href="https://www.goodreads.com/book/show/19164511-happy-city" data-preview-title="Happy City: Transforming Our Lives Through Urban Design" data-preview-description="Read 1,253 reviews from the world’s largest community for readers. Happy City is the story of how the solutions to this century's problems - from climate c…" data-preview-image="/images/link-previews/www-goodreads-com-book-show-19164511-happy-city-e2845f4c2c0132b9.jpg" data-preview-image-width="296" data-preview-image-height="475"><em>Happy city</em></a> que es sobre diseño urbano.
 Curiosamente el libro empieza en Bogotá, un poco adulando a Peñalosa y los logros que tuvo. El autor no es tan ingenuo y en un
@@ -177,7 +189,7 @@ tipo de vivienda.</li>
 suficientes económicamente. Para esto habla con muchos urbanistas que han llevado a cabo ese tipo de proyectos exitosamente.</li>
 </ul>
 <p class="image__article">
-<img src="../images/parar.jpeg" class="article-photo" style="float: right">
+<img src="../images/parar.jpeg" class="article-photo" style="float: right" width="309" height="475" loading="lazy" decoding="async">
 </p>
 <p>Otro libro que me gustó fué <a href="https://www.goodreads.com/book/show/54865422-parar-para-avanzar" data-preview-title="Parar para avanzar (Spanish Edition)" data-preview-description="Read 10 reviews from the world’s largest community for readers. En este libro se ponen de presente varias de las virtudes de la profesora, doctora y escrit…" data-preview-image="/images/link-previews/www-goodreads-com-book-show-54865422-parar-para-avanzar-24a7733aa9d2170.jpg" data-preview-image-width="311" data-preview-image-height="479"><em>Parar para avanzar</em></a> sobre las
 movilizaciones estudiantiles en Colombia, con grupos como la MANE, la UNEES o ACREES. Es un trabajo periodístico, no necesariamente
@@ -228,21 +240,11 @@ que parece bueno y corto.</p>
 
 <hr>
 <div class="inside">
+    <div class="comments" data-disqus-url="https://invariante.co/posts/2021-01-02-libros-2020.html" data-disqus-path="posts/2021-01-02-libros-2020.md">
+        <button type="button" class="comments__load">Show the comments</button>
+        <p class="comments__notice">Disqus serves the comments. With them, it loads advertising and tracking scripts of other companies.</p>
+    </div>
     <div id="disqus_thread"></div>
-    <script>
-        var disqus_config = function () {
-        this.page.url = "http://miguel-vila.github.io/posts/2021-01-02-libros-2020.html";
-        this.page.identifier = "posts/2021-01-02-libros-2020.md".replace('posts/','').replace('.md',''); 
-        };
-        (function() { // DON'T EDIT BELOW THIS LINE
-        var d = document, s = d.createElement('script');
-
-        s.src = '//miguel-vila.disqus.com/embed.js';
-
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-        })();
-    </script>
     <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a></noscript>
 </div>
 
