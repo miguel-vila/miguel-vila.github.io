@@ -18,6 +18,9 @@ fitEmbedsToColumn();
 // Show the card of a link while the pointer rests on it
 initLinkPreviews();
 
+// Load the comments of a post when the reader asks for them
+initComments();
+
 // Para mostrar y esconder las notas apartes:
 function initNotes() {
 	document.querySelectorAll('.note').forEach(note => {
@@ -29,6 +32,43 @@ function initNotes() {
 		// The stylesheet keeps a note closed until it has this class
 		header.addEventListener('click', () => content.classList.toggle('is-open'));
 	});
+}
+
+// Disqus brings the scripts of advertisers and of identity brokers with it. So
+// a post loads its comments only when the reader asks for them, with the button
+// or with a link to one comment.
+function initComments() {
+	const comments = document.querySelector('.comments');
+	if (!comments) {
+		return;
+	}
+	const button = comments.querySelector('.comments__load');
+	const notice = comments.querySelector('.comments__notice');
+	const load = () => {
+		const { disqusUrl, disqusPath } = comments.dataset;
+		// Disqus reads this global when its script starts
+		window.disqus_config = function () {
+			this.page.url = disqusUrl;
+			// Disqus finds a thread by this identifier. The threads that exist
+			// were made with identifiers of this form.
+			this.page.identifier = disqusPath.replace('posts/', '').replace('.md', '');
+		};
+		button.disabled = true;
+		button.textContent = 'Loading the comments…';
+		const script = document.createElement('script');
+		script.src = 'https://miguel-vila.disqus.com/embed.js';
+		script.setAttribute('data-timestamp', Date.now());
+		script.addEventListener('load', () => comments.remove());
+		script.addEventListener('error', () => {
+			button.remove();
+			notice.textContent = 'The comments did not load. A content blocker can be the cause.';
+		});
+		document.head.appendChild(script);
+	};
+	button.addEventListener('click', load, { once: true });
+	if (location.hash.startsWith('#comment-')) {
+		load();
+	}
 }
 
 // The theme is already on <html>, set before the first paint by the inline

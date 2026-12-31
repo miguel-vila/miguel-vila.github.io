@@ -630,6 +630,40 @@ html.dark .link-preview__site {
   color: #888;
 }
 
+/* The button that loads the comments of a post, and what it says about them.
+   Without the script the button can do nothing, so it is not shown. */
+.comments {
+  margin: 25px 0;
+  text-align: center; }
+
+html:not(.js) .comments {
+  display: none; }
+
+.comments__load {
+  min-height: 44px;
+  padding: 8px 24px;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer; }
+
+.comments__load:hover:enabled {
+  opacity: 0.7; }
+
+.comments__load:disabled {
+  cursor: default; }
+
+html.dark .comments__load {
+  border-color: #666; }
+
+.comments__notice {
+  margin: 12px auto 0;
+  max-width: 32em;
+  font-size: 0.85em;
+  opacity: 0.75; }
+
 /* Tag links, rendered as pills by tagPillsField in site.hs. The
    `html.dark` rules repeat the border because `html.dark a` is more
    specific than `.tag__pill` alone. */
