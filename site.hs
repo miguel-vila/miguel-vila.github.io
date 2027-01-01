@@ -35,7 +35,7 @@ import           Data.Char (isSpace, toLower)
 import           System.Directory (findExecutable)
 import           System.Environment (getArgs, lookupEnv)
 import           System.Exit (ExitCode(..), die)
-import           System.FilePath (dropExtension, replaceExtension, takeExtension, (-<.>))
+import           System.FilePath (dropExtension, replaceExtension, takeExtension, (-<.>), (</>))
 import           System.IO (IOMode(ReadMode), withBinaryFile)
 import           Network.URI (URI, escapeURIString, isUnescapedInURI, parseURI, parseURIReference, relativeTo, uriToString)
 import           System.Process (readProcessWithExitCode)
@@ -54,6 +54,9 @@ import           LinkPreviews
                    ( Card(..), Thumbnail(..), Retry(..)
                    , previewStore, linkPreviewRules, withLinkPreviews
                    , updatePreviewStore )
+import           Newsletter
+                   ( Channel(..), Delivery(..), channelName, deliverPosts
+                   , subscribeAction, subscribePage )
 import           Raster (flattened, scaleToWidth)
 
 --------------------------------------------------------------------------------
@@ -731,11 +734,26 @@ collectLinkPreviews options = do
     updated <- updatePreviewStore retry (isJust . sitePath) =<< contentFiles
     either die return updated
 
+-- The posts that the build distributed go to the newsletters. It reads the
+-- feeds that the build wrote, so it runs after a build, and after the build
+-- is published: an email links to the page of its post.
+deliverToNewsletters :: [String] -> IO ()
+deliverToNewsletters options = do
+    delivery <- case options of
+        []            -> return Deliver
+        ["--dry-run"] -> return Rehearse
+        _             -> die "usage: site newsletters [--dry-run]\n\
+                             \  --dry-run  say what would change, and change nothing"
+    delivered <- deliverPosts delivery
+        ((destinationDirectory defaultConfiguration </>) . distributionFeed)
+    either die return delivered
+
 main :: IO ()
 main = do
     arguments <- getArgs
     case arguments of
         "previews" : options -> collectLinkPreviews options
+        "newsletters" : options -> deliverToNewsletters options
         _                    -> draftsFromEnvironment >>= hakyll . site
 
 site :: Drafts -> Rules ()
@@ -1062,12 +1080,8 @@ feedCtx = bodyField "content" `mappend` postCtx
 -- Channels
 --
 -- A post is technical or personal, and says which with `channel:`. Each
--- channel has a newsletter of its own, so that a reader subscribes to the
--- kind of post that they came for. The page of a post invites its reader to
--- the newsletter of its channel.
-
-data Channel = Technical | Personal
-    deriving (Eq, Enum, Bounded)
+-- channel has a newsletter of its own (the Newsletter module). The page of a
+-- post invites its reader to the newsletter of its channel.
 
 parseChannel :: String -> Either String Channel
 parseChannel value = case value of
@@ -1081,29 +1095,9 @@ channelOf post = do
     either (\problem -> fail (show post ++ ": " ++ problem)) return
         (maybe (Left "it has no `channel:`. Set it to technical or personal.") parseChannel stated)
 
--- The name of a channel, as an address and a sentence in English have it.
-channelName :: Channel -> String
-channelName Technical = "technical"
-channelName Personal  = "personal"
-
 otherChannel :: Channel -> Channel
 otherChannel Technical = Personal
 otherChannel Personal  = Technical
-
--- The name of the newsletter of a channel at Buttondown, which sends it.
-newsletter :: Channel -> String
-newsletter Technical = "miguel-vila"
-newsletter Personal  = "miguel-vila-personal"
-
--- The page where a reader subscribes to the newsletter of a channel.
-subscribePage :: Channel -> String
-subscribePage channel = "https://buttondown.com/" ++ newsletter channel
-
--- Where a form on a page of this site sends the address of a new subscriber.
--- A plain form is enough for it, so a page loads nothing of Buttondown.
-subscribeAction :: Channel -> String
-subscribeAction channel =
-    "https://buttondown.com/api/emails/embed-subscribe/" ++ newsletter channel
 
 -- The language that a post is written in, from its `lang:`.
 data Language = English | Spanish

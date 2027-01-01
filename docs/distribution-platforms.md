@@ -31,6 +31,14 @@ says something different, this section is the one that holds.
    its channel**, and says which of the two newsletters it is. A whole copy ends
    with the same invitation as a link, because a form does not work in an email.
 
+8. **The publish of the site delivers the posts to the newsletters**, by the
+   API of Buttondown. The RSS-to-email add-on would do it without code, but it
+   is paid for each newsletter. The rules are in `Newsletter.hs`. In short:
+   subscribers get the email of a new post one hour after the publish, so that a
+   correction in that hour gets into it. An old post goes into the archive of
+   the newsletter under its own date, and no email is sent for it. An email
+   that was sent does not change.
+
 Not decided yet:
 
 - **Which platforms, other than email.** The recommendation below gives the
@@ -39,8 +47,6 @@ Not decided yet:
   the site can take the place of the site in search results. The test of the
   Substack section below answers it.
 - **Which personal posts are distributed.** None is now.
-- **How a post gets from the feed of its channel to Buttondown**: by hand, by
-  API from the publish script, or with the RSS-to-email add-on.
 
 ## Limits of this investigation
 

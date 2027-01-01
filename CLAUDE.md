@@ -16,6 +16,7 @@ DRAFTS=1 stack exec site watch   # the same, with the drafts
 stack exec site rebuild     # clean + build (use when caching gets stale)
 stack exec site clean       # remove _cache/ and _site/
 stack exec site previews    # collect the cards of the links, see "Link previews"
+stack exec site newsletters --dry-run   # what a publish would send, see "Newsletters"
 ```
 
 ## CSS is hand-written
@@ -165,6 +166,25 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
   again the pages that gave no card.
 - `[text](url){.no-preview}` gives a link no card.
 - The pictures of the cards are published for the drafts too.
+
+## Newsletters
+
+- Each channel has a newsletter at Buttondown. After it publishes the site, the
+  workflow runs `stack exec site newsletters`, which brings each newsletter up
+  to date with the feed of its channel in `_site/`. `Newsletter.hs` has the
+  rules and all that the site knows of Buttondown.
+- A post that is new gets an email that is sent one hour later. Until then a
+  publish updates the email with the post, and withdraws it when the post has
+  no `distribute:` any more. An older post goes into the archive of the
+  newsletter under its date, without an email to the subscribers.
+- To stop an email that waits and keep the post distributed, set the email back
+  to a draft at Buttondown: a draft is left alone.
+- `--dry-run` says what a run would change and changes nothing. It reads the
+  newsletters, so it needs the keys.
+- The keys are `TECHNICAL_BUTTONDOWN_API_KEY` and `PERSONAL_BUTTONDOWN_API_KEY`:
+  secrets of the repository for the workflow, variables of the environment on
+  this machine. A key in the variable of the other channel stops the run.
+- Tests: `stack test`.
 
 ## Draft review (changes of a source, on its page)
 

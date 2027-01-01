@@ -7,6 +7,10 @@ on:
     branches:
       - hakyll
 
+# One run at a time: two runs at once would each make the email of a new post.
+concurrency:
+  group: build-and-publish
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -89,3 +93,11 @@ jobs:
           git push origin HEAD:master
         env:
           GITHUB_TOKEN: ${{ github.token }}
+
+      # After the publish: an email links to the page of its post.
+      - name: deliver the posts to the newsletters
+        run: |
+          stack --no-terminal exec site newsletters
+        env:
+          TECHNICAL_BUTTONDOWN_API_KEY: ${{ secrets.TECHNICAL_BUTTONDOWN_API_KEY }}
+          PERSONAL_BUTTONDOWN_API_KEY: ${{ secrets.PERSONAL_BUTTONDOWN_API_KEY }}
