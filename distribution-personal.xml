@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:content="http://purl.org/rss/1.0/modules/content/">
+    <channel>
+        <title>Miguel Vilá</title>
+        <link>https://invariante.co</link>
+        <description><![CDATA[The personal posts of Miguel Vilá's blog that other platforms carry]]></description>
+        <atom:link href="https://invariante.co//distribution-personal.xml" rel="self"
+                   type="application/rss+xml" />
+        <lastBuildDate>Unknown</lastBuildDate>
+        
+    </channel>
+</rss>

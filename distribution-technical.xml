@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:content="http://purl.org/rss/1.0/modules/content/">
+    <channel>
+        <title>Miguel Vilá</title>
+        <link>https://invariante.co</link>
+        <description><![CDATA[The technical posts of Miguel Vilá's blog that other platforms carry]]></description>
+        <atom:link href="https://invariante.co//distribution-technical.xml" rel="self"
+                   type="application/rss+xml" />
+        <lastBuildDate>Sat, 19 Dec 2026 00:00:00 UT</lastBuildDate>
+        <item>
+    <title>From thought to screen in a few keystrokes with Hammerspoon</title>
+    <link>https://invariante.co/posts/2026-12-19-hammerspoon.html</link>
+    <description><![CDATA[How I replaced a lot of typing and scrolling with Hammerspoon menus]]></description>
+    <content:encoded><![CDATA[<div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:0 0 1.5em">Read this article on my site: <a href="https://invariante.co/posts/2026-12-19-hammerspoon.html">https://invariante.co/posts/2026-12-19-hammerspoon.html</a>.</div><p>Opening the DynamoDB console of one of our production AWS accounts used to take
+me about 31 seconds: a launcher, a bookmark, and a long list of accounts to
+scroll through. Now, using Hammerspoon, it takes about 9 seconds. Here are both
+ways, started at the same moment:</p>
+<div class="race">
+<p><img src="https://invariante.co/images/prod-post-imgs/aws-dynamodb-prod-playbackwl-manual.gif" class="article-photo" data-label="By hand" data-finish="30.7" alt="Opening the DynamoDB console by hand: a launcher, a bookmark, a long list of AWS accounts to scroll through, and a search">
+<img src="https://invariante.co/images/prod-post-imgs/aws-dynamodb-prod-playbackwl-fast.gif" class="article-photo" data-label="With Hammerspoon" data-finish="9.4" alt="Opening the same DynamoDB console with a few keystrokes in a sequence of Hammerspoon menus"></p>
+</div>
+<div style="background:#f4fff4;color:#1a1a1a;border-left:4px solid #383;margin:0 0 1.5em;padding:1em 1em 0.5em" class="note">
+<p class="aside-header">
+<strong>Side note</strong> 
+</p>
+<div class="note-content">
+<p>What are the grey boxes above? Just censoring sensitive stuff.</p>
+</div>
+</div>
+<p>Both recordings end on the same page, but the result is more immediate using
+Hammerspoon. This might look like a case of over-optimization, and surely it
+won’t get me the next promotion. But this has made my day-to-day work more
+seamless.</p>
+<h2 id="enter-hammerspoon">Enter Hammerspoon</h2>
+<p>I do this with <a href="https://www.hammerspoon.org/">Hammerspoon</a>, an automation tool
+for macOS that uses Lua as its scripting language. A small Brave extension helps,
+but it is not the subject of this post.</p>
+<p>I started to use it because I wanted to speed up recurring tasks like the one
+above, tasks that I do every day. For example:</p>
+<ul>
+<li>Logging in to a certain AWS account, for a particular environment.</li>
+<li>Looking at my team’s open PRs and opening one of them.</li>
+<li>Switching to an agent I was working with.</li>
+<li>Opening our Jira board, or my Google Calendar, or a lot of other URLs I consult every day.</li>
+<li>Opening one of my repos in VS Code.</li>
+<li>Opening/focusing on my terminal.</li>
+<li>Opening WhatsApp to message a particular person, or focusing Slack on a
+certain channel or person.</li>
+</ul>
+<p>There are ways to do some of these: <strong><code>cmd + tab</code></strong>, browser bookmarks, and
+others. But I want to avoid so many keystrokes and typing the same search terms
+repeatedly.</p>
+<p>I’ve been paying attention to the tasks I keep doing that cost me typing and
+intermediate context switches. I don’t want to <strong><code>cmd + tab</code></strong> to the browser,
+then focus on the address bar, and type a little bit until the URL I want is
+suggested. Instead, I want the right URL opened in a few keystrokes, and
+if it is already open, I want to <strong>focus</strong> on that tab instead of opening a new
+one. Essentially, I want to minimize the steps between thinking that I need to
+look at something and getting to it.</p>
+<h2 id="some-basics">Some basics</h2>
+<p>I started to grow my Hammerspoon setup with the help of Claude (and sometimes
+Codex, not that it really matters for something as simple as this). For the most
+part, I ask Claude/Codex for what I want, I test it, and that’s it.</p>
+<p>I use the chord <strong><code>ctrl + alt + cmd</code></strong>, which I call <strong><code>meh</code></strong>, so that is how I
+write it from here on. This chord is the entry point for most of my shortcuts.</p>
+<h2 id="the-right-aws-console-without-scrolling">The right AWS console, without scrolling</h2>
+<p>One of the first things I did was create a central menu for my job. I tap
+<strong><code>meh + x</code></strong> and that opens the following menu:</p>
+<p><img src="https://invariante.co/images/prod-post-imgs/company-shortcut-menu.png" class="article-photo" alt="A Hammerspoon menu"></p>
+<p>This menu stays open for 2 seconds, and the next letter I tap decides what happens
+next (e.g. <strong><code>g</code></strong> opens the GitHub Enterprise menu).</p>
+<p>At work, our AWS setup has separate accounts per environment and workload. So if I want to open, say, DynamoDB, for a particular workload and a
+particular environment, I first need to go to our login page, which looks like this:</p>
+<p><img src="https://invariante.co/images/prod-post-imgs/aws-ui-console.png" class="article-photo" alt="An AWS login console for multiple accounts"></p>
+<p>Each section is a different AWS account for one workload and environment. For
+each account, you select a regular role or an elevated one. The details don’t
+matter much. What matters is that you must find the right entry on this page
+each time.</p>
+<p>The number of workloads is large, so finding the right entry and then the AWS
+service I want takes time. I created a sequence of Hammerspoon menus that does this, and a
+Brave extension that clicks the right entry on the login page. The <code>[a]ws</code>
+option (<strong><code>meh + x</code></strong>, then <strong><code>a</code></strong>) opens a sequence of selections that takes me from “I need to check
+something on DynamoDB on prod with the regular role” to the DynamoDB console in
+just a few seconds. That is the Hammerspoon recording at the top of this post. Here
+is a slower take that shows each option:</p>
+<p><img src="https://invariante.co/images/prod-post-imgs/aws-dynamodb-playbackwl-prod.gif" class="article-photo" alt="A sequence of Hammerspoon menus that opens DynamoDB in an AWS account"></p>
+<p>(<code>playback</code> and <code>playbackwl</code> are the workloads I currently work on, so the
+menu I created is already a filtered-down list.)</p>
+<h2 id="my-teams-prs-in-a-few-keystrokes">My team’s PRs, in a few keystrokes</h2>
+<p>As part of my work, I also check several things on our GitHub Enterprise, mostly
+PRs. To find one, I used to open the browser, go to the repo, with a bookmark if I
+had one, and then click on its pull requests. Now <strong><code>meh + x</code></strong>, then <strong><code>g</code></strong>,
+opens the following menu:</p>
+<p><img src="https://invariante.co/images/prod-post-imgs/gh-selector.png" class="article-photo" alt="A Hammerspoon menu for GitHub Enterprise"></p>
+<p>The most interesting entries here are the ones for PRs. Hammerspoon calls the
+GitHub CLI, so I can search for PRs and sort them in particular orders.
+For example, my team’s open PRs:</p>
+<p><img src="https://invariante.co/images/prod-post-imgs/ghe-team-pull-requests.gif" class="article-photo" alt="A Hammerspoon menu for my team's open PRs"></p>
+<p>They are sorted by whether I am an assigned reviewer, whether I have commented,
+age, etc.</p>
+<p>And when I select one of them, the browser opens it, or focuses its tab if it
+is already open.</p>
+<h2 id="jumping-to-one-of-my-agents">Jumping to one of my agents</h2>
+<p>It wouldn’t be a serious blog post in 2026 if I didn’t talk about AI.
+I’m using <a href="https://herdr.dev">Herdr</a>, an agent multiplexer for the terminal, to
+organize my agent sessions. To get to one of them, I used to <strong><code>cmd + tab</code></strong> to
+Herdr, press <strong><code>cmd + p</code></strong>, and pick the agent from there. So I reserved
+<strong><code>meh + [</code></strong> to open a menu that lists the active agents in Herdr, and displays
+info such as the harness and whether each one is waiting for my input, working,
+idle, or has unread output. I select one of them and Herdr opens, focused on
+that agent:</p>
+<p><img src="https://invariante.co/images/prod-post-imgs/herdr-agent-chooser.gif" class="article-photo" alt="A Hammerspoon menu for Herdr"></p>
+<h2 id="simpler-shortcuts">Simpler shortcuts</h2>
+<p>The remaining examples are smaller, but I use them every day.</p>
+<h3 id="opening-or-focusing-urls-in-one-go">Opening or focusing URLs in one go</h3>
+<p>One of the easy tasks to speed up with Hammerspoon is opening/focusing on apps.
+I already have shortcuts that open a terminal and other apps, and Hammerspoon
+focuses an app if it is already open. But I wanted the same for browser tabs:
+focus on the tab if the URL is already open in the browser, otherwise open it in
+a new tab.</p>
+<p>For example, I set up <strong><code>meh + k</code></strong> to open my Google Calendar:</p>
+<p><img src="https://invariante.co/images/prod-post-imgs/calendar-new-tab.gif" class="article-photo" alt="A shortcut that opens Google Calendar in a new browser tab"></p>
+<p>Firefox didn’t support inspecting its tabs to find one that is already open, so I ended
+up switching to Brave, and with the help of <code>osascript</code> I was able to get this
+behavior.</p>
+<p>Most of my shortcuts and menus that open a URL work this way, including the PR
+menu above.</p>
+<h3 id="opening-a-repo-in-vs-code">Opening a repo in VS Code</h3>
+<p>The usual ways to open a repo in VS Code start with finding its folder: in a
+terminal, in Finder, or in the list of recent folders. I reserved <strong><code>meh + c</code></strong>
+for this. It opens a menu of my repos, ranked by how many commits I made in
+each one recently. Each row shows the path, the number of commits in the last
+90 days, and the current branch. I type part of a name, press enter, and VS Code opens that
+folder:</p>
+<p><img src="https://invariante.co/images/prod-post-imgs/meh-c-vscode-repo.gif" class="article-photo" alt="A Hammerspoon menu that opens a repo in VS Code"></p>
+<p>If the repo has git worktrees, a second menu asks which one to open.</p>
+<h3 id="chatting-in-a-few-keystrokes">Chatting in a few keystrokes</h3>
+<p>To write to someone on Slack, I used to focus on Slack, press <strong><code>cmd + k</code></strong>, and
+type the name of the channel or person. Now I use <strong><code>meh + s</code></strong> from anywhere.
+It opens a menu with the channels and people I message most:</p>
+<p><img src="https://invariante.co/images/prod-post-imgs/meh-s-slack-channel.gif" class="article-photo" alt="A Hammerspoon menu for Slack"></p>
+<p>Selecting one focuses Slack on that channel or person.</p>
+<p>Similarly, I reserved <strong><code>meh + ;</code></strong> for WhatsApp:</p>
+<p><img src="https://invariante.co/images/prod-post-imgs/whatsapp-ma.gif" class="article-photo" alt="A Hammerspoon menu for WhatsApp"></p>
+<h2 id="conclusions">Conclusions</h2>
+<p>The whole point of this was to remove the intermediate steps that add friction
+when I want to switch context quickly. I’ve been using this setup for more than
+two months, refining and extending it. It connects my intentions to actions more
+directly and quickly than <strong><code>cmd + tab</code></strong> and the pointer do. If you want to set
+up something similar, it’s very easy with the help of Claude or your favorite
+assistant.</p>
+<hr>
+<p><strong>How AI was used in this post</strong></p>
+<p>This post used AI to improve its grammar and readability. I used some custom
+   skills to record some of the GIFs and then censor them.</p><div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:1.5em 0 0"><strong>Get my technical posts by email</strong><br>This is the newsletter of my technical posts, like this one. <a href="https://buttondown.com/miguel-vila">Subscribe</a>.</div>]]></content:encoded>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 UT</pubDate>
+    <guid>https://invariante.co/posts/2026-12-19-hammerspoon.html</guid>
+    <dc:creator>Miguel Vilá</dc:creator>
+</item>
+<item>
+    <title>Stopping when Robert Shiller tells you to</title>
+    <link>https://invariante.co/posts/2022-11-08-shiller.html</link>
+    <description><![CDATA[Should you stop investing if markets are expensive? A naive and simple approach]]></description>
+    <content:encoded><![CDATA[<p>Should you stop investing if markets are expensive? A naive and simple approach</p><p>This post is better seen at <a href="https://invariante.co/posts/2022-11-08-shiller.html">https://invariante.co/posts/2022-11-08-shiller.html</a>.</p>]]></content:encoded>
+    <pubDate>Tue, 08 Nov 2022 00:00:00 UT</pubDate>
+    <guid>https://invariante.co/posts/2022-11-08-shiller.html</guid>
+    <dc:creator>Miguel Vilá</dc:creator>
+</item>
+<item>
+    <title>The unreasonable effectiveness of functional streams</title>
+    <link>https://invariante.co/posts/2021-03-06-functional-streams.html</link>
+    <description><![CDATA[On the unreasonable effectiveness of functional streams]]></description>
+    <content:encoded><![CDATA[<div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:0 0 1.5em">Read this article on my site: <a href="https://invariante.co/posts/2021-03-06-functional-streams.html">https://invariante.co/posts/2021-03-06-functional-streams.html</a>.</div><p>Recently we had an interesting problem to solve which involved some “file” processing.</p>
+<p>We will be processing a large file stored in <a href="https://aws.amazon.com/s3/">S3</a>.
+We estimate it’s going to be very large, so just downloading it and reading it line by
+line won’t be feasible. Instead, we thought we could use
+<a href="https://zio.dev/docs/datatypes/datatypes_stream"><code>ZStream</code></a>s to read it fully and process
+it line by line. All of this without instantiating in memory the full file at any point.</p>
+<p>First thing to note is that AWS allows you to read segments of a file by using the
+<a href="https://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.35"><code>Range</code></a> HTTP header. You
+can specify the range of bytes from the object you want to read. For example <code>"Range: bytes=100-299"</code>
+means “give me the bytes starting, inclusive, the 100th byte, up to, inclusive, the 299th”.</p>
+<p>As it turns out, doing this with functional streams is really easy.</p>
+<p>First thing to figure out is how to split the file. Let’s say the file is 11 bytes long.
+Yeah, not so long, just so we can imagine how we would do it. And, let’s say we are going
+to fetch 3 bytes at a time. Then the ranges should be:</p>
+<ul>
+<li><code>0-2</code></li>
+<li><code>3-5</code></li>
+<li><code>6-8</code></li>
+<li><code>9-10</code></li>
+</ul>
+<p>We can write this function like this:</p>
+<div class="sourceCode" id="cb1"><pre style="background:#efefef;color:#1a1a1a;border:1px solid #000;padding:1em;white-space:pre-wrap;overflow-wrap:anywhere" class="sourceCode scala"><code style="background:transparent;color:inherit" class="sourceCode scala"><span id="cb1-1"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-1" aria-hidden="true" tabindex="-1"></a><span style="color:#007020;font-weight:bold" class="kw">def</span> <span style="color:#06287e" class="fu">splitInSegments</span><span class="op">(</span></span>
+<span id="cb1-2"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-2" aria-hidden="true" tabindex="-1"></a>    chunkSize<span class="op">:</span> <span class="ex">Long</span><span class="op">,</span></span>
+<span id="cb1-3"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-3" aria-hidden="true" tabindex="-1"></a>    totalLength<span class="op">:</span> <span class="ex">Long</span></span>
+<span id="cb1-4"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="op">):</span> UStream<span class="op">[(</span><span class="ex">Long</span><span class="op">,</span> <span class="ex">Long</span><span class="op">)]</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb1-5"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span style="color:#06287e" class="fu">require</span><span class="op">(</span>chunkSize <span class="op">&lt;=</span> totalLength<span class="op">)</span></span>
+<span id="cb1-6"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span style="color:#06287e" class="fu">require</span><span class="op">(</span>totalLength <span class="op">&gt;</span> <span style="color:#40a070" class="dv">0</span><span class="op">)</span></span>
+<span id="cb1-7"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-7" aria-hidden="true" tabindex="-1"></a>  ZStream</span>
+<span id="cb1-8"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span style="color:#06287e" class="fu">iterate</span><span class="op">((</span><span style="color:#40a070" class="dv">0</span><span class="op">,</span> chunkSize <span class="op">-</span> <span style="color:#40a070" class="dv">1</span><span class="op">):</span> <span class="op">(</span><span class="ex">Long</span><span class="op">,</span> <span class="ex">Long</span><span class="op">))</span> <span class="op">{</span> <span class="cf">case</span> <span class="op">(</span>_<span class="op">,</span> previousEnd<span class="op">)</span> <span class="op">=&gt;</span></span>
+<span id="cb1-9"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-9" aria-hidden="true" tabindex="-1"></a>      <span style="color:#007020;font-weight:bold" class="kw">val</span> newEnd <span class="op">=</span></span>
+<span id="cb1-10"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>previousEnd <span class="op">+</span> chunkSize <span class="op">&gt;</span> totalLength <span class="op">-</span> <span style="color:#40a070" class="dv">1</span><span class="op">)</span> totalLength <span class="op">-</span> <span style="color:#40a070" class="dv">1</span></span>
+<span id="cb1-11"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> previousEnd <span class="op">+</span> chunkSize</span>
+<span id="cb1-12"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-12" aria-hidden="true" tabindex="-1"></a>      <span class="op">(</span>previousEnd <span class="op">+</span> <span style="color:#40a070" class="dv">1</span><span class="op">)</span> <span class="op">-&gt;</span> newEnd</span>
+<span id="cb1-13"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-14"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span>takeUntil <span class="op">{</span> <span class="cf">case</span> <span class="op">(</span>_<span class="op">,</span> end<span class="op">)</span> <span class="op">=&gt;</span></span>
+<span id="cb1-15"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-15" aria-hidden="true" tabindex="-1"></a>      end <span class="op">==</span> totalLength <span class="op">-</span> <span style="color:#40a070" class="dv">1</span></span>
+<span id="cb1-16"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-17"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>So far, so good. Let’s start building the whole file. We’ll have some function that allows us to query S3:</p>
+<div class="sourceCode" id="cb2"><pre style="background:#efefef;color:#1a1a1a;border:1px solid #000;padding:1em;white-space:pre-wrap;overflow-wrap:anywhere" class="sourceCode scala"><code style="background:transparent;color:inherit" class="sourceCode scala"><span id="cb2-1"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb2-1" aria-hidden="true" tabindex="-1"></a><span style="color:#007020;font-weight:bold" class="kw">def</span> <span style="color:#06287e" class="fu">getObject</span><span class="op">(</span>request<span class="op">:</span> GetObjectRequest<span class="op">):</span> ZIO<span class="op">[</span>S3Async<span class="op">,</span> <span class="ex">Exception</span><span class="op">,</span> <span class="ex">Array</span><span class="op">[</span><span class="ex">Byte</span><span class="op">]]</span> <span class="op">=</span> <span class="op">???</span></span></code></pre></div>
+<p>It uses AWS’s SDK <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html"><code>GetObject</code></a> operation.
+“Objects” are just what S3 calls files and this function is just calling that API given some request parameters.</p>
+<p>Let’s build a partial stream out of it:</p>
+<div class="sourceCode" id="cb3"><pre style="background:#efefef;color:#1a1a1a;border:1px solid #000;padding:1em;white-space:pre-wrap;overflow-wrap:anywhere" class="sourceCode scala"><code style="background:transparent;color:inherit" class="sourceCode scala"><span id="cb3-1"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-1" aria-hidden="true" tabindex="-1"></a><span style="color:#007020;font-weight:bold" class="kw">def</span> <span style="color:#06287e" class="fu">getBytesSegment</span><span class="op">(</span>bucket<span class="op">:</span> <span class="ex">String</span><span class="op">,</span> key<span class="op">:</span> <span class="ex">String</span><span class="op">)(</span></span>
+<span id="cb3-2"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-2" aria-hidden="true" tabindex="-1"></a>    start<span class="op">:</span> <span class="ex">Long</span><span class="op">,</span></span>
+<span id="cb3-3"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-3" aria-hidden="true" tabindex="-1"></a>    end<span class="op">:</span> <span class="ex">Long</span></span>
+<span id="cb3-4"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="op">):</span> ZStream<span class="op">[</span>S3Async<span class="op">,</span> <span class="ex">Exception</span><span class="op">,</span> <span class="ex">Byte</span><span class="op">]</span> <span class="op">=</span></span>
+<span id="cb3-5"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-5" aria-hidden="true" tabindex="-1"></a>  ZStream</span>
+<span id="cb3-6"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span>fromEffect <span class="op">{</span></span>
+<span id="cb3-7"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-7" aria-hidden="true" tabindex="-1"></a>      <span style="color:#06287e" class="fu">getObject</span><span class="op">(</span></span>
+<span id="cb3-8"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-8" aria-hidden="true" tabindex="-1"></a>        GetObjectRequest</span>
+<span id="cb3-9"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-9" aria-hidden="true" tabindex="-1"></a>          <span class="op">.</span><span style="color:#06287e" class="fu">builder</span><span class="op">()</span></span>
+<span id="cb3-10"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-10" aria-hidden="true" tabindex="-1"></a>          <span class="op">.</span><span style="color:#06287e" class="fu">bucket</span><span class="op">(</span>bucket<span class="op">)</span></span>
+<span id="cb3-11"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-11" aria-hidden="true" tabindex="-1"></a>          <span class="op">.</span><span style="color:#06287e" class="fu">key</span><span class="op">(</span>key<span class="op">)</span></span>
+<span id="cb3-12"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-12" aria-hidden="true" tabindex="-1"></a>          <span class="op">.</span><span style="color:#06287e" class="fu">range</span><span class="op">(</span><span class="ss">s&quot;</span><span style="color:#4070a0" class="st">bytes=</span><span class="ss">$start</span><span style="color:#4070a0" class="st">-</span><span class="ss">$end&quot;</span><span class="op">)</span></span>
+<span id="cb3-13"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-13" aria-hidden="true" tabindex="-1"></a>          <span class="op">.</span><span style="color:#06287e" class="fu">build</span><span class="op">()</span></span>
+<span id="cb3-14"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-14" aria-hidden="true" tabindex="-1"></a>      <span class="op">)</span></span>
+<span id="cb3-15"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-16"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span style="color:#06287e" class="fu">map</span><span class="op">(</span>_<span class="op">.</span>toIterable<span class="op">)</span></span>
+<span id="cb3-17"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span>flattenIterables</span></code></pre></div>
+<p>In this function we receive the “folder” (bucket in S3) and the “filename” (key in S3),
+and the range of bytes we want to retrieve. This is just wrapping the API call into
+a ZStream, nothing groundbreaking here.</p>
+<p>Now, we also need to know the total length of the object. We can use the
+<a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html"><code>HeadObject</code></a>
+operation for this. Like <code>getObject</code> this is just a function from AWS’s SDK:</p>
+<div class="sourceCode" id="cb4"><pre style="background:#efefef;color:#1a1a1a;border:1px solid #000;padding:1em;white-space:pre-wrap;overflow-wrap:anywhere" class="sourceCode scala"><code style="background:transparent;color:inherit" class="sourceCode scala"><span id="cb4-1"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb4-1" aria-hidden="true" tabindex="-1"></a><span style="color:#007020;font-weight:bold" class="kw">def</span> <span style="color:#06287e" class="fu">headObject</span><span class="op">(</span>bucket<span class="op">:</span> <span class="ex">String</span><span class="op">,</span> key<span class="op">:</span> <span class="ex">String</span><span class="op">):</span> ZIO<span class="op">[</span>S3Async<span class="op">,</span> <span class="ex">Exception</span><span class="op">,</span> HeadObjectResponse<span class="op">]</span> <span class="op">=</span> <span class="op">???</span></span></code></pre></div>
+<p>Now, we can start joining together some stuff.</p>
+<div class="sourceCode" id="cb5"><pre style="background:#efefef;color:#1a1a1a;border:1px solid #000;padding:1em;white-space:pre-wrap;overflow-wrap:anywhere" class="sourceCode scala"><code style="background:transparent;color:inherit" class="sourceCode scala"><span id="cb5-1"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb5-1" aria-hidden="true" tabindex="-1"></a><span style="color:#007020;font-weight:bold" class="kw">def</span> <span style="color:#06287e" class="fu">bytesStream</span><span class="op">(</span></span>
+<span id="cb5-2"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb5-2" aria-hidden="true" tabindex="-1"></a>    bucket<span class="op">:</span> <span class="ex">String</span><span class="op">,</span></span>
+<span id="cb5-3"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb5-3" aria-hidden="true" tabindex="-1"></a>    key<span class="op">:</span> <span class="ex">String</span></span>
+<span id="cb5-4"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="op">):</span> ZStream<span class="op">[</span>S3Async<span class="op">,</span> <span class="ex">Exception</span><span class="op">,</span> <span class="ex">Byte</span><span class="op">]</span> <span class="op">=</span></span>
+<span id="cb5-5"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb5-5" aria-hidden="true" tabindex="-1"></a>  ZStream</span>
+<span id="cb5-6"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span style="color:#06287e" class="fu">fromEffect</span><span class="op">(</span><span style="color:#06287e" class="fu">headObject</span><span class="op">(</span>bucket<span class="op">,</span> key<span class="op">))</span></span>
+<span id="cb5-7"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span>flatMap <span class="op">{</span> metadata <span class="op">=&gt;</span></span>
+<span id="cb5-8"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb5-8" aria-hidden="true" tabindex="-1"></a>      <span style="color:#06287e" class="fu">splitInSegments</span><span class="op">(</span></span>
+<span id="cb5-9"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb5-9" aria-hidden="true" tabindex="-1"></a>        chunkSize <span class="op">=</span> fetchSize<span class="op">,</span></span>
+<span id="cb5-10"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb5-10" aria-hidden="true" tabindex="-1"></a>        totalLength <span class="op">=</span> metadata<span class="op">.</span><span style="color:#06287e" class="fu">contentLength</span><span class="op">()</span></span>
+<span id="cb5-11"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb5-11" aria-hidden="true" tabindex="-1"></a>      <span class="op">).</span><span style="color:#06287e" class="fu">flatMapPar</span><span class="op">(</span>concurrentFactor<span class="op">)</span> <span class="op">{</span> <span class="cf">case</span> <span class="op">(</span>start<span class="op">,</span> end<span class="op">)</span> <span class="op">=&gt;</span></span>
+<span id="cb5-12"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb5-12" aria-hidden="true" tabindex="-1"></a>        <span style="color:#06287e" class="fu">getBytesSegment</span><span class="op">(</span>bucket<span class="op">,</span> key<span class="op">)(</span>start<span class="op">,</span> end<span class="op">)</span></span>
+<span id="cb5-13"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb5-13" aria-hidden="true" tabindex="-1"></a>      <span class="op">}</span></span>
+<span id="cb5-14"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span></code></pre></div>
+<p>We are doing the requests in parallel, given some <code>concurrentFactor</code> and each
+request retrieves some fixed number of bytes given by <code>fetchSize</code>.</p>
+<p>A cool thing is that even though the requests go in parallel the order of the segments
+in the stream will be preserved.</p>
+<p>But we don’t want to process this file byte by byte, instead we want to each element
+of the stream to be one line of the file. Finally:</p>
+<div class="sourceCode" id="cb6"><pre style="background:#efefef;color:#1a1a1a;border:1px solid #000;padding:1em;white-space:pre-wrap;overflow-wrap:anywhere" class="sourceCode scala"><code style="background:transparent;color:inherit" class="sourceCode scala"><span id="cb6-1"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb6-1" aria-hidden="true" tabindex="-1"></a><span style="color:#007020;font-weight:bold" class="kw">def</span> <span style="color:#06287e" class="fu">linesStream</span><span class="op">(</span></span>
+<span id="cb6-2"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb6-2" aria-hidden="true" tabindex="-1"></a>    bucket<span class="op">:</span> <span class="ex">String</span><span class="op">,</span></span>
+<span id="cb6-3"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb6-3" aria-hidden="true" tabindex="-1"></a>    key<span class="op">:</span> <span class="ex">String</span></span>
+<span id="cb6-4"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="op">):</span> ZStream<span class="op">[</span>S3Async<span class="op">,</span> <span class="ex">Exception</span><span class="op">,</span> <span class="ex">String</span><span class="op">]</span> <span class="op">=</span></span>
+<span id="cb6-5"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span style="color:#06287e" class="fu">bytesStream</span><span class="op">(</span>bucket<span class="op">,</span> key<span class="op">)</span></span>
+<span id="cb6-6"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span style="color:#06287e" class="fu">transduce</span><span class="op">(</span>ZTransducer<span class="op">.</span>utf8Decode <span class="op">&gt;&gt;&gt;</span> ZTransducer<span class="op">.</span>splitLines<span class="op">)</span></span></code></pre></div>
+<p>The first transducer decodes batches of bytes into <code>String</code>s and the second one takes
+batches of <code>String</code>s and separates them into lines.</p>
+<p>And that’s it. The <code>linesStream</code> function returns a stream that can be processed with
+each element being a line from the original file.</p>
+<div style="background:#f4fff4;color:#1a1a1a;border-left:4px solid #383;margin:0 0 1.5em;padding:1em 1em 0.5em" class="note">
+<p class="aside-header">
+<strong>Aside</strong> 
+</p>
+<div class="note-content">
+<p>Transducers is a topic I don’t understand completely and don’t think I have found
+comprehensive docs about it. Conceptually, they are supposed to be equivalent to
+a function <code>ZStream[I] =&gt; ZStream[O]</code>. To be more specific, they act on chunks of
+the input stream, producing chunks for the output stream. That’s the little I can
+get from reading <a href="https://github.com/zio/zio/blob/42f754e459a41013c61902dd2c75926dd87265d7/streams/shared/src/main/scala/zio/stream/ZTransducer.scala#L14">the signature at it’s definition</a>:</p>
+<div class="sourceCode" id="cb7"><pre style="background:#efefef;color:#1a1a1a;border:1px solid #000;padding:1em;white-space:pre-wrap;overflow-wrap:anywhere" class="sourceCode scala"><code style="background:transparent;color:inherit" class="sourceCode scala"><span id="cb7-1"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb7-1" aria-hidden="true" tabindex="-1"></a><span style="color:#60a0b0;font-style:italic" class="co">// Contract notes for transducers:</span></span>
+<span id="cb7-2"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb7-2" aria-hidden="true" tabindex="-1"></a><span style="color:#60a0b0;font-style:italic" class="co">// - When a None is received, the transducer must flush all of its internal state</span></span>
+<span id="cb7-3"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb7-3" aria-hidden="true" tabindex="-1"></a><span style="color:#60a0b0;font-style:italic" class="co">//   and remain empty until subsequent Some(Chunk) values.</span></span>
+<span id="cb7-4"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb7-4" aria-hidden="true" tabindex="-1"></a><span style="color:#60a0b0;font-style:italic" class="co">//</span></span>
+<span id="cb7-5"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb7-5" aria-hidden="true" tabindex="-1"></a><span style="color:#60a0b0;font-style:italic" class="co">//   Stated differently, after a first push(None), all subsequent push(None) must</span></span>
+<span id="cb7-6"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb7-6" aria-hidden="true" tabindex="-1"></a><span style="color:#60a0b0;font-style:italic" class="co">//   result in Chunk.empty.</span></span>
+<span id="cb7-7"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb7-7" aria-hidden="true" tabindex="-1"></a><span style="color:#007020;font-weight:bold" class="kw">abstract</span> <span style="color:#007020;font-weight:bold" class="kw">class</span> ZTransducer<span class="op">[-</span>R<span class="op">,</span> <span class="op">+</span>E<span class="op">,</span> <span class="op">-</span>I<span class="op">,</span> <span class="op">+</span>O<span class="op">](</span></span>
+<span id="cb7-8"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span style="color:#007020;font-weight:bold" class="kw">val</span> push<span class="op">:</span> ZManaged<span class="op">[</span>R<span class="op">,</span> Nothing<span class="op">,</span> <span class="ex">Option</span><span class="op">[</span>Chunk<span class="op">[</span>I<span class="op">]]</span> <span class="op">=&gt;</span> ZIO<span class="op">[</span>R<span class="op">,</span> E<span class="op">,</span> Chunk<span class="op">[</span>O<span class="op">]]]</span></span>
+<span id="cb7-9"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="op">)</span></span></code></pre></div>
+<p>The signature is a bit complicated to read. You could ignore the <code>ZManaged</code> part which
+I think is used just to allow streams close over some resource. So essentially it’s
+“just” a function:</p>
+<div class="sourceCode" id="cb8"><pre style="background:#efefef;color:#1a1a1a;border:1px solid #000;padding:1em;white-space:pre-wrap;overflow-wrap:anywhere" class="sourceCode scala"><code style="background:transparent;color:inherit" class="sourceCode scala"><span id="cb8-1"><a href="https://invariante.co/posts/2021-03-06-functional-streams.html#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Option</span><span class="op">[</span>Chunk<span class="op">[</span>I<span class="op">]]</span> <span class="op">=&gt;</span> ZIO<span class="op">[</span>R<span class="op">,</span> E<span class="op">,</span> Chunk<span class="op">[</span>O<span class="op">]]</span></span></code></pre></div>
+<p>(<code>Chunk</code> is ZIO’s immutable Array data type).</p>
+<p>This function is telling us that a <code>ZTransducer</code> is implemented by a function that
+may or may not receive a <code>Chunk[I]</code> and that effectfully returns a <code>Chunk[O]</code>.
+Being called with a <code>None</code>, according to the comment, means that</p>
+<p><code>ZTransducer</code>s can be composed just like functions with <code>&gt;&gt;&gt;</code>.</p>
+</div>
+</div>
+<p>After this you can do whatever you want, treating the <code>ZStream[S3Async, Exception, String]</code>
+as a file reader.</p>
+<p>And that’s the cool thing about functional streams. They allow you to treat complex
+processes as values that you can pass to other functions. Imagine the effort involved
+in doing something like this with Java’s concurrency primitives. You could submit each
+fetch to a <code>Thread</code>/<code>ExecutorService</code> to do it in parallel and you would have to keep
+things in order on your own. Doing this not blocking further processing would be really hard.</p>
+<div style="background:#f4fff4;color:#1a1a1a;border-left:4px solid #383;margin:0 0 1.5em;padding:1em 1em 0.5em" class="note">
+<p class="aside-header">
+<strong>Aside</strong> 
+</p>
+<div class="note-content">
+<p><a href="https://fs2.io/#/getstarted/example?id=example">fs2</a> allows you to do very similar things.
+No surprise there given fs2 pre-dates ZIO.</p>
+</div>
+</div>
+<p>Maybe this is the killer feature of Functional Programming. Not so much anything about
+purity or parametricity. No need to talk about abstract stuff to see the value in this
+style of writing things. Just the easiness in which you can build complex logic flows
+without compromising efficiency or legibility.</p><div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:1.5em 0 0"><strong>Get my technical posts by email</strong><br>This is the newsletter of my technical posts, like this one. <a href="https://buttondown.com/miguel-vila">Subscribe</a>.</div>]]></content:encoded>
+    <pubDate>Sat, 06 Mar 2021 00:00:00 UT</pubDate>
+    <guid>https://invariante.co/posts/2021-03-06-functional-streams.html</guid>
+    <dc:creator>Miguel Vilá</dc:creator>
+</item>
+<item>
+    <title>Conway&#39;s Game Of Life in Elm</title>
+    <link>https://invariante.co/posts/2017-01-12-gol-in-elm.html</link>
+    <description><![CDATA[Conway's Game Of Life in Elm]]></description>
+    <content:encoded><![CDATA[<p>Conway&#39;s Game Of Life in Elm</p><p>This post is better seen at <a href="https://invariante.co/posts/2017-01-12-gol-in-elm.html">https://invariante.co/posts/2017-01-12-gol-in-elm.html</a>.</p>]]></content:encoded>
+    <pubDate>Thu, 12 Jan 2017 00:00:00 UT</pubDate>
+    <guid>https://invariante.co/posts/2017-01-12-gol-in-elm.html</guid>
+    <dc:creator>Miguel Vilá</dc:creator>
+</item>
+<item>
+    <title>Solving Dynamic Programming problems using Functional Programming (Redux)</title>
+    <link>https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html</link>
+    <description><![CDATA[How to implement Dynamic Programming algorithms using Functional Programming]]></description>
+    <content:encoded><![CDATA[<div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:0 0 1.5em">Read this article on my site: <a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html">https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html</a>.</div><h2 id="going-top-down">Going top-down</h2>
+<p>Going back to <a href="https://miguel-vila.github.io/posts/2017-01-02-dp-with-fp.html">solving Dynamic Programming (DP) problems by using Functional Programming</a> I found <a href="http://jelv.is/blog/Lazy-Dynamic-Programming/">this</a> article. In the article they describe a way to solve DP problems in a top-down fashion by using laziness. Scala doesn’t have the same lazy semantics as Haskell. If we are going to try to follow their same approach we are going to need a lazy array: an array whose elements are computed just when they are needed. Here’s a very simple implementation of that idea:</p>
+<div class="sourceCode" id="cb1"><pre style="background:#efefef;color:#1a1a1a;border:1px solid #000;padding:1em;white-space:pre-wrap;overflow-wrap:anywhere" class="sourceCode scala"><code style="background:transparent;color:inherit" class="sourceCode scala"><span id="cb1-1"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-1" aria-hidden="true" tabindex="-1"></a><span style="color:#007020;font-weight:bold" class="kw">class</span> LazyVector<span class="op">[</span>A<span class="op">](</span>thunks<span class="op">:</span> <span class="ex">Vector</span><span class="op">[()</span> <span class="op">=&gt;</span> A<span class="op">])</span> <span class="op">{</span></span>
+<span id="cb1-2"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-2" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-3"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span style="color:#007020;font-weight:bold" class="kw">private</span> <span style="color:#007020;font-weight:bold" class="kw">val</span> values<span class="op">:</span> <span class="ex">Array</span><span class="op">[</span><span class="ex">Option</span><span class="op">[</span>A<span class="op">]]</span> <span class="op">=</span> <span class="ex">Array</span><span class="op">.</span><span style="color:#06287e" class="fu">fill</span><span class="op">(</span>thunks<span class="op">.</span>length<span class="op">)(</span><span class="bu">None</span><span class="op">)</span></span>
+<span id="cb1-4"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-5"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span style="color:#007020;font-weight:bold" class="kw">def</span> <span style="color:#06287e" class="fu">apply</span><span class="op">(</span>i<span class="op">:</span> <span class="bu">Int</span><span class="op">):</span> A <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb1-6"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span><span class="op">(!</span><span style="color:#06287e" class="fu">values</span><span class="op">(</span>i<span class="op">).</span>isDefined<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-7"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-7" aria-hidden="true" tabindex="-1"></a>            <span style="color:#06287e" class="fu">values</span><span class="op">(</span>i<span class="op">)</span> <span class="op">=</span> <span class="bu">Some</span><span class="op">(</span> <span style="color:#06287e" class="fu">thunks</span><span class="op">(</span>i<span class="op">)()</span> <span class="op">)</span></span>
+<span id="cb1-8"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-8" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb1-9"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-9" aria-hidden="true" tabindex="-1"></a>        <span style="color:#06287e" class="fu">values</span><span class="op">(</span>i<span class="op">).</span>get</span>
+<span id="cb1-10"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-11"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-12"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span style="color:#007020;font-weight:bold" class="kw">def</span> last<span class="op">:</span> A <span class="op">=</span> <span style="color:#06287e" class="fu">apply</span><span class="op">(</span>values<span class="op">.</span>length <span class="op">-</span> <span style="color:#40a070" class="dv">1</span><span class="op">)</span></span>
+<span id="cb1-13"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-13" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-14"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-15"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-16" aria-hidden="true" tabindex="-1"></a><span style="color:#007020;font-weight:bold" class="kw">object</span> LazyVector <span class="op">{</span></span>
+<span id="cb1-17"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-17" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-18"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span style="color:#007020;font-weight:bold" class="kw">def</span> tabulate<span class="op">[</span>A<span class="op">](</span>n<span class="op">:</span> <span class="bu">Int</span><span class="op">)(</span>f<span class="op">:</span> <span class="bu">Int</span> <span class="op">=&gt;</span> A<span class="op">):</span> LazyVector<span class="op">[</span>A<span class="op">]</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb1-19"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-19" aria-hidden="true" tabindex="-1"></a>        <span style="color:#007020;font-weight:bold" class="kw">new</span> <span style="color:#06287e" class="fu">LazyVector</span><span class="op">(</span> <span class="ex">Vector</span><span class="op">.</span><span style="color:#06287e" class="fu">tabulate</span><span class="op">(</span>n<span class="op">)(</span> i <span class="op">=&gt;</span> <span class="op">()</span> <span class="op">=&gt;</span> <span style="color:#06287e" class="fu">f</span><span class="op">(</span>i<span class="op">)</span> <span class="op">)</span> <span class="op">)</span></span>
+<span id="cb1-20"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-21"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span style="color:#007020;font-weight:bold" class="kw">def</span> tabulate<span class="op">[</span>A<span class="op">](</span>m<span class="op">:</span> <span class="bu">Int</span><span class="op">,</span> n<span class="op">:</span> <span class="bu">Int</span><span class="op">)(</span>f<span class="op">:</span> <span class="op">(</span><span class="bu">Int</span><span class="op">,</span><span class="bu">Int</span><span class="op">)</span> <span class="op">=&gt;</span> A<span class="op">):</span> LazyVector<span class="op">[</span>LazyVector<span class="op">[</span>A<span class="op">]]</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb1-23"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-23" aria-hidden="true" tabindex="-1"></a>        <span style="color:#06287e" class="fu">tabulate</span><span class="op">(</span>m<span class="op">)(</span> i <span class="op">=&gt;</span> <span style="color:#06287e" class="fu">tabulate</span><span class="op">(</span>n<span class="op">)(</span> j <span class="op">=&gt;</span> <span style="color:#06287e" class="fu">f</span><span class="op">(</span>i<span class="op">,</span>j<span class="op">)</span> <span class="op">)</span> <span class="op">)</span></span>
+<span id="cb1-24"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-25"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>We construct an instance of <code>LazyVector</code> by providing a vector of computations. And when we try to access the i-th element of the vector we perform the computation if we hadn’t done it before and return the saved value. Under the hood we are using a mutable array but don’t worry, our intentions are pure.</p>
+<p>We also provide two useful <code>tabulate</code> constructors, similar to the ones <code>Vector</code> has.</p>
+<p>With this we can solve once again the <em>0/1 knapsack</em> problem:</p>
+<div class="sourceCode" id="cb2"><pre style="background:#efefef;color:#1a1a1a;border:1px solid #000;padding:1em;white-space:pre-wrap;overflow-wrap:anywhere" class="sourceCode scala"><code style="background:transparent;color:inherit" class="sourceCode scala"><span id="cb2-1"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-1" aria-hidden="true" tabindex="-1"></a><span style="color:#007020;font-weight:bold" class="kw">def</span> <span style="color:#06287e" class="fu">knapsack</span><span class="op">(</span>maxWeight<span class="op">:</span> <span class="bu">Int</span><span class="op">,</span> value<span class="op">:</span> <span class="ex">Vector</span><span class="op">[</span><span class="bu">Int</span><span class="op">],</span> weight<span class="op">:</span> <span class="ex">Vector</span><span class="op">[</span><span class="bu">Int</span><span class="op">]):</span> <span class="bu">Int</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb2-2"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span style="color:#007020;font-weight:bold" class="kw">val</span> n <span class="op">=</span> value<span class="op">.</span>length</span>
+<span id="cb2-3"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span style="color:#007020;font-weight:bold" class="kw">lazy</span> <span style="color:#007020;font-weight:bold" class="kw">val</span> solutions<span class="op">:</span> LazyVector<span class="op">[</span>LazyVector<span class="op">[</span><span class="bu">Int</span><span class="op">]]</span> <span class="op">=</span> </span>
+<span id="cb2-4"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-4" aria-hidden="true" tabindex="-1"></a>        LazyVector<span class="op">.</span><span style="color:#06287e" class="fu">tabulate</span><span class="op">(</span>n <span class="op">+</span> <span style="color:#40a070" class="dv">1</span><span class="op">,</span> maxWeight <span class="op">+</span> <span style="color:#40a070" class="dv">1</span><span class="op">)</span> <span class="op">{</span> <span class="op">(</span>i<span class="op">,</span>j<span class="op">)</span> <span class="op">=&gt;</span></span>
+<span id="cb2-5"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-5" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span><span class="op">(</span> i <span class="op">==</span> <span style="color:#40a070" class="dv">0</span> <span class="op">||</span> j <span class="op">==</span> <span style="color:#40a070" class="dv">0</span> <span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-6"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-6" aria-hidden="true" tabindex="-1"></a>                <span style="color:#40a070" class="dv">0</span></span>
+<span id="cb2-7"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-7" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span><span class="op">(</span> j <span class="op">-</span> <span style="color:#06287e" class="fu">weight</span><span class="op">(</span>i<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">)</span> <span class="op">&gt;=</span> <span style="color:#40a070" class="dv">0</span> <span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-8"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-8" aria-hidden="true" tabindex="-1"></a>                <span class="ex">Math</span><span class="op">.</span><span style="color:#06287e" class="fu">max</span><span class="op">(</span> </span>
+<span id="cb2-9"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-9" aria-hidden="true" tabindex="-1"></a>                    <span style="color:#06287e" class="fu">solutions</span><span class="op">(</span>i<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">)(</span>j<span class="op">)</span> <span class="op">,</span> </span>
+<span id="cb2-10"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-10" aria-hidden="true" tabindex="-1"></a>                    <span style="color:#06287e" class="fu">solutions</span><span class="op">(</span>i<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">)(</span>j <span class="op">-</span> <span style="color:#06287e" class="fu">weight</span><span class="op">(</span>i<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">))</span> <span class="op">+</span> <span style="color:#06287e" class="fu">value</span><span class="op">(</span>i<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">)</span> </span>
+<span id="cb2-11"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-11" aria-hidden="true" tabindex="-1"></a>                <span class="op">)</span></span>
+<span id="cb2-12"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-12" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb2-13"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-13" aria-hidden="true" tabindex="-1"></a>                <span style="color:#06287e" class="fu">solutions</span><span class="op">(</span>i<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">)(</span>j<span class="op">)</span></span>
+<span id="cb2-14"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-14" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb2-15"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-15" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb2-16"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span style="color:#06287e" class="fu">solutions</span><span class="op">(</span>n<span class="op">)(</span>maxWeight<span class="op">)</span></span>
+<span id="cb2-17"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>There are a lot of interesting details here. First we define the matrix of solutions recursively: the function that builds it uses the <code>solutions</code> value (this is the reason we have to declare it as a <code>lazy val</code>, because we are referencing it before we are done defining it). Second: the base cases are just another clause in the function that describes the matrix. This has the same time complexity as we had before but space complexity of <span class="math inline"><em>O</em>(<em>n</em><em>W</em>)</span> which is not the best we can do if we are only interested in computing the maximum total value.</p>
+<p>There is an important advantage with this approach, though. The code is way more declarative. It doesn’t say how to iterate over the matrix of solutions in such a way that dependencies are pre-computed. It just says: here’s what the solution looks like, let the data structure’s laziness avoid re-computations.</p>
+<h2 id="returning-the-concrete-solution">Returning the concrete solution</h2>
+<p>If we also want to know <em>which</em> items conform the maximum total value then we have to record all the decisions we make, so the space complexity will be <span class="math inline"><em>O</em>(<em>n</em><em>W</em>)</span> anyway. This just implies returning more information when we are looking for the maximum:</p>
+<div class="sourceCode" id="cb3"><pre style="background:#efefef;color:#1a1a1a;border:1px solid #000;padding:1em;white-space:pre-wrap;overflow-wrap:anywhere" class="sourceCode scala"><code style="background:transparent;color:inherit" class="sourceCode scala"><span id="cb3-1"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-1" aria-hidden="true" tabindex="-1"></a><span style="color:#007020;font-weight:bold" class="kw">def</span> max<span class="op">[</span>A<span class="op">](</span>a<span class="op">:</span> <span class="op">(</span><span class="bu">Int</span><span class="op">,</span> A<span class="op">),</span> b<span class="op">:</span> <span class="op">(</span><span class="bu">Int</span><span class="op">,</span> A<span class="op">)):</span> <span class="op">(</span><span class="bu">Int</span><span class="op">,</span> A<span class="op">)</span> <span class="op">=</span></span>
+<span id="cb3-2"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span><span class="op">(</span>a<span class="op">.</span>_1 <span class="op">&gt;</span> b<span class="op">.</span>_1<span class="op">)</span></span>
+<span id="cb3-3"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-3" aria-hidden="true" tabindex="-1"></a>        a</span>
+<span id="cb3-4"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span></span>
+<span id="cb3-5"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-5" aria-hidden="true" tabindex="-1"></a>        b</span>
+<span id="cb3-6"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-7" aria-hidden="true" tabindex="-1"></a><span style="color:#007020;font-weight:bold" class="kw">def</span> <span style="color:#06287e" class="fu">knapsackWithItems</span><span class="op">(</span></span>
+<span id="cb3-8"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-8" aria-hidden="true" tabindex="-1"></a>    maxWeight<span class="op">:</span> <span class="bu">Int</span><span class="op">,</span> value<span class="op">:</span> <span class="ex">Vector</span><span class="op">[</span><span class="bu">Int</span><span class="op">],</span> weight<span class="op">:</span> <span class="ex">Vector</span><span class="op">[</span><span class="bu">Int</span><span class="op">]):</span> <span class="ex">List</span><span class="op">[</span><span class="bu">Int</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb3-9"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span style="color:#007020;font-weight:bold" class="kw">val</span> n <span class="op">=</span> value<span class="op">.</span>length</span>
+<span id="cb3-10"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span style="color:#007020;font-weight:bold" class="kw">lazy</span> <span style="color:#007020;font-weight:bold" class="kw">val</span> solutions<span class="op">:</span> LazyVector<span class="op">[</span>LazyVector<span class="op">[(</span><span class="bu">Int</span><span class="op">,</span> <span class="ex">List</span><span class="op">[</span><span class="bu">Int</span><span class="op">])]]</span> <span class="op">=</span> </span>
+<span id="cb3-11"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-11" aria-hidden="true" tabindex="-1"></a>        LazyVector<span class="op">.</span><span style="color:#06287e" class="fu">tabulate</span><span class="op">(</span>n <span class="op">+</span> <span style="color:#40a070" class="dv">1</span><span class="op">,</span> maxWeight <span class="op">+</span> <span style="color:#40a070" class="dv">1</span><span class="op">)</span> <span class="op">{</span> <span class="op">(</span>i<span class="op">,</span>j<span class="op">)</span> <span class="op">=&gt;</span></span>
+<span id="cb3-12"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-12" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span><span class="op">(</span> i <span class="op">==</span> <span style="color:#40a070" class="dv">0</span> <span class="op">||</span> j <span class="op">==</span> <span style="color:#40a070" class="dv">0</span> <span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-13"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-13" aria-hidden="true" tabindex="-1"></a>                <span class="op">(</span><span style="color:#40a070" class="dv">0</span><span class="op">,</span> <span class="ex">List</span><span class="op">.</span>empty<span class="op">)</span></span>
+<span id="cb3-14"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-14" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span><span class="op">(</span> j <span class="op">-</span> <span style="color:#06287e" class="fu">weight</span><span class="op">(</span>i<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">)</span> <span class="op">&gt;=</span> <span style="color:#40a070" class="dv">0</span> <span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-15"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-15" aria-hidden="true" tabindex="-1"></a>                <span style="color:#007020;font-weight:bold" class="kw">val</span> <span class="op">(</span>including<span class="op">,</span> itemsIds<span class="op">)</span> <span class="op">=</span> <span style="color:#06287e" class="fu">solutions</span><span class="op">(</span>i<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">)(</span>j <span class="op">-</span> <span style="color:#06287e" class="fu">weight</span><span class="op">(</span>i<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">))</span></span>
+<span id="cb3-16"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-16" aria-hidden="true" tabindex="-1"></a>                <span style="color:#06287e" class="fu">max</span><span class="op">(</span> </span>
+<span id="cb3-17"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-17" aria-hidden="true" tabindex="-1"></a>                    <span style="color:#06287e" class="fu">solutions</span><span class="op">(</span>i<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">)(</span>j<span class="op">)</span> <span class="op">,</span></span>
+<span id="cb3-18"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-18" aria-hidden="true" tabindex="-1"></a>                    <span class="op">(</span>including <span class="op">+</span> <span style="color:#06287e" class="fu">value</span><span class="op">(</span>i<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">),</span> <span class="op">(</span>i<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">)</span> <span class="op">::</span> itemsIds <span class="op">)</span></span>
+<span id="cb3-19"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-19" aria-hidden="true" tabindex="-1"></a>                <span class="op">)</span></span>
+<span id="cb3-20"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-20" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb3-21"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-21" aria-hidden="true" tabindex="-1"></a>                <span style="color:#06287e" class="fu">solutions</span><span class="op">(</span>i<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">)(</span>j<span class="op">)</span></span>
+<span id="cb3-22"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-22" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb3-23"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-23" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb3-24"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span style="color:#007020;font-weight:bold" class="kw">val</span> <span class="op">(</span>_<span class="op">,</span>items<span class="op">)</span> <span class="op">=</span> <span style="color:#06287e" class="fu">solutions</span><span class="op">(</span>n<span class="op">)(</span>maxWeight<span class="op">)</span></span>
+<span id="cb3-25"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-25" aria-hidden="true" tabindex="-1"></a>    items</span>
+<span id="cb3-26"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Similarly we can solve <a href="https://projecteuler.net/problem=81">Project Euler’s 81-th problem</a> like this:</p>
+<div class="sourceCode" id="cb4"><pre style="background:#efefef;color:#1a1a1a;border:1px solid #000;padding:1em;white-space:pre-wrap;overflow-wrap:anywhere" class="sourceCode scala"><code style="background:transparent;color:inherit" class="sourceCode scala"><span id="cb4-1"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-1" aria-hidden="true" tabindex="-1"></a><span style="color:#007020;font-weight:bold" class="kw">sealed</span> <span style="color:#007020;font-weight:bold" class="kw">trait</span> Instruction</span>
+<span id="cb4-2"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">case</span> <span style="color:#007020;font-weight:bold" class="kw">object</span> GoRight <span style="color:#007020;font-weight:bold" class="kw">extends</span> Instruction</span>
+<span id="cb4-3"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">case</span> <span style="color:#007020;font-weight:bold" class="kw">object</span> GoDown <span style="color:#007020;font-weight:bold" class="kw">extends</span> Instruction</span>
+<span id="cb4-4"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-5" aria-hidden="true" tabindex="-1"></a><span style="color:#007020;font-weight:bold" class="kw">def</span> <span style="color:#06287e" class="fu">minPath</span><span class="op">(</span>values<span class="op">:</span> <span class="ex">Vector</span><span class="op">[</span><span class="ex">Vector</span><span class="op">[</span><span class="bu">Int</span><span class="op">]]):</span> <span class="ex">List</span><span class="op">[</span>Instruction<span class="op">]</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb4-6"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span style="color:#007020;font-weight:bold" class="kw">val</span> m <span class="op">=</span> values<span class="op">.</span>length</span>
+<span id="cb4-7"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span style="color:#007020;font-weight:bold" class="kw">val</span> n <span class="op">=</span> <span style="color:#06287e" class="fu">values</span><span class="op">(</span><span style="color:#40a070" class="dv">0</span><span class="op">).</span>length</span>
+<span id="cb4-8"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span style="color:#007020;font-weight:bold" class="kw">lazy</span> <span style="color:#007020;font-weight:bold" class="kw">val</span> solutions<span class="op">:</span> LazyVector<span class="op">[</span>LazyVector<span class="op">[(</span><span class="bu">Int</span><span class="op">,</span> <span class="ex">List</span><span class="op">[</span>Instruction<span class="op">])]]</span> <span class="op">=</span> </span>
+<span id="cb4-9"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-9" aria-hidden="true" tabindex="-1"></a>        LazyVector<span class="op">.</span><span style="color:#06287e" class="fu">tabulate</span><span class="op">(</span>m<span class="op">,</span> n<span class="op">)</span> <span class="op">{</span> </span>
+<span id="cb4-10"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">case</span> <span class="op">(</span><span style="color:#40a070" class="dv">0</span><span class="op">,</span><span style="color:#40a070" class="dv">0</span><span class="op">)</span> <span class="op">=&gt;</span> <span class="op">(</span><span style="color:#06287e" class="fu">values</span><span class="op">(</span><span style="color:#40a070" class="dv">0</span><span class="op">)(</span><span style="color:#40a070" class="dv">0</span><span class="op">),</span> <span class="ex">List</span><span class="op">.</span>empty<span class="op">)</span></span>
+<span id="cb4-11"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-11" aria-hidden="true" tabindex="-1"></a>            <span class="cf">case</span> <span class="op">(</span><span style="color:#40a070" class="dv">0</span><span class="op">,</span>j<span class="op">)</span> <span class="op">=&gt;</span> </span>
+<span id="cb4-12"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-12" aria-hidden="true" tabindex="-1"></a>                <span style="color:#007020;font-weight:bold" class="kw">val</span> <span class="op">(</span>leftVal<span class="op">,</span> leftInsts<span class="op">)</span> <span class="op">=</span> <span style="color:#06287e" class="fu">solutions</span><span class="op">(</span><span style="color:#40a070" class="dv">0</span><span class="op">)(</span>j<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">)</span></span>
+<span id="cb4-13"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-13" aria-hidden="true" tabindex="-1"></a>                <span class="op">(</span><span style="color:#06287e" class="fu">values</span><span class="op">(</span><span style="color:#40a070" class="dv">0</span><span class="op">)(</span>j<span class="op">)</span> <span class="op">+</span> leftVal<span class="op">,</span> leftInsts <span class="op">++</span> <span class="ex">List</span><span class="op">(</span>GoRight<span class="op">))</span></span>
+<span id="cb4-14"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">case</span> <span class="op">(</span>i<span class="op">,</span><span style="color:#40a070" class="dv">0</span><span class="op">)</span> <span class="op">=&gt;</span> </span>
+<span id="cb4-15"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-15" aria-hidden="true" tabindex="-1"></a>                <span style="color:#007020;font-weight:bold" class="kw">val</span> <span class="op">(</span>upVal<span class="op">,</span> upInsts<span class="op">)</span> <span class="op">=</span> <span style="color:#06287e" class="fu">solutions</span><span class="op">(</span>i<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">)(</span><span style="color:#40a070" class="dv">0</span><span class="op">)</span></span>
+<span id="cb4-16"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-16" aria-hidden="true" tabindex="-1"></a>                <span class="op">(</span><span style="color:#06287e" class="fu">values</span><span class="op">(</span>i<span class="op">)(</span><span style="color:#40a070" class="dv">0</span><span class="op">)</span> <span class="op">+</span> upVal<span class="op">,</span> upInsts <span class="op">++</span> <span class="ex">List</span><span class="op">(</span>GoDown<span class="op">))</span></span>
+<span id="cb4-17"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-17" aria-hidden="true" tabindex="-1"></a>            <span class="cf">case</span> <span class="op">(</span>i<span class="op">,</span>j<span class="op">)</span> <span class="op">=&gt;</span></span>
+<span id="cb4-18"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-18" aria-hidden="true" tabindex="-1"></a>                <span style="color:#007020;font-weight:bold" class="kw">val</span> <span class="op">(</span>leftVal<span class="op">,</span> leftInsts<span class="op">)</span> <span class="op">=</span> <span style="color:#06287e" class="fu">solutions</span><span class="op">(</span>i<span class="op">)(</span>j<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">)</span></span>
+<span id="cb4-19"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-19" aria-hidden="true" tabindex="-1"></a>                <span style="color:#007020;font-weight:bold" class="kw">val</span> <span class="op">(</span>upVal  <span class="op">,</span> upInsts  <span class="op">)</span> <span class="op">=</span> <span style="color:#06287e" class="fu">solutions</span><span class="op">(</span>i<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">)(</span>j<span class="op">)</span></span>
+<span id="cb4-20"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-20" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span><span class="op">(</span>leftVal <span class="op">&lt;</span> upVal<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-21"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-21" aria-hidden="true" tabindex="-1"></a>                    <span class="op">(</span>leftVal <span class="op">+</span> <span style="color:#06287e" class="fu">values</span><span class="op">(</span>i<span class="op">)(</span>j<span class="op">),</span> leftInsts <span class="op">++</span> <span class="ex">List</span><span class="op">(</span>GoRight<span class="op">))</span></span>
+<span id="cb4-22"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-22" aria-hidden="true" tabindex="-1"></a>                <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb4-23"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-23" aria-hidden="true" tabindex="-1"></a>                    <span class="op">(</span>upVal <span class="op">+</span> <span style="color:#06287e" class="fu">values</span><span class="op">(</span>i<span class="op">)(</span>j<span class="op">)</span>  <span class="op">,</span> upInsts <span class="op">++</span> <span class="ex">List</span><span class="op">(</span>GoDown<span class="op">))</span>                    </span>
+<span id="cb4-24"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-24" aria-hidden="true" tabindex="-1"></a>                <span class="op">}</span></span>
+<span id="cb4-25"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-25" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb4-26"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-26" aria-hidden="true" tabindex="-1"></a>    <span style="color:#007020;font-weight:bold" class="kw">val</span> <span class="op">(</span>_<span class="op">,</span>insts<span class="op">)</span> <span class="op">=</span> <span style="color:#06287e" class="fu">solutions</span><span class="op">(</span>m<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">)(</span>n<span class="op">-</span><span style="color:#40a070" class="dv">1</span><span class="op">)</span></span>
+<span id="cb4-27"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-27" aria-hidden="true" tabindex="-1"></a>    insts</span>
+<span id="cb4-28"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h2 id="conclusions">Conclusions</h2>
+<p>This top-down approach has the disadvantage that it may consume more memory than we need (if we are just interested in the maximum / minimum value). But for the kind of problems where we <em>need</em> to have all the decisions then it’s worth it anyway. It produces very clear and declarative code. The only disadvantage I can think of is that it may produce stack-overflows for large inputs.</p><div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:1.5em 0 0"><strong>Get my technical posts by email</strong><br>This is the newsletter of my technical posts, like this one. <a href="https://buttondown.com/miguel-vila">Subscribe</a>.</div>]]></content:encoded>
+    <pubDate>Tue, 03 Jan 2017 00:00:00 UT</pubDate>
+    <guid>https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html</guid>
+    <dc:creator>Miguel Vilá</dc:creator>
+</item>
+<item>
+    <title>Solving Dynamic Programming problems using Functional Programming</title>
+    <link>https://invariante.co/posts/2017-01-02-dp-with-fp.html</link>
+    <description><![CDATA[How to implement Dynamic Programming algorithms using Functional Programming]]></description>
+    <content:encoded><![CDATA[<p>How to implement Dynamic Programming algorithms using Functional Programming</p><p>This post is better seen at <a href="https://invariante.co/posts/2017-01-02-dp-with-fp.html">https://invariante.co/posts/2017-01-02-dp-with-fp.html</a>.</p>]]></content:encoded>
+    <pubDate>Mon, 02 Jan 2017 00:00:00 UT</pubDate>
+    <guid>https://invariante.co/posts/2017-01-02-dp-with-fp.html</guid>
+    <dc:creator>Miguel Vilá</dc:creator>
+</item>
+<item>
+    <title>Towards an applicative-for macro</title>
+    <link>https://invariante.co/posts/2016-10-09-towards-an-applicative-for-macro.html</link>
+    <description><![CDATA[The first steps on building a macro that calls Applicative's functions when possible]]></description>
+    <content:encoded><![CDATA[<p>The first steps on building a macro that calls Applicative&#39;s functions when possible</p><p>This post is better seen at <a href="https://invariante.co/posts/2016-10-09-towards-an-applicative-for-macro.html">https://invariante.co/posts/2016-10-09-towards-an-applicative-for-macro.html</a>.</p>]]></content:encoded>
+    <pubDate>Sun, 09 Oct 2016 00:00:00 UT</pubDate>
+    <guid>https://invariante.co/posts/2016-10-09-towards-an-applicative-for-macro.html</guid>
+    <dc:creator>Miguel Vilá</dc:creator>
+</item>
+
+    </channel>
+</rss>
