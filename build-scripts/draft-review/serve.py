@@ -90,8 +90,14 @@ class Repository:
         match = PAGE.fullmatch(page)
         if not match:
             return None
+        stem = match.group(1)
+        # The Spanish version of a post: es/drafts/x.html is built from
+        # drafts/translations/x.md (see Translation.hs).
+        translated = re.fullmatch(r"es/(.+)/([^/]+)", stem)
+        if translated:
+            stem = f"{translated.group(1)}/translations/{translated.group(2)}"
         for suffix in SOURCE_SUFFIXES:
-            path = self.root / (match.group(1) + suffix)
+            path = self.root / (stem + suffix)
             inside = path.resolve().is_relative_to(self.root) and self.site not in path.parents
             if inside and path.is_file():
                 return path

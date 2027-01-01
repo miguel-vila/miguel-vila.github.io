@@ -1,4 +1,7 @@
 <div id="content" class="inside">
+    $if(translation_url)$
+    <p class="translation"><a class="no-preview" href="$translation_url$" lang="$translation_lang$" hreflang="$translation_lang$">$translation_label$</a></p>
+    $endif$
     <div class="info">
         $if(date)$
         $date$
@@ -13,7 +16,7 @@
     $body$
     $if(ai_assistance)$
     <details class="ai-disclosure" id="ai-assistance" open>
-        <summary>How AI was used in this post</summary>
+        <summary>$ai_heading$</summary>
         $ai_assistance$
     </details>
     $endif$

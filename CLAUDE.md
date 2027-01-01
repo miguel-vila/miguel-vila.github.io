@@ -17,6 +17,7 @@ stack exec site rebuild     # clean + build (use when caching gets stale)
 stack exec site clean       # remove _cache/ and _site/
 stack exec site previews    # collect the cards of the links, see "Link previews"
 stack exec site -- newsletters --dry-run   # what a publish would send, see "Newsletters"
+stack exec site -- translate drafts/<file> # the Spanish version of a post, see "Translations"
 ```
 
 ## CSS is hand-written
@@ -42,7 +43,8 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
   published from a build without them, so a draft can show what is not fit to
   publish yet.
 - `build-scripts/publish-draft.sh drafts/<file>` turns a draft into a post dated
-  today, and pushes it.
+  today, with its Spanish version, and pushes it. It refuses a draft that the
+  build would refuse as a post.
 - An image is published only when something in the build names its path: content,
   a template, a stylesheet, a script. So the images that only a draft uses are
   published when the draft becomes a post, and an image that nothing names stays in
@@ -73,6 +75,33 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
   explanation shown at the end of the post, inserted as raw HTML (front matter is not
   run through Pandoc), so write it as a YAML block scalar with `<p>`/`<ul>` tags. Omit
   the key and nothing renders.
+
+## Translations
+
+- Each personal post in English has a Spanish version at
+  `/es/posts/<name>.html`, made from `posts/translations/<name>.md` (a draft:
+  `drafts/translations/`). The file holds only `title`, `description`,
+  `ai_assistance` and the body, translated. The page takes every other fact
+  from the English post, and shares its comments. It is in no feed and no list,
+  only in the sitemap. `Translation.hs` has the rules.
+- The two pages link to each other under the title. The words around a post
+  (date, comments, the heading of `ai_assistance`) follow its language.
+- For a new post: `stack exec site -- translate drafts/<file>` writes the
+  Spanish with the Claude API, from the post, `docs/translation-guide.md` and
+  the newest personal posts in Spanish. Read it at `/es/drafts/<name>.html` and
+  correct it, then `stack exec site -- translate --accept drafts/<file>`
+  records the fingerprint of the English post in it. `--accept` is also the way
+  to keep a translation after a change of the post that keeps its meaning.
+- The build that is published fails for a post whose Spanish version is absent,
+  not accepted, or accepted for another text of the post. The preview with the
+  drafts only warns, so that a translation can be read before it is accepted.
+  A draft never fails. `translate` with no file works on each published post
+  whose Spanish version is absent or out of date.
+- `translate` needs `ANTHROPIC_API_KEY` in the environment of this machine. The
+  build and the workflow never call the model. A translation that changes an
+  address, an image path or a code block is not written, and is not accepted.
+- The distributed copy of a post with a Spanish version links to it.
+- Tests: `stack test`.
 
 ## Open Graph social cards (auto-generated)
 
@@ -203,6 +232,8 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
   http://localhost:8001 with a review layer on every page that has a Markdown
   source. The preview is what builds a page again after its file changes.
   Arguments of the script go to `site watch`.
+- The Spanish version of a draft, at `/es/drafts/<name>.html`, is reviewed
+  against its translation file.
 - Each change of the file that is not staged is a note beside the text that it
   changed. Apply stages that change, Discard takes it out of the file, Edit
   rewords it. "Edit text" makes the words of the page editable in place and

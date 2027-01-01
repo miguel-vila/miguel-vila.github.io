@@ -4,6 +4,8 @@ import           Data.Monoid (mappend)
 import           Data.List (sortOn, intersperse, intercalate, isPrefixOf, nub, stripPrefix)
 import           Hakyll
 import           Hakyll.Web.Template.Context (getItemUTC)
+import           Hakyll.Core.Compiler.Internal (compilerAsk, compilerLogger)
+import qualified Hakyll.Core.Logger as Logger
 import           Control.Applicative
 import           Control.Exception (IOException, try)
 import           Control.Monad (forM_, unless, when)
@@ -58,6 +60,9 @@ import           Newsletter
                    ( Channel(..), Delivery(..), Preview(..), channelName, deliverPosts, previewPost
                    , subscribeAction, subscribePage )
 import           Raster (flattened, scaleToWidth)
+import           Translation
+                   ( Role(..), Translated(..), originalOf, readiness, translateCommand
+                   , translatedFields, translationOf, translationsIn, unready )
 
 --------------------------------------------------------------------------------
 -- Used to specify whether to take all or some of an item list
@@ -85,11 +90,11 @@ type Year = String
 
 data DateAndYear =
     DateAndYear { date :: UTCTime
-                , year :: Year                  
+                , year :: Year
                 }
-  
+
 getTimeInfo :: (MonadFail m, MonadMetadata m) => Identifier -> m DateAndYear
-getTimeInfo id = do 
+getTimeInfo id = do
     time <- getItemUTC defaultTimeLocale id
     return $ DateAndYear { date =time, year = formatTime defaultTimeLocale "%Y" time }
 
@@ -98,7 +103,7 @@ makeImagesResponsive :: Pandoc -> Pandoc
 makeImagesResponsive = walk processImage
   where
     processImage :: Inline -> Inline
-    processImage (Image attr alt (url, title)) = 
+    processImage (Image attr alt (url, title)) =
       Image ("", ["responsive-image"], []) alt (url, title)
     processImage x = x
 
@@ -138,6 +143,11 @@ draftsFromEnvironment = do
 draftPattern :: Drafts -> Pattern
 draftPattern WithDrafts    = "drafts/*"
 draftPattern WithoutDrafts = fromList []
+
+-- The Spanish versions of the posts, and of the drafts when the build has them.
+translationPattern :: Drafts -> Pattern
+translationPattern WithDrafts    = translationsIn "posts" .||. translationsIn "drafts"
+translationPattern WithoutDrafts = translationsIn "posts"
 
 --------------------------------------------------------------------------------
 -- Published images
@@ -340,7 +350,8 @@ pages =
 
 -- Everything whose body can embed an image.
 contentPattern :: Drafts -> Pattern
-contentPattern drafts = ogSourcePattern drafts .||. fromList pages
+contentPattern drafts =
+    ogSourcePattern drafts .||. translationPattern drafts .||. fromList pages
 
 -- A still image: its size, and the widths of the copies built for it. An image
 -- too narrow to gain from copies has none.
@@ -764,6 +775,7 @@ main = do
     case arguments of
         "previews" : options -> collectLinkPreviews options
         "newsletters" : options -> deliverToNewsletters options
+        "translate" : options   -> translateCommand translationRole options
         _                    -> draftsFromEnvironment >>= hakyll . site
 
 site :: Drafts -> Rules ()
@@ -815,19 +827,19 @@ site drafts = do
         route   idRoute
         compile compressCssCompiler
 
-    -- build up tags 
+    -- build up tags
     tags <- buildTags "posts/*" (fromCapture "tags/*.html")
-    tagsRules tags $ \tag pattern -> do 
-        let title = "Posts tagged with \"" ++ tag ++ "\"" 
-        route idRoute 
-        compile $ do 
-            posts <- recentFirst =<< loadAll pattern 
+    tagsRules tags $ \tag pattern -> do
+        let title = "Posts tagged with \"" ++ tag ++ "\""
+        route idRoute
+        compile $ do
+            posts <- recentFirst =<< loadAll pattern
             let ctx = constField "title" title
                       `mappend` listField "posts" postCtx (return posts)
                       `mappend` siteCtx
-            makeItem "" 
-                >>= loadAndApplyTemplate "templates/tag.html" ctx 
-                >>= loadAndApplyTemplate "templates/default.html" ctx 
+            makeItem ""
+                >>= loadAndApplyTemplate "templates/tag.html" ctx
+                >>= loadAndApplyTemplate "templates/default.html" ctx
                 >>= relativizeUrls
 
     let tagsPostCtx = postCtxWithTags tags
@@ -837,11 +849,11 @@ site drafts = do
             compile $ responsiveImagesCompiler
                 -- For the copy that shows the author the email of the draft.
                 >>= saveSnapshot "content"
-                >>= framedPost tagsPostCtx
-                >>= withLinkPreviews postCard
-                >>= loadAndApplyTemplate "templates/default.html" tagsPostCtx
+                >>= originalPage WithoutComments tagsPostCtx
                 >>= relativizeUrls
                 >>= serveBuiltMedia manifest
+
+        translationRules "drafts" WithoutComments tagsPostCtx manifest
 
         forM_ [minBound .. maxBound] $ \channel ->
             create [fromFilePath (draftCopies channel)] $
@@ -864,9 +876,7 @@ site drafts = do
     match "shared-drafts/*" $ do
         route $ setExtension "html"
         compile $ responsiveImagesCompiler
-            >>= framedPost tagsPostCtx
-            >>= withLinkPreviews postCard
-            >>= loadAndApplyTemplate "templates/default.html" tagsPostCtx
+            >>= originalPage WithoutComments tagsPostCtx
             >>= relativizeUrls
             >>= serveBuiltMedia manifest
 
@@ -887,17 +897,16 @@ site drafts = do
 
     match "posts/*" $ do
         route $ setExtension "html"
-        compile $ responsiveImagesCompiler
+        compile $ checkTranslation drafts >> responsiveImagesCompiler
             -- The feed is made from this snapshot. So it is taken before the
             -- date and the tags, which an item of the feed states by itself,
             -- and before the cards: a feed reader has no use for them.
             >>= saveSnapshot "content"
-            >>= framedPost tagsPostCtx
-            >>= withLinkPreviews postCard
-            >>= loadAndApplyTemplate "templates/disqus.html"  tagsPostCtx
-            >>= loadAndApplyTemplate "templates/default.html" tagsPostCtx
+            >>= originalPage WithComments tagsPostCtx
             >>= relativizeUrls
             >>= serveBuiltMedia manifest
+
+    translationRules "posts" WithComments tagsPostCtx manifest
 
     forM_ pages (nonPostPage manifest)
 
@@ -957,8 +966,10 @@ site drafts = do
     rulesExtraDependencies [tagsDependency tags] $ create ["sitemap.xml"] $ do
         route idRoute
         compile $ do
-            posts <- getMatches "posts/*"
-            urls  <- mapM sitemapUrl (["index.html", "archive.html"] ++ pages ++ posts ++ tagPages)
+            posts   <- getMatches "posts/*"
+            spanish <- getMatches (translationsIn "posts")
+            urls    <- mapM sitemapUrl
+                (["index.html", "archive.html"] ++ pages ++ posts ++ spanish ++ tagPages)
             makeItem (sitemap urls)
 
     create ["feed.xml"]         $ postFeed feedConfig "posts/*" (mapM wholePost)
@@ -1050,9 +1061,15 @@ enabledField = functionField "enabled" $ \arguments _ -> case arguments of
             | otherwise                   -> noResult "the key is not set to true"
     _ -> fail "enabled takes one argument, the key to test"
 
-postCtxWithTags :: Tags -> Context String 
+postCtxWithTags :: Tags -> Context String
 postCtxWithTags tags =
-    tagPillsField "tags" tags `mappend` articleContext `mappend` postCtx
+    tagPillsField "tags" tags `mappend` articleContext `mappend` commentsField `mappend` postCtx
+
+-- The page that Disqus keeps the comments of. The Spanish version of a post
+-- shares the comments of its original, so it is the address of the original.
+commentsField :: Context a
+commentsField = field "comments_url" $ \item ->
+    maybe (noResult "the post has no route") return =<< canonicalOf (itemIdentifier item)
 
 -- Each tag as a pill, instead of Hakyll's comma-separated links.
 tagPillsField :: String -> Tags -> Context a
@@ -1107,23 +1124,40 @@ parseChannel value = case value of
     _           -> Left ("channel is " ++ show value ++ ". Set it to technical or personal.")
 
 channelOf :: Identifier -> Compiler Channel
-channelOf post = do
-    stated <- getMetadataField post "channel"
-    either (\problem -> fail (show post ++ ": " ++ problem)) return
-        (maybe (Left "it has no `channel:`. Set it to technical or personal.") parseChannel stated)
+channelOf post = either (\problem -> fail (show post ++ ": " ++ problem)) return
+    . channelIn =<< getMetadata post
+
+channelIn :: Metadata -> Either String Channel
+channelIn metadata =
+    maybe (Left "it has no `channel:`. Set it to technical or personal.") parseChannel
+        (lookupString "channel" metadata)
 
 otherChannel :: Channel -> Channel
 otherChannel Technical = Personal
 otherChannel Personal  = Technical
 
--- The language that a post is written in, from its `lang:`.
+-- The language that a post is written in, from its `lang:`. A translation is
+-- in the other one.
 data Language = English | Spanish
+    deriving Eq
 
 languageOf :: Identifier -> Compiler Language
-languageOf post = maybe English fromTag <$> getMetadataField post "lang"
+languageOf post = languageIn <$> getMetadata post
+
+languageIn :: Metadata -> Language
+languageIn = maybe English fromTag . lookupString "lang"
   where
     fromTag tag | "es" `isPrefixOf` map toLower tag = Spanish
                 | otherwise                         = English
+
+otherLanguage :: Language -> Language
+otherLanguage English = Spanish
+otherLanguage Spanish = English
+
+-- The BCP 47 tag of a language, as `lang` and `hreflang` state it.
+languageTag :: Language -> String
+languageTag English = "en"
+languageTag Spanish = "es"
 
 -- The words that invite the reader of a post to the newsletter of its channel.
 -- They say which of the two newsletters it is, and that there is another.
@@ -1166,12 +1200,210 @@ invitation Spanish Personal = Invitation
     , invitationButton  = "Suscribirme"
     }
 
+-- The words around a post, in the language of the post. The navigation of the
+-- site stays in English.
+data FrameWords = FrameWords
+    { frameTimeLocale      :: TimeLocale
+    , frameDateFormat      :: String
+    , frameAiHeading       :: String  -- ^ the heading of the explanation of `ai_assistance`
+    , frameReadIn          :: String  -- ^ the words of a link to a version in this language
+    , frameCommentsLoad    :: String  -- ^ the button that loads the comments
+    , frameCommentsLoading :: String
+    , frameCommentsFailed  :: String
+    , frameCommentsNotice  :: String
+    , frameCommentsNoScript :: String  -- ^ HTML
+    }
+
+frameWords :: Language -> FrameWords
+frameWords English = FrameWords
+    { frameTimeLocale       = defaultTimeLocale
+    , frameDateFormat       = "%b %d %Y"
+    , frameAiHeading        = "How AI was used in this post"
+    , frameReadIn           = "Read in English"
+    , frameCommentsLoad     = "Show the comments"
+    , frameCommentsLoading  = "Loading the comments…"
+    , frameCommentsFailed   = "The comments did not load. A content blocker can be the cause."
+    , frameCommentsNotice   = "Disqus serves the comments. With them, it loads advertising \
+                              \and tracking scripts of other companies."
+    , frameCommentsNoScript = "Please enable JavaScript to view the " ++ disqusLink "comments powered by Disqus."
+    }
+frameWords Spanish = FrameWords
+    { frameTimeLocale       = spanishTimeLocale
+    , frameDateFormat       = "%-d de %B de %Y"
+    , frameAiHeading        = "Cómo usé la IA en este post"
+    , frameReadIn           = "Leer en español"
+    , frameCommentsLoad     = "Mostrar los comentarios"
+    , frameCommentsLoading  = "Cargando los comentarios…"
+    , frameCommentsFailed   = "Los comentarios no cargaron. Un bloqueador de contenido puede ser la causa."
+    , frameCommentsNotice   = "Disqus sirve los comentarios. Con ellos carga publicidad y \
+                              \scripts de rastreo de otras empresas."
+    , frameCommentsNoScript = "Activa JavaScript para ver los " ++ disqusLink "comentarios de Disqus."
+    }
+
+disqusLink :: String -> String
+disqusLink text = "<a href=\"https://disqus.com/?ref_noscript\" rel=\"nofollow\">" ++ text ++ "</a>"
+
+-- Only the months: the dates of the frame name no day of the week.
+spanishTimeLocale :: TimeLocale
+spanishTimeLocale = defaultTimeLocale
+    { months = [ (name, take 3 name)
+               | name <- [ "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio"
+                         , "agosto", "septiembre", "octubre", "noviembre", "diciembre" ] ] }
+
+-- The frame of a page in a language, and the link to the other version of the
+-- post, when it has one: the route of that version.
+frameContext :: Language -> Maybe FilePath -> Context String
+frameContext language other = mconcat
+    [ dateFieldWith (frameTimeLocale words') "date" (frameDateFormat words')
+    , constField "lang"              (languageTag language)
+    , constField "ai_heading"        (frameAiHeading words')
+    , constField "comments_load"     (frameCommentsLoad words')
+    , constField "comments_loading"  (frameCommentsLoading words')
+    , constField "comments_failed"   (frameCommentsFailed words')
+    , constField "comments_notice"   (frameCommentsNotice words')
+    , constField "comments_noscript" (frameCommentsNoScript words')
+    , foldMap otherVersion other
+    ]
+  where
+    words' = frameWords language
+    target = otherLanguage language
+    otherVersion route = mconcat
+        [ constField "translation_url"       ('/' : route)
+        , constField "translation_canonical" (canonicalUrl route)
+        , constField "translation_lang"      (languageTag target)
+        , constField "translation_label"     (frameReadIn (frameWords target))
+        , constField "page_lang"             (languageTag language)
+        ]
+
+-- Whether the page of a post loads its comments.
+data Comments = WithComments | WithoutComments
+
+-- The page of a post in the language it was written in, with the link to its
+-- Spanish version when it has one.
+originalPage :: Comments -> Context String -> Item String -> Compiler (Item String)
+originalPage comments context post = do
+    language <- languageOf (itemIdentifier post)
+    spanish  <- translationPage (itemIdentifier post)
+    postPage comments language (frameContext language spanish `mappend` context) post
+
+-- The page of a post, before its links are made relative: the post in its
+-- frame, with the cards of its links, in the layout of the site.
+postPage :: Comments -> Language -> Context String -> Item String -> Compiler (Item String)
+postPage comments language context post =
+    framedPost language context post
+        >>= withLinkPreviews postCard
+        >>= withComments
+        >>= loadAndApplyTemplate "templates/default.html" context
+  where
+    withComments = case comments of
+        WithComments    -> loadAndApplyTemplate "templates/disqus.html" context
+        WithoutComments -> return
+
+-- The route of the page of the Spanish version of a post, when it has one.
+translationPage :: Identifier -> Compiler (Maybe FilePath)
+translationPage post = do
+    found <- getMatches (fromList [fromFilePath (translationOf (toFilePath post))])
+    case found of
+        [translation] -> getRoute translation
+        _             -> return Nothing
+
+-- "posts/translations/x.md" -> "es/posts/x.html": the address of the original,
+-- under the language of the translation.
+spanishRoute :: Routes
+spanishRoute = customRoute $ \translation ->
+    let path = toFilePath translation
+    in  languageTag Spanish </> (fromMaybe path (originalOf path) -<.> "html")
+
+-- The Spanish versions of the posts of a folder. Each is the page of its
+-- original, with the words translated: the page is framed as the original
+-- is, so its date, tags, picture, scripts and comments are those of the
+-- original.
+translationRules :: FilePath -> Comments -> Context String -> MediaManifest -> Rules ()
+translationRules folder comments context manifest =
+    match (translationsIn folder) $ do
+        route spanishRoute
+        compile $ do
+            page     <- getUnderlying
+            original <- originalPost page
+            words'   <- either (\problem -> fail (show page ++ ": " ++ problem)) return
+                            =<< (translatedFields <$> getMetadata original <*> getMetadata page)
+            here     <- getRoute page
+            there    <- getRoute original
+            body     <- responsiveImagesCompiler
+            let spanishContext = mconcat
+                    [ constField "title" (translatedTitle words')
+                    , foldMap (constField "description") (translatedDescription words')
+                    , constField "ai_assistance"
+                        (translationNotice ++ fromMaybe "" (translatedAiUse words'))
+                    , foldMap (constField "canonical" . canonicalUrl) here
+                    , frameContext Spanish there
+                    , context
+                    ]
+            framed <- postPage comments Spanish spanishContext (Item original (itemBody body))
+            -- The links of the page are made relative to its own address.
+            relativizeUrls (Item page (itemBody framed)) >>= serveBuiltMedia manifest
+
+-- The original of a translation: a personal post in English that exists.
+originalPost :: Identifier -> Compiler Identifier
+originalPost translation = do
+    original <- maybe (refuse "it is not in a folder of translations") (return . fromFilePath)
+                      (originalOf (toFilePath translation))
+    found    <- getMatches (fromList [original])
+    when (null found) $
+        refuse ("it is the translation of " ++ toFilePath original ++ ", which does not exist")
+    role     <- either refuse return . translationRole =<< getMetadata original
+    unless (role == Original) $
+        refuse ("its original " ++ toFilePath original ++ " is not a personal post in \
+                \English: only those have a Spanish version")
+    return original
+  where
+    refuse problem = fail (show translation ++ ": " ++ problem)
+
+-- The first words of the explanation of `ai_assistance` of every Spanish
+-- version, before the translated explanation of its original.
+translationNotice :: String
+translationNotice =
+    "<p>Este post fue originalmente escrito en inglés. Esta versión la tradujo un modelo de IA (Claude) \
+    \y fue revisada por mí. Las citas de libros son traducciones de la edición que leí.</p>\n"
+
+-- What a post is to translation: a personal post in English has a Spanish
+-- version, and a personal post in Spanish shows the model the voice of the
+-- author.
+translationRole :: Metadata -> Either String Role
+translationRole metadata = do
+    channel <- channelIn metadata
+    return $ case (channel, languageIn metadata) of
+        (Personal, English) -> Original
+        (Personal, Spanish) -> Sample
+        _                   -> Neither
+
+-- A published post that has a Spanish version must have one that the author
+-- accepted for the post as it is. The build that is published fails without
+-- it. The preview with the drafts only warns: it is where the author reads a
+-- translation before accepting it.
+checkTranslation :: Drafts -> Compiler ()
+checkTranslation drafts = do
+    post <- getUnderlying
+    role <- either (\problem -> fail (show post ++ ": " ++ problem)) return
+                . translationRole =<< getMetadata post
+    when (role == Original) $ do
+        bytes <- LBS.toStrict . itemBody <$> getResourceLBS
+        text  <- either (const (fail (show post ++ " is not UTF-8 text"))) return (T.decodeUtf8' bytes)
+        found <- getMatches (fromList [fromFilePath (translationOf (toFilePath post))])
+        front <- mapM getMetadata (listToMaybe found)
+        forM_ (unready (toFilePath post) (readiness text front)) $ \problem -> case drafts of
+            WithoutDrafts -> fail problem
+            -- Through the logger of the build: it keeps its lines apart from those
+            -- of the items that compile at the same time.
+            WithDrafts    -> do
+                logger <- compilerLogger <$> compilerAsk
+                unsafeCompiler (Logger.message logger ("[WARNING] " ++ problem))
+
 -- A post inside its frame: its date and its tags before it, and after it the
 -- invitation to the newsletter of its channel, as a form.
-framedPost :: Context String -> Item String -> Compiler (Item String)
-framedPost context post = do
+framedPost :: Language -> Context String -> Item String -> Compiler (Item String)
+framedPost language context post = do
     channel  <- channelOf (itemIdentifier post)
-    language <- languageOf (itemIdentifier post)
     let asked = invitation language channel
         invitationContext = mconcat
             [ constField "subscribe_heading"   (invitationHeading asked)
@@ -1237,6 +1469,7 @@ distributed channel post = do
 summaryWithLink :: Language -> Item String -> Compiler (Item String)
 summaryWithLink language post = do
     address <- addressOf post
+    spanish <- spanishAddressOf post
     asked   <- getMetadataField (itemIdentifier post) "description"
     case asked of
         Nothing -> fail (show (itemIdentifier post) ++ ": distribute is \"summary\" \
@@ -1244,6 +1477,7 @@ summaryWithLink language post = do
         Just description -> return . flip itemSetBody post . renderHtml $ do
             H.p (toHtml description)
             H.p (sentenceWithLink betterSeenAt address)
+            forM_ spanish (H.p . inSpanish)
   where
     betterSeenAt = case language of
         English -> "This post is better seen at "
@@ -1258,8 +1492,11 @@ summaryWithLink language post = do
 fullCopy :: Language -> Channel -> Item String -> Compiler (Item String)
 fullCopy language channel post = do
     address <- addressOf post
+    spanish <- spanishAddressOf post
     let asked  = invitation language channel
-        origin = boxed (sentenceWithLink readItAt address)
+        origin = boxed $ do
+            sentenceWithLink readItAt address
+            forM_ spanish $ \there -> H.br >> inSpanish there
         invite = boxed $ do
             H.strong (toHtml (invitationHeading asked))
             H.br
@@ -1303,6 +1540,16 @@ embedsAsLinks language = go
         English -> "Embedded from " ++ site ++ ": see it there."
         Spanish -> "Insertado desde " ++ site ++ ": míralo allá."
 
+-- The sentence of a copy that leads to the Spanish version of its post.
+inSpanish :: URI -> H.Html
+inSpanish address =
+    H.span ! A.lang "es" $ sentenceWithLink "También puedes leerlo en español: " address
+
+-- The address of the Spanish version of a post on the published site, when
+-- the post has one.
+spanishAddressOf :: Item a -> Compiler (Maybe URI)
+spanishAddressOf post = (>>= parseURI . canonicalUrl) <$> translationPage (itemIdentifier post)
+
 -- A sentence that ends with the address of a post, as a link to it.
 sentenceWithLink :: H.Html -> URI -> H.Html
 sentenceWithLink opening address = do
@@ -1327,14 +1574,15 @@ addressOf post = do
 wholePost :: Item String -> Compiler (Item String)
 wholePost post = do
     address     <- addressOf post
+    language    <- languageOf (itemIdentifier post)
     explanation <- getMetadataField (itemIdentifier post) "ai_assistance"
     tokenStyles <- either fail return . codeTokenStyles =<< loadBody "css/syntax.css"
     let portable = withUrls (absoluteFrom address)
                  . withTagList (selfStyled tokenStyles . scriptless address)
+        aiNote explanation = "\n<hr>\n<p><strong>" ++ frameAiHeading (frameWords language)
+                             ++ "</strong></p>\n" ++ explanation
     return (itemSetBody (closedCData (portable (itemBody post) ++ maybe "" aiNote explanation)) post)
   where
-    aiNote explanation =
-        "\n<hr>\n<p><strong>How AI was used in this post</strong></p>\n" ++ explanation
     -- The templates of the feed put the content in a CDATA section. This
     -- sequence would end the section, so it is split between two of them.
     closedCData = replaceAll "]]>" (const "]]]]><![CDATA[>")
@@ -1431,10 +1679,10 @@ separatedBy separator text = case break (== separator) text of
     (part, _ : rest) -> part : separatedBy separator rest
     (part, [])       -> [part]
 
--- https://groups.google.com/forum/#!searchin/hakyll/if$20class/hakyll/WGDYRa3Xg-w/nMJZ4KT8OZUJ 
-activeClassField :: Context a 
-activeClassField = functionField "activeClass" $ \[p] _ -> do 
-    path <- toFilePath <$> getUnderlying 
-    return $ if path == p then "active" else path 
+-- https://groups.google.com/forum/#!searchin/hakyll/if$20class/hakyll/WGDYRa3Xg-w/nMJZ4KT8OZUJ
+activeClassField :: Context a
+activeClassField = functionField "activeClass" $ \[p] _ -> do
+    path <- toFilePath <$> getUnderlying
+    return $ if path == p then "active" else path
 
 --------------------------------------------------------------------------------

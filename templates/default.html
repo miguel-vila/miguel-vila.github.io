@@ -25,6 +25,10 @@
         <meta name="robots" content="noindex">
         $endif$
         <link rel="canonical" href="$canonical$">
+        $if(translation_canonical)$
+        <link rel="alternate" hreflang="$page_lang$" href="$canonical$">
+        <link rel="alternate" hreflang="$translation_lang$" href="$translation_canonical$">
+        $endif$
         <meta property="og:url" content="$canonical$" />
         <meta property="og:site_name" content="invariante" />
         $if(published_date)$

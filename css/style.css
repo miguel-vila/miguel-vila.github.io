@@ -443,7 +443,8 @@ html.dark .theme__icon--dark {
     margin-bottom: 12px;
     padding-left: 0; }
 
-.info:nth-child(1) {
+/* The date row. The link to the other version of the post can come before it. */
+.info:first-of-type {
   margin-bottom: 7px; }
 
 /* A quote has no bar. A large opening quotation mark stands in the space that
