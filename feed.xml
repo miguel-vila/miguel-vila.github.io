@@ -235,12 +235,10 @@ increasing my <a href="https://en.wikipedia.org/wiki/VO2_max">VO2 max</a>. I cre
 training plan around my limitations: I can only train 30 minutes, twice a week
 (or more like: I’m only willing to do this much).</li>
 </ul>
-
 <hr>
 <p><strong>How AI was used in this post</strong></p>
 <p>This post used AI to improve its grammar and readability, and to write alt
-   text for images.</p>
-]]></content:encoded>
+   text for images.</p>]]></content:encoded>
     <pubDate>Thu, 31 Dec 2026 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2026-12-31-2026.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -387,12 +385,10 @@ two months, refining and extending it. It connects my intentions to actions more
 directly and quickly than <strong><code>cmd + tab</code></strong> and the pointer do. If you want to set
 up something similar, it’s very easy with the help of Claude or your favorite
 assistant.</p>
-
 <hr>
 <p><strong>How AI was used in this post</strong></p>
 <p>This post used AI to improve its grammar and readability. I used some custom
-   skills to record some of the GIFs and then censor them.</p>
-]]></content:encoded>
+   skills to record some of the GIFs and then censor them.</p>]]></content:encoded>
     <pubDate>Sat, 19 Dec 2026 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2026-12-19-hammerspoon.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -474,11 +470,9 @@ terrace rails, etc.</p>
 to know more about Montréal urban planning projects:</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/s8lCEHtPm1Q?si=gzd1Go1P0AYbwdZt" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
 </iframe>
-
 <hr>
 <p><strong>How AI was used in this post</strong></p>
-<p>This post used AI to improve its grammar and readability.</p>
-]]></content:encoded>
+<p>This post used AI to improve its grammar and readability.</p>]]></content:encoded>
     <pubDate>Fri, 31 Jul 2026 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2026-07-31-montreal.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -628,8 +622,7 @@ of “progress”.</p>
 </p>
 <p>A story about corruption, rent-seeking and scammers. This is the first book from
 Cory Doctorow I read so I’m not sure if it’s representative of how he writes. I
-liked it.</p>
-]]></content:encoded>
+liked it.</p>]]></content:encoded>
     <pubDate>Fri, 27 Dec 2024 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2024-12-27-2024-in-books.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -829,8 +822,7 @@ hacer de muchas formas”. Creo que es más importante enfatizar que estas son
 herramientas de comunicación y discusión: sirven para hacer más explicita la
 visión que tenemos en nuestras cabezas y compartirla con otras personas. El
 éxito de su uso depende de como se den las conversaciones que estos documentos
-inician.</p>
-]]></content:encoded>
+inician.</p>]]></content:encoded>
     <pubDate>Thu, 02 Feb 2023 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2023-02-02-design-docs.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -1043,8 +1035,7 @@ investment horizon is very short, but not much if it’s longer. This whole
 analysis is not very scientific or rigurous, but it seems to confirm some of the
 usual investment advice you hear.</p>
 <p>If you want to see the full code written for this post you can find it in <a href="https://github.com/miguel-vila/jupyter-notebooks/blob/master/finances/sp500.ipynb">this
-Jupyter notebook</a>. You will need to have installed the dependencies listed <a href="https://github.com/miguel-vila/jupyter-notebooks/blob/master/finances/requirements.txt">here</a></p>
-]]></content:encoded>
+Jupyter notebook</a>. You will need to have installed the dependencies listed <a href="https://github.com/miguel-vila/jupyter-notebooks/blob/master/finances/requirements.txt">here</a></p>]]></content:encoded>
     <pubDate>Tue, 08 Nov 2022 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2022-11-08-shiller.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -1124,8 +1115,7 @@ introducción básica a economía, con un tono un poco libertario. Se me hace qu
 hay que sopesarlas. Una vez más, sin ser un defensor del libre comercio, este libro sirve para entenderlos.</li>
 <li><a href="https://www.goodreads.com/book/show/18813923-democracy-at-work">“Democracy at Work: A Cure for Capitalism”</a>: Es en parte un
 recuento de los efectos negativos del capitalismo y al mismo tiempo una explicación sobre “Worker Self-Directed Enterprises” (WSDE). Estas son compañías dirigidas democráticamente por sus trabajadores y donde estos eligen qué hacer con las ganancias.</li>
-</ul>
-]]></content:encoded>
+</ul>]]></content:encoded>
     <pubDate>Sat, 01 Jan 2022 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2022-01-01-libros-2021.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -1281,8 +1271,7 @@ No surprise there given fs2 pre-dates ZIO.</p>
 <p>Maybe this is the killer feature of Functional Programming. Not so much anything about
 purity or parametricity. No need to talk about abstract stuff to see the value in this
 style of writing things. Just the easiness in which you can build complex logic flows
-without compromising efficiency or legibility.</p>
-]]></content:encoded>
+without compromising efficiency or legibility.</p>]]></content:encoded>
     <pubDate>Sat, 06 Mar 2021 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2021-03-06-functional-streams.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -1392,8 +1381,7 @@ pero siento que esto refleja una miopía mía, más que todo. Empecé a leer un 
 me pareció aburrido y un poco derivativo. Creo que este año voy a empezar leyendo algo de <a href="https://www.goodreads.com/author/show/1974702.Marvel_Moreno">Marvel Moreno</a>.</p>
 <p>En cosas de no ficción estoy leyendo cosas muy distintas, pero creo que algo de lo que quiero saber más es de economía y finanzas.
 En un canal de Youtube sobre finanzas mencionaron <a href="https://www.goodreads.com/book/show/20579803-pragmatic-capitalism">este</a> libro
-que parece bueno y corto.</p>
-]]></content:encoded>
+que parece bueno y corto.</p>]]></content:encoded>
     <pubDate>Sat, 02 Jan 2021 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2021-01-02-libros-2020.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -1499,8 +1487,7 @@ que parece bueno y corto.</p>
 <p>Sin embargo tuve que implementar la otra función para leer un vector de números a partir de un archivo de entrada. Creo que hice un poco de manejo paranoíco de errores (no es como si alguno de esos errores fuera a suceder intentando resolver estos problemas), pero quería aprender a manejar y unificar errores en Rust. Podría haber resuelto el problema usando <code>.unwrap</code> pero esa no era la idea.</p>
 <p>Lo más curioso que puedo notar es el <a href="https://doc.rust-lang.org/edition-guide/rust-2018/error-handling-and-panics/the-question-mark-operator-for-easier-error-handling.html">operador <code>?</code></a>, que sirve para “extraer” el valor de un <code>Result</code>. Cualquiera que venga de un lenguaje funcional reconece que esto es muy similar a como funcionan las monadas. Curiosamente creo que go-lang es famoso por tener un problema similar pero, hasta donde sé, no tienen alguna ayuda sintáctica como Rust.</p>
 <h2 id="conclusión">Conclusión</h2>
-<p>Eso es todo, creo que tengo que entender mucho mejor algunas cosas. El sistema de <em>borrowing</em> se me hace un poco complicado de interiorizar y desafortunadamente estoy acostumbrado a simplemente no pensar en eso. Es bueno entender cuál es la firma más general que necesita una función, y por qué. Por ejemplo si requiere <em>borrowing</em> o no, si es una referencia a una variable mutable o no, o si simplemente es una variable mutable. Hay cosas que me gustan, por ejemplo las cosas semi-funcionales como <code>Result</code> o <code>?</code> o los <em>enums</em>.</p>
-]]></content:encoded>
+<p>Eso es todo, creo que tengo que entender mucho mejor algunas cosas. El sistema de <em>borrowing</em> se me hace un poco complicado de interiorizar y desafortunadamente estoy acostumbrado a simplemente no pensar en eso. Es bueno entender cuál es la firma más general que necesita una función, y por qué. Por ejemplo si requiere <em>borrowing</em> o no, si es una referencia a una variable mutable o no, o si simplemente es una variable mutable. Hay cosas que me gustan, por ejemplo las cosas semi-funcionales como <code>Result</code> o <code>?</code> o los <em>enums</em>.</p>]]></content:encoded>
     <pubDate>Mon, 07 Dec 2020 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2020-12-07-aoc-rust-1.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -1574,8 +1561,7 @@ de los usos, puede resultar incómodo usar este API. Habría que propagar la ref
 <span id="cb3-15"><a href="https://invariante.co/posts/2020-11-19-un-refactor.html#cb3-15" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">map</span><span class="op">(</span>_<span class="op">.</span>_1<span class="op">)</span></span></code></pre></div>
 <p>A partir de ahí las instancias de <code>Client</code> contarán con una referencia fija y privada a una cola. Además serán libres de empujar mensajes a ella cuando requieran reportar una métrica, sin tener que obligar a los invocadores a que provean la cola correcta.</p>
 <p>Eso era todo, la lección principal es que uno no se tiene que aguantar APIs incómodos y que siempre hay forma de mejorarlos.</p>
-<p>Gracias a <a href="https://github.com/toxicafunk">toxicafunk</a> por permitirme contribuir esto y asistirme en el PR.</p>
-]]></content:encoded>
+<p>Gracias a <a href="https://github.com/toxicafunk">toxicafunk</a> por permitirme contribuir esto y asistirme en el PR.</p>]]></content:encoded>
     <pubDate>Thu, 19 Nov 2020 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2020-11-19-un-refactor.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -1742,8 +1728,7 @@ otros correos (como por ejemplo un correo de bienvenida apenas el usuario se
 registra), sin importar en qué orden lleguen, etc… . Esto gracias a la naturaleza
 declarativa de <em>reactive extensions</em>.</p>
 <p>Y eso fue todo. Todavía no he encontrado un uso en “producción” de <em>reactive extensions</em>
-pero para esto me pareció útil.</p>
-]]></content:encoded>
+pero para esto me pareció útil.</p>]]></content:encoded>
     <pubDate>Tue, 15 Aug 2017 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2017-08-15-rx-e2e.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -1762,8 +1747,7 @@ pero para esto me pareció útil.</p>
 <p>Ahora estoy intentando dejar de leer <em>blog posts</em>, o consumir material técnico a través de <em>Twitter</em>. Quiero concentrarme en leer libros y hacer tutoriales más profundos. Esto me recuerda <a href="https://lobste.rs/s/7wzss8/how_does_one_improve_as_intermediate">este</a> <em>thread</em> en <em>Lobsters</em>:</p>
 <p class="image__article">
 <img src="https://invariante.co/images/lobsters-thread.png" style="display: block; margin-left: auto; margin-right: auto; padding: 0.5em; width: 85%;">
-</p>
-]]></content:encoded>
+</p>]]></content:encoded>
     <pubDate>Sat, 08 Apr 2017 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2017-04-08-que-he-hecho-esta-semana.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -1781,8 +1765,7 @@ pero para esto me pareció útil.</p>
 <div data-align="center">
 <iframe height="405" width="590" frameborder="0" allowtransparency="true" scrolling="no" src="https://www.strava.com/activities/864314307/embed/296ca82217f1d389b0db5baa6f6f1b284543398c">
 </iframe>
-</div>
-]]></content:encoded>
+</div>]]></content:encoded>
     <pubDate>Wed, 01 Mar 2017 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2017-03-01-que-he-hecho-esta-semana.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -1815,8 +1798,7 @@ pero para esto me pareció útil.</p>
 </div>
 
 <p>Ví <a href="http://www.imdb.com/title/tt4645330/"><em>Denial</em></a> sobre el juicio por difamación de David Irving, un negacionista del holocausto. El título tiene multiples connotaciones. Por una parte está la obvia sobre los negacionistas del holocausto. Pero también hay otras instancias: la del racista que jura no serlo y la de la historiadora, Deborah Lipstadt, que decide negarse su derecho a expresarse para que los abogados puedan hacer su trabajo. Me quedo con la escena en la que conversan esto último.</p>
-<p>Este Domingo no salí en bici con mis amigos. Uno de ellos no iba a poder ir entonces creo que esto nos sirvió de excusa a los demás para no salir. Con sinceridad fue más pereza que otra cosa.</p>
-]]></content:encoded>
+<p>Este Domingo no salí en bici con mis amigos. Uno de ellos no iba a poder ir entonces creo que esto nos sirvió de excusa a los demás para no salir. Con sinceridad fue más pereza que otra cosa.</p>]]></content:encoded>
     <pubDate>Sun, 29 Jan 2017 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2017-01-29-que-he-hecho-esta-semana.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -1843,8 +1825,7 @@ pero para esto me pareció útil.</p>
 <iframe height="405" width="590" frameborder="0" allowtransparency="true" scrolling="no" src="https://www.strava.com/activities/841168623/embed/63f41d67cd30d09b2f5ea52062756630ccfee259">
 </iframe>
 </div>
-<p>Últimamente he estado pensando mucho en esa idea de los rendimientos decrecientes (o <a href="https://en.wikipedia.org/wiki/Diminishing_returns"><em>diminishing returns</em></a> en inglés). La idea, aplicada a procesos de aprendizaje, es que a medida que uno “sube” de nivel empieza a dejar de sentir los mismos “retornos de inversión”, es decir deja de sentir que ha aprendido tanto como antes. Creo que eso me empezó a pasar hace un tiempo. Subí un poquito de nivel en cosas que me interesaban y me descuidé por que no sentía el mismo efecto con lo poco nuevo que aprendía. O tal vez esta sea mi forma de racionalizar mi mediocridad o pereza. Quién sabe. De algo estoy seguro: eso mismo no me está pasando con la cicla. Simplemente en eso me estanqué.</p>
-]]></content:encoded>
+<p>Últimamente he estado pensando mucho en esa idea de los rendimientos decrecientes (o <a href="https://en.wikipedia.org/wiki/Diminishing_returns"><em>diminishing returns</em></a> en inglés). La idea, aplicada a procesos de aprendizaje, es que a medida que uno “sube” de nivel empieza a dejar de sentir los mismos “retornos de inversión”, es decir deja de sentir que ha aprendido tanto como antes. Creo que eso me empezó a pasar hace un tiempo. Subí un poquito de nivel en cosas que me interesaban y me descuidé por que no sentía el mismo efecto con lo poco nuevo que aprendía. O tal vez esta sea mi forma de racionalizar mi mediocridad o pereza. Quién sabe. De algo estoy seguro: eso mismo no me está pasando con la cicla. Simplemente en eso me estanqué.</p>]]></content:encoded>
     <pubDate>Mon, 23 Jan 2017 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2017-01-23-que-he-hecho-esta-semana.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -2068,8 +2049,7 @@ pero para esto me pareció útil.</p>
 <span id="cb12-22"><a href="https://invariante.co/posts/2017-01-12-gol-in-elm.html#cb12-22" aria-hidden="true" tabindex="-1"></a>                <span class="op">|&gt;</span> <span class="dt">Maybe</span><span class="op">.</span><span class="fu">map</span> (\color <span class="ot">-&gt;</span> region <span class="ot">=&gt;</span> color)</span>
 <span id="cb12-23"><a href="https://invariante.co/posts/2017-01-12-gol-in-elm.html#cb12-23" aria-hidden="true" tabindex="-1"></a>        )</span></code></pre></div>
 <h2 id="conclusion">Conclusion</h2>
-<p>This was a fun exercise! I enjoyed very much programming in Elm! This exercise didn’t have too many side effects, though. Just the random grid generation so I don’t know if that model scales to “real” applications. Also this project didn’t involve that much component composition (not only composing the views but also the <code>update</code> functions and the <code>Model</code> types). Nevertheless, Elm is a very cool language and the Elm architecture is fun to follow. I’m not sure if it allows all the kind of patterns that can arise when building more complex applications. But unlike, say Angular, you can understand what’s going at each part of your application. No magic binding or anything like that. I don’t think I will use Elm at my job but I hope to learn more about it in the future.</p>
-]]></content:encoded>
+<p>This was a fun exercise! I enjoyed very much programming in Elm! This exercise didn’t have too many side effects, though. Just the random grid generation so I don’t know if that model scales to “real” applications. Also this project didn’t involve that much component composition (not only composing the views but also the <code>update</code> functions and the <code>Model</code> types). Nevertheless, Elm is a very cool language and the Elm architecture is fun to follow. I’m not sure if it allows all the kind of patterns that can arise when building more complex applications. But unlike, say Angular, you can understand what’s going at each part of your application. No magic binding or anything like that. I don’t think I will use Elm at my job but I hope to learn more about it in the future.</p>]]></content:encoded>
     <pubDate>Thu, 12 Jan 2017 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2017-01-12-gol-in-elm.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -2091,8 +2071,7 @@ pero para esto me pareció útil.</p>
 </blockquote>
 <p>Estos eventos (Brexit y Trump) hacen eco con la “sorpresa” que para algunos resultó el voto negativo en el plebiscito aquí en Colombia. Me da un poco de miedo como esto se refleja en nuestro país. En las elecciones de 2018 un tipo nefasto como Ordoñez se va a presentar y probablemente va a ganar. La izquierda va a presentarse con varios candidatos, fragmentando cualquier posibilidad real de hacerle frente a Ordoñez. Y esto será por que cada una de esas fuerzas opositoras van a ser incapaces de unirse, de “renunciar” a sus propios principios para combatir algo más dañino. Y al final Ordoñez ganará y la gente seguirá expresando su descontento, de forma única y original, en innumerables <em>tweets</em> o <em>posts</em> de Facebook.</p>
 <p>También estoy haciendo un <a href="https://www.coursera.org/learn/neural-networks/">curso sobre redes neuronales</a> en Coursera. Esta semana (la segunda del curso) fué sobre aprendizaje con <a href="https://en.wikipedia.org/wiki/Perceptron"><em>perceptrones</em></a>. Esta semana fue como fácil. Supongo que es por que apenas está empezando. La próxima va a ser sobre <em>backpropagation</em> y si recuerdo bien este fué uno de los temas más difíciles en el curso de <a href="https://www.coursera.org/learn/machine-learning">Machine Learning</a> también de Coursera.</p>
-<p>Por último, mañana voy a empezar a trabajar remotamente. Todavía no hemos cuadrado como va a ser mi horario dada la diferencia horaria que existe con Reino Unido. Tentativamente espero trabajar de 7am a 4pm.</p>
-]]></content:encoded>
+<p>Por último, mañana voy a empezar a trabajar remotamente. Todavía no hemos cuadrado como va a ser mi horario dada la diferencia horaria que existe con Reino Unido. Tentativamente espero trabajar de 7am a 4pm.</p>]]></content:encoded>
     <pubDate>Sun, 08 Jan 2017 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2017-01-08-que-hecho-esta-semana.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -2209,8 +2188,7 @@ pero para esto me pareció útil.</p>
 <span id="cb4-27"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-27" aria-hidden="true" tabindex="-1"></a>    insts</span>
 <span id="cb4-28"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <h2 id="conclusions">Conclusions</h2>
-<p>This top-down approach has the disadvantage that it may consume more memory than we need (if we are just interested in the maximum / minimum value). But for the kind of problems where we <em>need</em> to have all the decisions then it’s worth it anyway. It produces very clear and declarative code. The only disadvantage I can think of is that it may produce stack-overflows for large inputs.</p>
-]]></content:encoded>
+<p>This top-down approach has the disadvantage that it may consume more memory than we need (if we are just interested in the maximum / minimum value). But for the kind of problems where we <em>need</em> to have all the decisions then it’s worth it anyway. It produces very clear and declarative code. The only disadvantage I can think of is that it may produce stack-overflows for large inputs.</p>]]></content:encoded>
     <pubDate>Tue, 03 Jan 2017 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -2477,8 +2455,7 @@ $$</span></p>
 <div class="note-content">
 <p>Gracias a Jose Romero por sus comentarios en un borrador de este artículo.</p>
 </div>
-</div>
-]]></content:encoded>
+</div>]]></content:encoded>
     <pubDate>Mon, 02 Jan 2017 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2017-01-02-dp-with-fp.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -2510,8 +2487,7 @@ $$</span></p>
 <li><a href="https://www.amazon.com/dp/0553418815/">Weapons of Math Destruction: How Big Data Increases Inequality and Threatens Democracy</a></li>
 <li><a href="https://www.amazon.com/dp/B0040JHNQG/">A Guide to the Good Life: The Ancient Art of Stoic Joy</a></li>
 </ul>
-<p>Ojalá todo esto no resulte demasiado ambicioso y eventualmente logre terminar más de lo que leí este año.</p>
-]]></content:encoded>
+<p>Ojalá todo esto no resulte demasiado ambicioso y eventualmente logre terminar más de lo que leí este año.</p>]]></content:encoded>
     <pubDate>Sat, 31 Dec 2016 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2016-12-31-lecturas.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -2534,8 +2510,7 @@ $$</span></p>
 <li><strong>Mejorar mi inglés hablado:</strong> creo que durante RC mi nivel de inglés hablado mejoró pero creo que todavía me falta mucho por avanzar. Quiero eliminar esos fracciones de segundo en las que estoy pensando “¿como puedo hacer para expresar en inglés lo que quiero decir?”. Quiero eventualmente “pensar en inglés” y tener discusiones tan fluidas como en español.</li>
 <li><strong>Escribir con más frecuencia en el blog:</strong> Aunque sean estupideces y ojalá que no sean solo cosas técnicas.</li>
 <li><strong>Ser más productivo:</strong> Quiero al final del próximo año ver esta lista de cosas y poder decir que hice un avance en la mayoría de ellas. Siento que no soy tan productivo como debería (¿podría?) ser y que me falta disciplina. Por un tiempo he estado en un punto de “conformismo” que me ha permitido estancarme sin que me “duela”. Por lo tanto quiero tener “mejores practicas” con respecto a mi productividad.</li>
-</ul>
-]]></content:encoded>
+</ul>]]></content:encoded>
     <pubDate>Thu, 29 Dec 2016 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2016-12-29-algunas-cosa-para-el-2017.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -2785,8 +2760,7 @@ $$</span></p>
 <li>En Scala: <a href="https://github.com/scala/scala-parser-combinators">uno de la librería estándar</a> y <a href="http://www.lihaoyi.com/fastparse/">FastParse</a></li>
 <li>En Haskell: <a href="https://wiki.haskell.org/Parsec">Parsec</a> y también está <a href="https://hackage.haskell.org/package/attoparsec">Attoparsec</a></li>
 </ul>
-<p>Una forma alternativa (no funcional) de <em>parsear</em> es <a href="https://en.wikipedia.org/wiki/Recursive_descent_parser">esta</a>.</p>
-]]></content:encoded>
+<p>Una forma alternativa (no funcional) de <em>parsear</em> es <a href="https://en.wikipedia.org/wiki/Recursive_descent_parser">esta</a>.</p>]]></content:encoded>
     <pubDate>Wed, 23 Nov 2016 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2016-11-23-parseando-con-funciones.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -2795,8 +2769,7 @@ $$</span></p>
     <title>Towards an applicative-for macro</title>
     <link>https://invariante.co/posts/2016-10-09-towards-an-applicative-for-macro.html</link>
     <description><![CDATA[The first steps on building a macro that calls Applicative's functions when possible]]></description>
-    <content:encoded><![CDATA[<p>This post is a Jupyter notebook that you can find <a href="https://invariante.co/jupyter_notebooks/towards-an-applicative-macro-1.html">here</a></p>
-]]></content:encoded>
+    <content:encoded><![CDATA[<p>This post is a Jupyter notebook that you can find <a href="https://invariante.co/jupyter_notebooks/towards-an-applicative-macro-1.html">here</a></p>]]></content:encoded>
     <pubDate>Sun, 09 Oct 2016 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2016-10-09-towards-an-applicative-for-macro.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -2822,8 +2795,7 @@ $$</span></p>
 <p>That is: word analogies can be modeled as vector translations!</p>
 <p>About last week:</p>
 <p>I decided to change to something completely different. I started to write a Scheme interpreter by following <a href="https://en.wikibooks.org/wiki/Write_Yourself_a_Scheme_in_48_Hours">this</a> tutorial. By the way: I don’t recommend that tutorial unless you know some Haskell beforehand. It assumes you know a good deal of things about Haskell and spends little or no time explaining concepts. So far I’ve learned about <a href="https://wiki.haskell.org/Existential_type">existential types</a> and how to make useful test helpers based on the suggestion of another recurser (<a href="https://github.com/miguel-vila/scheme-in-haskell/blob/cd333bfa1f777f962a702ffa86683b81f7aa59af/test/EvalSpec.hs#L17-L23">for example</a>). Unlike the raft project I can advance very quickly with this. I hope to finish it next week and maybe do some additional things afterwards like supporting macros or a more interactive REPL.</p>
-<p>I also want to learn about operating systems. I was trying to follow the <a href="http://intermezzos.github.io/">intermezzos</a> tutorial but I got stuck at some point trying to use a forked version of rust’s libcore (I don’t remember all the details of the specific issue). So I decided to follow <a href="http://os.phil-opp.com/">this</a> other tutorial in the same vein and now I can print to the screen using rust. All these tutorials also assume you should know some things beforehand. I haven’t wrapped my head around pagination so I’m trying to read about it. I know I can continue to do the things that the tutorial says but I want to understand better some of the details.</p>
-]]></content:encoded>
+<p>I also want to learn about operating systems. I was trying to follow the <a href="http://intermezzos.github.io/">intermezzos</a> tutorial but I got stuck at some point trying to use a forked version of rust’s libcore (I don’t remember all the details of the specific issue). So I decided to follow <a href="http://os.phil-opp.com/">this</a> other tutorial in the same vein and now I can print to the screen using rust. All these tutorials also assume you should know some things beforehand. I haven’t wrapped my head around pagination so I’m trying to read about it. I know I can continue to do the things that the tutorial says but I want to understand better some of the details.</p>]]></content:encoded>
     <pubDate>Sun, 18 Sep 2016 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2016-09-18-weeks-4-5-at-rc.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -2863,8 +2835,7 @@ $$</span></p>
 <li>I finished the <a href="http://intermezzos.github.io/book/booting-up.html">Booting up</a> chapter of IntermezzOS.</li>
 <li>I wrote very little code of my Rust IRC server.</li>
 </ul>
-<p>And in other news: I’ve been attending a daily guided meditation group. Ten years ago Miguel would have laughed at the idea. I’ve been reading about that mindfulness thing and it sounds interesting. Also I started to read again “Gödel, Escher, Bach” during my commute (in spanish, I don’t think I’d be able to ingest that much abstraction in english). Hopefully this time I will be able to finish it.</p>
-]]></content:encoded>
+<p>And in other news: I’ve been attending a daily guided meditation group. Ten years ago Miguel would have laughed at the idea. I’ve been reading about that mindfulness thing and it sounds interesting. Also I started to read again “Gödel, Escher, Bach” during my commute (in spanish, I don’t think I’d be able to ingest that much abstraction in english). Hopefully this time I will be able to finish it.</p>]]></content:encoded>
     <pubDate>Sat, 03 Sep 2016 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2016-09-03-week-3-at-rc.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -2900,8 +2871,7 @@ $$</span></p>
 <li><p>Started reading the <a href="http://intermezzos.github.io/book/">IntermezzOS book</a>.</p></li>
 <li><p>Watched the first lecture of <a href="http://rust-class.org/">this</a> class and started to solve the <a href="http://rust-class.org/pages/ps1.html">first programming assignment</a>.</p></li>
 </ul>
-<p>My main objective for next week will be to organize better my time. I will try to <em>really</em> start on the Raft project, pair-program with more people and do some algorithm problems.</p>
-]]></content:encoded>
+<p>My main objective for next week will be to organize better my time. I will try to <em>really</em> start on the Raft project, pair-program with more people and do some algorithm problems.</p>]]></content:encoded>
     <pubDate>Sat, 27 Aug 2016 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2016-08-27-week-2-at-rc.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -2918,8 +2888,7 @@ $$</span></p>
 <p>Right now <a href="http://ssfrr.com/">Spencer Russell</a> is taking some time as a resident at RC. I told him I wanted to learn some concurrency in C, which is an area he has some experience on. First thing I did was implement a very simple thread-safe queue. After that I decided to expand the project to implement a small actors library on top of that. I paired with Spencer to do this and <a href="https://github.com/miguel-vila/silly-actors/tree/8e36160c87b9e6f719b7ac75a08e54c6d9a6e2d4">this</a> is what I have at the moment. So far I’ve learnt a lot from Spencer: some things are very C-related and others things about concurrency, design and memory management. I realized it would be better to learn some of the C things by reading some book and this <a href="http://c.learncodethehardway.org/book/">one</a> looks good (Note: just over the weekend, before I published this post, the book stopped being available online for free).</p>
 <p>Right now I’m having a bug with an example I wrote for the small actors library and I’m trying to find the cause. First I used the good old <code>printf</code> but it looks like using <code>gdb</code> is a better idea (some of these simple things go over my head). Thanks to a fellow recurser I’ve learnt to do some basic things with it and I think it’s a good starting point to find the bug’s cause.</p>
 <p>Besides my silly C adventures I’m trying to learn Rust. So far the hardest thing I’ve found is the ownership system which is a feature of Rust’s type system. I think it’s intended to prevent wrong memory accesses (goodbye segfaults?) and maybe also make it safer for concurrency (avoid sharing the same memory location amongst diferent threads?).</p>
-<p>Also I finished reading very quickly the <a href="https://raft.github.io/">Raft</a> article and I have a very general view of the algorithm. Next week I would like to try reading it again while drafting a possible implementation.</p>
-]]></content:encoded>
+<p>Also I finished reading very quickly the <a href="https://raft.github.io/">Raft</a> article and I have a very general view of the algorithm. Next week I would like to try reading it again while drafting a possible implementation.</p>]]></content:encoded>
     <pubDate>Mon, 22 Aug 2016 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2016-08-22-first-week-at-rc.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -2929,8 +2898,7 @@ $$</span></p>
     <link>https://invariante.co/posts/2016-08-15-day-3.html</link>
     <description><![CDATA[Día 3]]></description>
     <content:encoded><![CDATA[<p><img src="https://invariante.co/images/rc-days/3-1.jpg" class="photo">
-<img src="https://invariante.co/images/rc-days/3-2.jpg" class="photo"></p>
-]]></content:encoded>
+<img src="https://invariante.co/images/rc-days/3-2.jpg" class="photo"></p>]]></content:encoded>
     <pubDate>Mon, 15 Aug 2016 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2016-08-15-day-3.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -2942,8 +2910,7 @@ $$</span></p>
     <content:encoded><![CDATA[<p><img src="https://invariante.co/images/rc-days/1-1.jpg" class="photo">
 <img src="https://invariante.co/images/rc-days/1-2.jpg" class="photo">
 <img src="https://invariante.co/images/rc-days/1-3.jpg" class="photo">
-<img src="https://invariante.co/images/rc-days/1-4.jpg" class="photo"></p>
-]]></content:encoded>
+<img src="https://invariante.co/images/rc-days/1-4.jpg" class="photo"></p>]]></content:encoded>
     <pubDate>Sat, 13 Aug 2016 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2016-08-13-day-1.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -2952,8 +2919,7 @@ $$</span></p>
     <title>Día 0</title>
     <link>https://invariante.co/posts/2016-08-12-day-0.html</link>
     <description><![CDATA[Día 0]]></description>
-    <content:encoded><![CDATA[<p><img src="https://invariante.co/images/rc-days/0.jpg" class="photo"></p>
-]]></content:encoded>
+    <content:encoded><![CDATA[<p><img src="https://invariante.co/images/rc-days/0.jpg" class="photo"></p>]]></content:encoded>
     <pubDate>Fri, 12 Aug 2016 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2016-08-12-day-0.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -2962,8 +2928,7 @@ $$</span></p>
     <title>Día -1</title>
     <link>https://invariante.co/posts/2016-08-11-day-minus-1.html</link>
     <description><![CDATA[Día -1]]></description>
-    <content:encoded><![CDATA[<p><img src="https://invariante.co/images/rc-days/-1.jpg" class="photo"></p>
-]]></content:encoded>
+    <content:encoded><![CDATA[<p><img src="https://invariante.co/images/rc-days/-1.jpg" class="photo"></p>]]></content:encoded>
     <pubDate>Thu, 11 Aug 2016 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2016-08-11-day-minus-1.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -3323,8 +3288,7 @@ $$</span></p>
 </div>
 <h2 id="concluyendo">Concluyendo</h2>
 <p>Hay muchas más cosas por decir sobre los futuros, sobre las decisiones de diseño y sobre qué tipo de lógica permiten separar. Pero para concluir tal vez valga la pena decir que el objetivo de desarmar los futuros es saber cómo usarlos de una mejor forma y eliminar un poco de la “magia” que uno puede atribuirles cuando se usan.</p>
-<p>Cualquier comentario, sugerencia o corrección son bienvenidos.</p>
-]]></content:encoded>
+<p>Cualquier comentario, sugerencia o corrección son bienvenidos.</p>]]></content:encoded>
     <pubDate>Sun, 05 Jun 2016 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2016-06-05-desarmando-futuros-promesas.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -3519,8 +3483,7 @@ Traverse[List].traverse_(list)(g)
 <p>Pueden ver los evaluadores de las otras expresiones <a href="https://github.com/miguel-vila/understanding-computation/blob/master/src/main/scala/understanding_computation/chapter2/ast/Expression.scala">acá</a>, aunque tal vez el código no esté tan organizado.</p>
 <h2 id="concluyendo">Concluyendo</h2>
 <p>Por supuesto es discutible si todo esto es mas legible que lo que teníamos antes. Creo que en ocasiones al discutir estas cosas confundimos legibilidad con familiaridad. Para una persona que no esté familiarizada con estos patrones este código puede resultar abstracto, pero eso no quiere decir que no sea legible. Muchos patrones funcionales no son tan complicados, son formalizaciones de cosas que veníamos haciendo en otros lenguajes. Y una vez nos familiarizamos con estos patrones los encontramos legibles y hasta naturales.</p>
-<p>En la próxima entrada vamos a ver como leer una cadena de texto (el contenido de un archivo por ejemplo) para convertirlo en un arbol de sintáxis de nuestro lenguaje.</p>
-]]></content:encoded>
+<p>En la próxima entrada vamos a ver como leer una cadena de texto (el contenido de un archivo por ejemplo) para convertirlo en un arbol de sintáxis de nuestro lenguaje.</p>]]></content:encoded>
     <pubDate>Tue, 29 Mar 2016 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2016-03-29-construyendo-un-pequeno-lenguaje-2.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -3875,8 +3838,7 @@ TypeError: cannot concatenate 'str' and 'int' objects
 <p>Lo mismo se puede hacer para otros tipos de expresiones. Pueden ver en detalle este otro acercamiento <a href="https://github.com/miguel-vila/understanding-computation/blob/master/src/main/scala/understanding_computation/chapter2/execution/operational_semantics/SmallStepSemantics.scala#L9">acá</a> (aunque admito que el código no está tan organizado y se le podrían hacer mejoras).</p>
 <p>La ventaja de este acercamiento es que es mas eficiente en el uso del <em>stack</em>. El acercamiento de <strong><em>big-step semantics</em></strong> realiza muchas llamadas recursivas que podrían llenar el <em>stack</em> para programas grandes. En contraste el acercamiento de <strong><em>small-step semantics</em></strong> es iterativo.</p>
 <h2 id="concluyendo">Concluyendo</h2>
-<p>Gran parte de este <em>post</em> toma como base el capítulo 2 del libro <a href="http://computationbook.com/">Understanding Computation</a>, donde hacen un ejercicio similar. En los próximos <em>posts</em> vamos a desviarnos un poco. Primero vamos a ver una formulación alterna de lo que acabamos de hacer, que aprovecha un patrón común en programación funcional. Y después vamos a ver un tema que no es detallado en ése capítulo: cómo construir un objeto de tipo <code>Exp[V]</code> a partir de una cadena de caracteres, es decir el “<em>parseo</em>”.</p>
-]]></content:encoded>
+<p>Gran parte de este <em>post</em> toma como base el capítulo 2 del libro <a href="http://computationbook.com/">Understanding Computation</a>, donde hacen un ejercicio similar. En los próximos <em>posts</em> vamos a desviarnos un poco. Primero vamos a ver una formulación alterna de lo que acabamos de hacer, que aprovecha un patrón común en programación funcional. Y después vamos a ver un tema que no es detallado en ése capítulo: cómo construir un objeto de tipo <code>Exp[V]</code> a partir de una cadena de caracteres, es decir el “<em>parseo</em>”.</p>]]></content:encoded>
     <pubDate>Sun, 20 Mar 2016 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2016-03-20-construyendo-un-pequeno-lenguaje-1.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -4025,8 +3987,7 @@ TypeError: cannot concatenate 'str' and 'int' objects
 <span id="cb21-12"><a href="https://invariante.co/posts/2016-03-15-construyendo-un-pequeno-lenguaje-0.html#cb21-12" aria-hidden="true" tabindex="-1"></a>  <span class="op">)</span></span>
 <span id="cb21-13"><a href="https://invariante.co/posts/2016-03-15-construyendo-un-pequeno-lenguaje-0.html#cb21-13" aria-hidden="true" tabindex="-1"></a><span class="op">)</span></span></code></pre></div>
 <h2 id="concluyendo">Concluyendo</h2>
-<p>Hasta ahora solo hemos definido un montón de tipos que nos permiten construir expresiones que representan programas en nuestro lenguaje. Como se podrán imaginar el siguiente paso es construir el evaluador, que será el tema del próximo <em>post</em>. Tal vez incluso se podrán imaginar como es que se hace esta transformación.</p>
-]]></content:encoded>
+<p>Hasta ahora solo hemos definido un montón de tipos que nos permiten construir expresiones que representan programas en nuestro lenguaje. Como se podrán imaginar el siguiente paso es construir el evaluador, que será el tema del próximo <em>post</em>. Tal vez incluso se podrán imaginar como es que se hace esta transformación.</p>]]></content:encoded>
     <pubDate>Tue, 15 Mar 2016 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2016-03-15-construyendo-un-pequeno-lenguaje-0.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
