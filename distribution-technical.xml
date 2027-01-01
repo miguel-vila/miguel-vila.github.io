@@ -13,7 +13,7 @@
     <title>From thought to screen in a few keystrokes with Hammerspoon</title>
     <link>https://invariante.co/posts/2026-12-19-hammerspoon.html</link>
     <description><![CDATA[How I replaced a lot of typing and scrolling with Hammerspoon menus]]></description>
-    <content:encoded><![CDATA[<div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:0 0 1.5em">Read this article on my site: <a href="https://invariante.co/posts/2026-12-19-hammerspoon.html">https://invariante.co/posts/2026-12-19-hammerspoon.html</a>.</div><p>Opening the DynamoDB console of one of our production AWS accounts used to take
+    <content:encoded><![CDATA[<div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:1.5em 0">Read this article on my site: <a href="https://invariante.co/posts/2026-12-19-hammerspoon.html">https://invariante.co/posts/2026-12-19-hammerspoon.html</a>.</div><p>Opening the DynamoDB console of one of our production AWS accounts used to take
 me about 31 seconds: a launcher, a bookmark, and a long list of accounts to
 scroll through. Now, using Hammerspoon, it takes about 9 seconds. Here are both
 ways, started at the same moment:</p>
@@ -154,7 +154,7 @@ assistant.</p>
 <hr>
 <p><strong>How AI was used in this post</strong></p>
 <p>This post used AI to improve its grammar and readability. I used some custom
-   skills to record some of the GIFs and then censor them.</p><div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:1.5em 0 0"><strong>Get my technical posts by email</strong><br>This is the newsletter of my technical posts, like this one. <a href="https://buttondown.com/miguel-vila">Subscribe</a>.</div>]]></content:encoded>
+   skills to record some of the GIFs and then censor them.</p><div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:1.5em 0"><strong>Get my technical posts by email</strong><br>This is the newsletter of my technical posts, like this one. <a href="https://buttondown.com/miguel-vila">Subscribe</a>.</div>]]></content:encoded>
     <pubDate>Sat, 19 Dec 2026 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2026-12-19-hammerspoon.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -172,7 +172,7 @@ assistant.</p>
     <title>The unreasonable effectiveness of functional streams</title>
     <link>https://invariante.co/posts/2021-03-06-functional-streams.html</link>
     <description><![CDATA[On the unreasonable effectiveness of functional streams]]></description>
-    <content:encoded><![CDATA[<div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:0 0 1.5em">Read this article on my site: <a href="https://invariante.co/posts/2021-03-06-functional-streams.html">https://invariante.co/posts/2021-03-06-functional-streams.html</a>.</div><p>Recently we had an interesting problem to solve which involved some “file” processing.</p>
+    <content:encoded><![CDATA[<div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:1.5em 0">Read this article on my site: <a href="https://invariante.co/posts/2021-03-06-functional-streams.html">https://invariante.co/posts/2021-03-06-functional-streams.html</a>.</div><p>Recently we had an interesting problem to solve which involved some “file” processing.</p>
 <p>We will be processing a large file stored in <a href="https://aws.amazon.com/s3/">S3</a>.
 We estimate it’s going to be very large, so just downloading it and reading it line by
 line won’t be feasible. Instead, we thought we could use
@@ -319,7 +319,7 @@ No surprise there given fs2 pre-dates ZIO.</p>
 <p>Maybe this is the killer feature of Functional Programming. Not so much anything about
 purity or parametricity. No need to talk about abstract stuff to see the value in this
 style of writing things. Just the easiness in which you can build complex logic flows
-without compromising efficiency or legibility.</p><div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:1.5em 0 0"><strong>Get my technical posts by email</strong><br>This is the newsletter of my technical posts, like this one. <a href="https://buttondown.com/miguel-vila">Subscribe</a>.</div>]]></content:encoded>
+without compromising efficiency or legibility.</p><div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:1.5em 0"><strong>Get my technical posts by email</strong><br>This is the newsletter of my technical posts, like this one. <a href="https://buttondown.com/miguel-vila">Subscribe</a>.</div>]]></content:encoded>
     <pubDate>Sat, 06 Mar 2021 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2021-03-06-functional-streams.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
@@ -337,7 +337,7 @@ without compromising efficiency or legibility.</p><div style="background:#f6f6f6
     <title>Solving Dynamic Programming problems using Functional Programming (Redux)</title>
     <link>https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html</link>
     <description><![CDATA[How to implement Dynamic Programming algorithms using Functional Programming]]></description>
-    <content:encoded><![CDATA[<div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:0 0 1.5em">Read this article on my site: <a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html">https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html</a>.</div><h2 id="going-top-down">Going top-down</h2>
+    <content:encoded><![CDATA[<div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:1.5em 0">Read this article on my site: <a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html">https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html</a>.</div><h2 id="going-top-down">Going top-down</h2>
 <p>Going back to <a href="https://miguel-vila.github.io/posts/2017-01-02-dp-with-fp.html">solving Dynamic Programming (DP) problems by using Functional Programming</a> I found <a href="http://jelv.is/blog/Lazy-Dynamic-Programming/">this</a> article. In the article they describe a way to solve DP problems in a top-down fashion by using laziness. Scala doesn’t have the same lazy semantics as Haskell. If we are going to try to follow their same approach we are going to need a lazy array: an array whose elements are computed just when they are needed. Here’s a very simple implementation of that idea:</p>
 <div class="sourceCode" id="cb1"><pre style="background:#efefef;color:#1a1a1a;border:1px solid #000;padding:1em;white-space:pre-wrap;overflow-wrap:anywhere" class="sourceCode scala"><code style="background:transparent;color:inherit" class="sourceCode scala"><span id="cb1-1"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-1" aria-hidden="true" tabindex="-1"></a><span style="color:#007020;font-weight:bold" class="kw">class</span> LazyVector<span class="op">[</span>A<span class="op">](</span>thunks<span class="op">:</span> <span class="ex">Vector</span><span class="op">[()</span> <span class="op">=&gt;</span> A<span class="op">])</span> <span class="op">{</span></span>
 <span id="cb1-2"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb1-2" aria-hidden="true" tabindex="-1"></a>    </span>
@@ -445,7 +445,7 @@ without compromising efficiency or legibility.</p><div style="background:#f6f6f6
 <span id="cb4-27"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-27" aria-hidden="true" tabindex="-1"></a>    insts</span>
 <span id="cb4-28"><a href="https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <h2 id="conclusions">Conclusions</h2>
-<p>This top-down approach has the disadvantage that it may consume more memory than we need (if we are just interested in the maximum / minimum value). But for the kind of problems where we <em>need</em> to have all the decisions then it’s worth it anyway. It produces very clear and declarative code. The only disadvantage I can think of is that it may produce stack-overflows for large inputs.</p><div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:1.5em 0 0"><strong>Get my technical posts by email</strong><br>This is the newsletter of my technical posts, like this one. <a href="https://buttondown.com/miguel-vila">Subscribe</a>.</div>]]></content:encoded>
+<p>This top-down approach has the disadvantage that it may consume more memory than we need (if we are just interested in the maximum / minimum value). But for the kind of problems where we <em>need</em> to have all the decisions then it’s worth it anyway. It produces very clear and declarative code. The only disadvantage I can think of is that it may produce stack-overflows for large inputs.</p><div style="background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:1.5em 0"><strong>Get my technical posts by email</strong><br>This is the newsletter of my technical posts, like this one. <a href="https://buttondown.com/miguel-vila">Subscribe</a>.</div>]]></content:encoded>
     <pubDate>Tue, 03 Jan 2017 00:00:00 UT</pubDate>
     <guid>https://invariante.co/posts/2017-01-03-dp-with-fp-redux.html</guid>
     <dc:creator>Miguel Vilá</dc:creator>
