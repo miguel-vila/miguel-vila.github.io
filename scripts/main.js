@@ -45,7 +45,8 @@ function initComments() {
 	const button = comments.querySelector('.comments__load');
 	const notice = comments.querySelector('.comments__notice');
 	const load = () => {
-		const { disqusUrl, disqusPath } = comments.dataset;
+		// The template gives the words, in the language of the post
+		const { disqusUrl, disqusPath, loading, failed } = comments.dataset;
 		// Disqus reads this global when its script starts
 		window.disqus_config = function () {
 			this.page.url = disqusUrl;
@@ -54,14 +55,14 @@ function initComments() {
 			this.page.identifier = disqusPath.replace('posts/', '').replace('.md', '');
 		};
 		button.disabled = true;
-		button.textContent = 'Loading the comments…';
+		button.textContent = loading;
 		const script = document.createElement('script');
 		script.src = 'https://miguel-vila.disqus.com/embed.js';
 		script.setAttribute('data-timestamp', Date.now());
 		script.addEventListener('load', () => comments.remove());
 		script.addEventListener('error', () => {
 			button.remove();
-			notice.textContent = 'The comments did not load. A content blocker can be the cause.';
+			notice.textContent = failed;
 		});
 		document.head.appendChild(script);
 	};

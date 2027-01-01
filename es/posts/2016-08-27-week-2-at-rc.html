@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="author" content="Miguel Vilá" />
+        <link href="../../images/favicon.ico" rel="icon">
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        
+        <meta property="og:title" content="Segunda semana en RC" />
+        <meta property="twitter:title" content="Segunda semana en RC" />
+        
+
+        
+        <meta name="description" content="Algunos avances en el proyecto de C y un cambio de planes" />
+        <meta property="og:description" content="Algunos avances en el proyecto de C y un cambio de planes" />
+        <meta property="twitter:description" content="Algunos avances en el proyecto de C y un cambio de planes" />
+        
+
+        
+        <link rel="canonical" href="https://invariante.co/es/posts/2016-08-27-week-2-at-rc.html">
+        
+        <link rel="alternate" hreflang="es" href="https://invariante.co/es/posts/2016-08-27-week-2-at-rc.html">
+        <link rel="alternate" hreflang="en" href="https://invariante.co/posts/2016-08-27-week-2-at-rc.html">
+        
+        <meta property="og:url" content="https://invariante.co/es/posts/2016-08-27-week-2-at-rc.html" />
+        <meta property="og:site_name" content="invariante" />
+        
+        <meta property="og:type" content="article" />
+        <meta property="article:published_time" content="2016-08-27" />
+        
+        <meta property="article:tag" content="ny" />
+        
+        <meta property="article:tag" content="rc" />
+        
+        
+        <meta name="theme-color" content="#1a1818" />
+        <meta property="twitter:card" content="summary_large_image" />
+
+        
+        <meta property="og:image" content="https://invariante.co/images/logo.jpg" />
+        <meta property="twitter:image" content="https://invariante.co/images/logo.jpg" />
+        
+
+        <title>
+            
+                Segunda semana en RC | invariante
+            
+        </title>
+        <script type="text/javascript">
+            // Choose the theme before the first paint: with this in scripts/main.js
+            // a dark-mode reader saw a white flash on every page load.
+            // scripts/main.js owns the toggle from here on.
+            // `js` tells the stylesheet that scripts/main.js will run, so the
+            // first paint already has the layout that the script arrives at.
+            (function () {
+                document.documentElement.className += ' js';
+                var saved = null;
+                try { saved = localStorage.getItem('theme'); } catch (e) {}
+                var dark = saved
+                    ? saved === 'dark'
+                    : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (dark) {
+                    document.documentElement.className += ' dark';
+                }
+            })();
+        </script>
+        <!-- The font of the text, asked for before the stylesheet that names it is read -->
+        <link rel="preload" href="../../fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" type="text/css" href="../../css/markdown.css" />
+        <link rel="stylesheet" type="text/css" href="../../css/syntax.css" />
+        <link rel="stylesheet" type="text/css" href="../../assets/style.css" />
+        <link rel="stylesheet" href="../../css/style.css">
+        
+        
+        
+
+    </head>
+    <body>
+    <header>
+        <h1>invariante</h1>
+        <div class="bottom__header">
+            <nav class="main__nav" id="main-nav" aria-label="Main">
+                <button type="button" class="close__menu" aria-label="Close menu">
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul>
+                    <li><a href="../../">Home</a></li>
+                    <li><a href="../../archive.html">Blog</a></li>
+                    <li><a href="../../resume_EN.pdf">Resume</a></li>
+                    <li><a href="../../side-projects.html">Side Projects</a></li>
+                    <li><a href="../../feed.xml" class="nav__icon"><img src="../../images/feed-icon.png" height="14" width="14" alt="RSS feed"></a></li>
+                    <li class="spacer" aria-hidden="true">|</li>
+                    <li><a href="https://github.com/miguel-vila/">Github</a></li>
+                    <li><a href="https://keybase.io/miguel">Keybase</a></li>
+                    <li><a href="../../pgp.txt">PGP</a></li>
+                    <li><a href="https://www.goodreads.com/user/show/64099742-miguel-vil">Goodreads</a></li>
+                </ul>
+            </nav>
+            <div class="bottom__right">
+                <div class="menu__mobile">
+                    <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+                <div class="dark__mode">
+                    <button type="button" aria-label="Dark mode" aria-pressed="false">
+                        <img src="../../images/moon.png" alt class="theme__icon theme__icon--light">
+                        <img src="../../images/sun.png" alt class="theme__icon theme__icon--dark">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="main__container">
+        
+            <div class="main_title">
+                <h2>Segunda semana en RC</h2>
+            </div>
+        
+        <div id="content" class="inside">
+    
+    <p class="translation"><a class="no-preview" href="../../posts/2016-08-27-week-2-at-rc.html" lang="en" hreflang="en">Read in English</a></p>
+    
+    <div class="info">
+        
+        27 de agosto de 2016
+        
+    </div>
+    <div class="info">
+        
+        <a class="tag__pill" href="../../tags/ny.html">ny</a> <a class="tag__pill" href="../../tags/rc.html">rc</a>
+        
+    </div>
+    <hr>
+    <p>Este es mi reporte de la segunda semana:</p>
+<p class="image__article">
+<img src="../../images/rc-w2-1.jpg" style="float: right; padding: 0.5em; width: 25%" width="2012" height="3260" srcset="../../images/rc-w2-1-480.jpg 480w, ../../images/rc-w2-1-960.jpg 960w, ../../images/rc-w2-1-1440.jpg 1440w, ../../images/rc-w2-1.jpg 2012w" sizes="(max-width: 1000px) 100vw, 940px">
+</p>
+<p>Lo que se suponía que iba a ser apenas un proyecto paralelo, <a href="https://github.com/miguel-vila/silly-actors/tree/38df74fa704f6f9cc36dda0e2407ecd336fe428e#silly-actors" data-preview-title="GitHub - miguel-vila/silly-actors at 38df74fa704f6f9cc36dda0e2407ecd336fe428e" data-preview-description="A small library to create and communicate actors on C. Just for testing some ideas. - miguel-vila/silly-actors" data-preview-image="/images/link-previews/github-com-miguel-vila-silly-actors-tree-38df74fa704f6f9cc36-f649ec40c44a7b2e.jpg" data-preview-image-width="480" data-preview-image-height="240">la pequeña y boba implementación de actores en C</a>, ha consumido la mayor parte de mi tiempo. Algunas de las cosas que he estado haciendo con él:</p>
+<ul>
+<li><p>Reemplacé mi cola thread-safe ingenua por una mejor. La semana pasada intenté hacerla menos bloqueante con respecto a operaciones concurrentes de encolar y desencolar. La idea era, en vez de tener un solo lock global, tener un lock para el primer nodo y otro para el último. Pero hay un problema cuando la cola tiene un elemento o menos: ambos locks tienen que proteger los mismos datos. No se me ocurrió una solución pero esta semana encontré <a href="http://www.cs.rochester.edu/~scott/papers/1996_PODC_queues.pdf">este</a> artículo. La idea es muy simple: además de los dos locks se necesita un nodo vacío adicional que asegura que el primer y el último elemento estén separados. El artículo describe otra cola que es no bloqueante y que usa la <a href="https://en.wikipedia.org/wiki/Compare-and-swap" data-preview-title="Compare-and-swap" data-preview-description="In computer science, compare-and-swap (CAS) is an atomic instruction used in multithreading to achieve synchronization. It compares the contents of a memory location with a given value and, only if they are the same, modifies the contents of that memory location to a new given …">instrucción CAS</a>. Tal vez la próxima semana intente implementarla.</p></li>
+<li><p>También he estado explorando la idea de expandir el proyecto para que funcione entre varias máquinas. Le conté esto a <a href="http://ssfrr.com/" data-preview-title="SSFRR" data-preview-description="Posts and writings by Spencer Russell">Spencer</a> y él sugirió un enfoque que implicaría mantener una conexión entre dos máquinas. Sé que esta no es la forma usual en la que se supone que funcionan los actores, pero podría ser útil para topologías estáticas de actores que se mandan mensajes con frecuencia. Creo que en la formulación usual de actores la comunicación pretende ser más simple: una conexión de corta duración, un mensaje. Pero ese enfoque es fácil de implementar e irme por este otro camino significa que voy a tener la oportunidad de aprender algo nuevo. Específicamente está el problema de separar cada mensaje del flujo de bytes. Spencer me habló de <a href="https://en.wikipedia.org/wiki/Consistent_Overhead_Byte_Stuffing" data-preview-title="Consistent Overhead Byte Stuffing" data-preview-description="Consistent Overhead Byte Stuffing (COBS) is an algorithm for encoding data bytes that results in efficient, reliable, unambiguous packet framing regardless of packet content, thus making it easy for receiving applications to recover from malformed packets. It employs a …">COBS</a>. Implementé la parte de <a href="https://github.com/miguel-vila/silly-actors/blob/38df74fa704f6f9cc36dda0e2407ecd336fe428e/COBS.c#L5-L30" data-preview-title="silly-actors/COBS.c at 38df74fa704f6f9cc36dda0e2407ecd336fe428e · miguel-vila/silly-actors" data-preview-description="A small library to create and communicate actors on C. Just for testing some ideas. - miguel-vila/silly-actors" data-preview-image="/images/link-previews/github-com-miguel-vila-silly-actors-blob-38df74fa704f6f9cc36-730613bcb9cffbad.jpg" data-preview-image-width="480" data-preview-image-height="240">codificación</a>. La parte de decodificación es más complicada y todavía estoy en eso.</p></li>
+</ul>
+<p>El lunes fui a la charla de <a href="http://www.emilsit.net/" data-preview-title="Thoughts on Systems" data-preview-description="Emil Sit leads and scales technical organizations. This is his personal site, where you can find his writings and other information. Emil has worked at Toast, HubSpot, VMware and startups. Emil has a PhD in computer science and distributed systems from MIT.">Emil Sit</a> sobre sistemas distribuidos. No se enfocó en los aspectos “teóricos” de los sistemas distribuidos como consenso o el teorema CAP. En cambio, habló de cosas más prácticas como monitoreo, logging, control y pruebas, lo que me parece más útil.</p>
+<p>Otro recurser ha estado haciendo un servidor de IRC en Rust como una forma de aprender el lenguaje. Entonces, falto de imaginación, decidí hacer exactamente lo mismo. Un problema que nos encontramos es cómo hacer modificaciones concurrentes seguras en Rust. Resulta que el sistema de tipos de Rust fue capaz de detectar la condición de carrera que surge cuando uno intenta modificar los mismos datos desde varios hilos. Entonces la <a href="https://github.com/miguel-vila/rust-irc/blob/557c27d3c488424feab9ee53f6cf7bae9b817acb/src/main.rs#L63-L69" data-preview-title="rust-irc/src/main.rs at 557c27d3c488424feab9ee53f6cf7bae9b817acb · miguel-vila/rust-irc" data-preview-description="Contribute to miguel-vila/rust-irc development by creating an account on GitHub." data-preview-image="/images/link-previews/github-com-miguel-vila-rust-irc-blob-557c27d3c488424feab9ee5-7d3bad960d86e76a.jpg" data-preview-image-width="480" data-preview-image-height="240">solución</a> que encontramos, gracias a la ayuda de otro recurser más familiarizado con Rust, tiene dos partes:</p>
+<ul>
+<li>Usar un <a href="https://doc.rust-lang.org/std/sync/struct.Mutex.html" data-preview-title="Mutex in std::sync - Rust" data-preview-description="A mutual exclusion primitive useful for protecting shared data"><code>Mutex</code></a> para asegurar que solo un hilo modifique los datos.</li>
+<li>Usar un <a href="https://doc.rust-lang.org/std/sync/struct.Arc.html" data-preview-title="Arc in std::sync - Rust" data-preview-description="A thread-safe reference-counting pointer. ‘Arc’ stands for ‘Atomically Reference Counted’."><code>Arc</code></a> para asegurar el tiempo de vida de los datos (o al menos eso es para lo que creo que sirve el <code>Arc</code> en este caso).</li>
+</ul>
+<p class="image__article">
+<img src="../../images/rc-w2-2.jpg" style="float: left; padding: 0.5em; width: 30%" width="2448" height="3264" loading="lazy" decoding="async" srcset="../../images/rc-w2-2-480.jpg 480w, ../../images/rc-w2-2-960.jpg 960w, ../../images/rc-w2-2-1440.jpg 1440w, ../../images/rc-w2-2-1920.jpg 1920w, ../../images/rc-w2-2.jpg 2448w" sizes="(max-width: 1000px) 100vw, 940px">
+</p>
+<p>También con respecto a Rust he notado que un beneficio inesperado de mis experimentos con C es que ahora tal vez entiendo mejor el porqué del sistema de ownership y borrowing de Rust. Lo chévere de Rust es que es un lenguaje moderno que obliga a hacer un uso seguro de la memoria. Tengo mucha curiosidad de ver qué se puede hacer con él.</p>
+<p>Y por último, en lo que se supone que es mi proyecto principal no avancé mucho. Releí la parte de elección de líder del paper de Raft y creo que ahora la entiendo mejor. Parece que aprender dos cosas (Raft y Rust) al mismo tiempo para construir algo no suena como una buena idea. Mejor creo que voy a usar un lenguaje que conozco mejor: Scala. Ahora mismo hasta puedo visualizar cómo se vería parte del código en Scala, que es algo que no puedo hacer con Rust por el momento.</p>
+<p>En otras noticias:</p>
+<ul>
+<li><p>Fui al <a href>Meetup de Papers We Love sobre “Parsing with derivatives”</a>. Leí 5/7 páginas del paper. Paré en el punto en el que ya no entendía nada. Tal vez intente leerlo otra vez más adelante y ojalá intente implementarlo.</p></li>
+<li><p>Fui a un dojo de refactoring con Emil. Aprendí que intento hacer muchos cambios al mismo tiempo.</p></li>
+<li><p>Empecé a leer el <a href="http://intermezzos.github.io/book/">libro de IntermezzOS</a>.</p></li>
+<li><p>Vi la primera clase de <a href="http://rust-class.org/">este</a> curso y empecé a resolver la <a href="http://rust-class.org/pages/ps1.html">primera tarea de programación</a>.</p></li>
+</ul>
+<p>Mi objetivo principal para la próxima semana va a ser organizar mejor mi tiempo. Voy a intentar empezar <em>de verdad</em> con el proyecto de Raft, hacer pair programming con más gente y hacer algunos problemas de algoritmos.</p>
+    
+    <details class="ai-disclosure" id="ai-assistance" open>
+        <summary>Cómo usé la IA en este post</summary>
+        <p>Este post fue originalmente escrito en inglés. Esta versión la tradujo un modelo de IA (Claude) y fue revisada por mí. Las citas de libros son traducciones de la edición que leí.</p>
+
+    </details>
+    
+    <aside class="subscribe">
+        <p class="subscribe__heading">Recibe mis posts personales por correo</p>
+        <p>Este es el boletín de mis posts personales, como este. <a class="no-preview" href="https://buttondown.com/miguel-vila">Mis posts técnicos tienen su propio boletín</a>.</p>
+        <form class="subscribe__form" action="https://buttondown.com/api/emails/embed-subscribe/miguel-vila-personal" method="post" target="_blank">
+            <label for="subscribe-email">Correo</label>
+            <input type="email" id="subscribe-email" name="email" autocomplete="email" required>
+            <input type="hidden" name="embed" value="1">
+            <button type="submit">Suscribirme</button>
+        </form>
+    </aside>
+</div>
+
+<hr>
+<div class="inside">
+    <div class="comments" data-disqus-url="https://invariante.co/posts/2016-08-27-week-2-at-rc.html" data-disqus-path="posts/2016-08-27-week-2-at-rc.md" data-loading="Cargando los comentarios…" data-failed="Los comentarios no cargaron. Un bloqueador de contenido puede ser la causa.">
+        <button type="button" class="comments__load">Mostrar los comentarios</button>
+        <p class="comments__notice">Disqus sirve los comentarios. Con ellos carga publicidad y scripts de rastreo de otras empresas.</p>
+    </div>
+    <div id="disqus_thread"></div>
+    <noscript>Activa JavaScript para ver los <a href="https://disqus.com/?ref_noscript" rel="nofollow">comentarios de Disqus.</a></noscript>
+</div>
+
+    </div>
+    
+    <footer>
+        <hr>
+        <p>Built with <a href="http://jaspervdj.be/hakyll/">Hakyll</a>.</p>
+        <div class="rc-scout"></div>
+    </footer>
+    <script async defer src="https://www.recurse-scout.com/loader.js?t=e913a8c2facd4191d76c6f34cea12f75"></script>
+    
+    <script type="text/javascript" src="../../scripts/main.js"></script>
+    </body>
+</html>
