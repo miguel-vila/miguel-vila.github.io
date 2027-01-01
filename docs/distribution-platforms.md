@@ -246,7 +246,7 @@ What that rendition carries today:
 | Note (`.note`) | An open box that states its own colours, without the label "(Click!)" | None |
 | Floated image | An ordinary image | None |
 | Code block | `<pre>` that states its own ground, with the colours of the site on each token | None |
-| Math | Inline: HTML. Display: the TeX source between `$$` | A picture, only if a target needs it |
+| Math | Inline: HTML. Display: the TeX source between `$$`, which a mail client shows as it is | None now: the one post with display math is distributed as a summary. A picture of each equation, drawn ahead of the build, is the fallback if a whole copy is wanted |
 | Link preview card | Not in the feed | None |
 | `ai_assistance` | At the end of the content | None |
 

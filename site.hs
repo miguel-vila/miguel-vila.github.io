@@ -1097,19 +1097,24 @@ summaryWithLink post = do
                          \and the post has no description to give.")
         Just description -> return . flip itemSetBody post . renderHtml $ do
             H.p (toHtml description)
-            linkLine "This post is better seen at " address
+            H.p (sentenceWithLink "This post is better seen at " address)
 
--- The whole post, under a line that says where it is from: a platform shows
--- the copy to readers who do not know this site.
+-- The whole post, under a notice that says where it is from: a platform shows
+-- the copy to readers who do not know this site. The notice is a box, so that
+-- it does not read as the first sentence of the post. It states its own
+-- colours, as the rest of a post does away from the site.
 fullCopy :: Item String -> Compiler (Item String)
 fullCopy post = do
     address <- addressOf post
-    let origin = renderHtml (linkLine "Read this article on my site: " address)
+    let origin = renderHtml $
+            H.div ! A.style "background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;\
+                            \padding:0.75em 1em;margin:0 0 1.5em" $
+                sentenceWithLink "Read this article on my site: " address
     fmap (origin ++) <$> wholePost post
 
--- A paragraph that ends with the address of a post, as a link to it.
-linkLine :: H.Html -> URI -> H.Html
-linkLine opening address = H.p $ do
+-- A sentence that ends with the address of a post, as a link to it.
+sentenceWithLink :: H.Html -> URI -> H.Html
+sentenceWithLink opening address = do
     opening
     H.a ! A.href (toValue shown) $ toHtml shown
     "."
