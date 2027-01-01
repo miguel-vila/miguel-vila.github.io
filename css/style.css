@@ -443,6 +443,35 @@ html.dark .theme__icon--dark {
     margin-bottom: 12px;
     padding-left: 0; }
 
+/* The link to the other version of the post: a filled pill, the inverse of a
+   tag, so that it does not read as one more line of the header. The pill is
+   lower than a control for touch must be, so `::after` extends the area that
+   takes the tap to 44 px. The `html.dark` rule repeats the border because
+   `html.dark a` is more specific than `.translation a`. */
+.translation {
+  margin: 0 0 14px; }
+
+.translation a {
+  position: relative;
+  display: inline-block;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background-color: #333;
+  color: #fff;
+  font-size: 0.85em;
+  line-height: 1.2; }
+
+.translation a::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0; }
+
+html.dark .translation a {
+  border-bottom: 0;
+  background-color: #fff;
+  color: #1a1818; }
+
 /* The date row. The link to the other version of the post can come before it. */
 .info:first-of-type {
   margin-bottom: 7px; }
