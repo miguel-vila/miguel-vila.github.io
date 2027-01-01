@@ -44,6 +44,8 @@ test-suite newsletter
   build-depends:       base >= 4.5 && < 5 ,
                        time >= 1.9.3,
                        bytestring,
+                       directory,
+                       filepath,
                        text,
                        aeson,
                        transformers,

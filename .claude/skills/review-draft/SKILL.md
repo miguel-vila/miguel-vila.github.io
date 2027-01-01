@@ -1,6 +1,6 @@
 ---
 name: review-draft
-description: Reviews a blog draft in drafts/ before it is published. Suggests grammar and readability fixes that keep the meaning, and checks that the rendered page is legible on a desktop, a tablet and a phone. Use when the user asks to review, proofread or check a draft, or asks if a draft is ready to publish.
+description: Reviews a blog draft in drafts/ before it is published. Suggests grammar and readability fixes that keep the meaning, checks that the rendered page is legible on a desktop, a tablet and a phone, and checks the email of a draft that is to be distributed. Use when the user asks to review, proofread or check a draft, or asks if a draft is ready to publish.
 ---
 
 # Review a draft
@@ -37,6 +37,50 @@ sentences that are hard to read.
    that leaves the text a narrow column.
 5. Report each finding with its device, its screenshot and the line of the draft
    that it comes from.
+
+## Email
+
+Only for a draft with `distribute:` in its front matter: its newsletter sends
+it as an email. The email has no stylesheet and no script of the site, so it
+can fail where the page does not.
+
+1. Write the HTML of the email after the frame of a mail client, in the output
+   directory:
+
+   ```sh
+   { cat .claude/skills/review-draft/email-frame.html
+     stack exec site newsletters --render drafts/<file name>; } > <output dir>/email.html
+   ```
+
+   The command reads the copy of the draft that the preview built, so the
+   preview must have built the draft as it is now. It makes the email at
+   Buttondown, reads it and deletes it: nothing is sent. It needs the keys of
+   the newsletters in the environment. If it fails, report its message.
+2. Run the layout check on it. The pictures of a draft are not published yet,
+   so the preview answers for the site:
+
+   ```sh
+   .claude/skills/review-draft/layout.py file://<output dir>/email.html \
+       <output dir>/email https://invariante.co=http://localhost:8000
+   ```
+
+3. Each `FAULT` line is a finding.
+4. Read every screenshot. Find what did not carry over from the page: code
+   without its colours or cut at the side, a note or a table that lost its
+   shape, a picture that is too large or too small to read, a sentence that
+   leads to something that is not there (a chart, a widget, an embed), TeX
+   source in the place of an equation. Check the box at the start, which links
+   to the post, and the box at the end, which invites to the newsletter of the
+   channel of the draft.
+5. Report each finding with its device, its screenshot and the line of the
+   draft that it comes from. When the email loses what the post needs, suggest
+   `distribute: summary`.
+
+Two things are as expected: the box at the start has the address of the draft,
+which becomes the address of the post when it is published, and the frame is
+an estimate of a mail client. `stack exec site newsletters --preview
+drafts/<file name>` sends the real email to the author alone. Run it only when
+the user asks.
 
 ## After the review
 

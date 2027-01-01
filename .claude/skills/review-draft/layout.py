@@ -8,7 +8,11 @@
 For each device: report the layout faults that can be measured, and save the
 page as screenshots for the faults that can only be seen.
 
-usage: layout.py URL OUT_DIR
+With SITE=STAND_IN, what the page asks of SITE is answered by STAND_IN. It is
+for a page that names the published site for what only a local preview has
+yet, such as the email of a draft and the pictures of that draft.
+
+usage: layout.py URL OUT_DIR [SITE=STAND_IN]
 exit:  0 no measured fault, 1 a measured fault, 2 the page did not load
 """
 from __future__ import annotations
@@ -18,7 +22,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from playwright.sync_api import Error, Page, sync_playwright
+from playwright.sync_api import Error, Page, Route, sync_playwright
 
 
 @dataclass(frozen=True)
@@ -108,6 +112,25 @@ def screenshots(page: Page, device: Device, page_height: int, out_dir: Path) -> 
     return paths
 
 
+@dataclass(frozen=True)
+class StandIn:
+    """An origin that answers for another one."""
+
+    site: str
+    local: str
+
+    @staticmethod
+    def parse(argument: str) -> "StandIn | None":
+        site, separator, local = argument.partition("=")
+        return StandIn(site.rstrip("/"), local.rstrip("/")) if separator and site and local else None
+
+    def answer(self, route: Route) -> None:
+        try:
+            route.fulfill(response=route.fetch(url=self.local + route.request.url[len(self.site):]))
+        except Error:
+            route.abort()
+
+
 def install_browser() -> None:
     """Download the browser build that this version of Playwright drives.
 
@@ -120,7 +143,7 @@ def install_browser() -> None:
     )
 
 
-def main(url: str, out_dir: Path) -> int:
+def main(url: str, out_dir: Path, stand_in: StandIn | None) -> int:
     install_browser()
     out_dir.mkdir(parents=True, exist_ok=True)
     found_fault = False
@@ -132,6 +155,8 @@ def main(url: str, out_dir: Path) -> int:
                 is_mobile=device.is_mobile,
                 has_touch=device.is_mobile,
             )
+            if stand_in is not None:
+                page.route(f"{stand_in.site}/**", stand_in.answer)
             try:
                 # A page with a YouTube embed never reaches `networkidle`.
                 response = page.goto(url, wait_until="domcontentloaded")
@@ -159,7 +184,8 @@ def main(url: str, out_dir: Path) -> int:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    stand_ins = [StandIn.parse(argument) for argument in sys.argv[3:]]
+    if len(sys.argv) not in (3, 4) or None in stand_ins:
         print(__doc__, file=sys.stderr)
         sys.exit(2)
-    sys.exit(main(sys.argv[1], Path(sys.argv[2])))
+    sys.exit(main(sys.argv[1], Path(sys.argv[2]), stand_ins[0] if stand_ins else None))

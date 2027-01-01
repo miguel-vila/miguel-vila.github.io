@@ -55,7 +55,7 @@ import           LinkPreviews
                    , previewStore, linkPreviewRules, withLinkPreviews
                    , updatePreviewStore )
 import           Newsletter
-                   ( Channel(..), Delivery(..), channelName, deliverPosts
+                   ( Channel(..), Delivery(..), Preview(..), channelName, deliverPosts, previewPost
                    , subscribeAction, subscribePage )
 import           Raster (flattened, scaleToWidth)
 
@@ -739,17 +739,24 @@ collectLinkPreviews options = do
 -- is published: an email links to the page of its post.
 deliverToNewsletters :: [String] -> IO ()
 deliverToNewsletters options = do
-    delivery <- case options of
-        []            -> return Deliver
-        ["--dry-run"] -> return Rehearse
-        _             -> die "usage: site newsletters [--dry-run]\n\
-                             \  --dry-run  say what would change, and change nothing"
+    run <- case options of
+        []                  -> return (deliverPosts Deliver (built . distributionFeed))
+        ["--dry-run"]       -> return (deliverPosts Rehearse (built . distributionFeed))
+        ["--preview", file] -> return (previewPost ToAuthor (map built . copies) file >>= said)
+        ["--render", file]  -> return (previewPost AsHtml (map built . copies) file >>= said)
+        _ -> die "usage: site newsletters [--dry-run | --preview FILE | --render FILE]\n\
+                 \  --dry-run       say what would change, and change nothing\n\
+                 \  --preview FILE  send the email of the post or the draft in FILE\n\
+                 \                  to the author only\n\
+                 \  --render FILE   write the HTML of that email, as it is sent"
     -- The title of a post can have letters that the encoding of the
     -- environment does not have.
     mapM_ (`hSetEncoding` utf8) [stdout, stderr]
-    delivered <- deliverPosts delivery
-        ((destinationDirectory defaultConfiguration </>) . distributionFeed)
-    either die return delivered
+    either die return =<< run
+  where
+    built = (destinationDirectory defaultConfiguration </>)
+    said  = either (return . Left) (fmap Right . putStrLn)
+    copies channel = [distributionFeed channel, draftCopies channel]
 
 main :: IO ()
 main = do
@@ -828,11 +835,17 @@ site drafts = do
         match "drafts/*" $ do
             route $ setExtension "html"
             compile $ responsiveImagesCompiler
+                -- For the copy that shows the author the email of the draft.
+                >>= saveSnapshot "content"
                 >>= framedPost tagsPostCtx
                 >>= withLinkPreviews postCard
                 >>= loadAndApplyTemplate "templates/default.html" tagsPostCtx
                 >>= relativizeUrls
                 >>= serveBuiltMedia manifest
+
+        forM_ [minBound .. maxBound] $ \channel ->
+            create [fromFilePath (draftCopies channel)] $
+                postFeed (distributionFeedConfig channel) "drafts/*" (copiesOf channel)
 
         create ["drafts.html"] $ do
             route idRoute
@@ -948,10 +961,10 @@ site drafts = do
             urls  <- mapM sitemapUrl (["index.html", "archive.html"] ++ pages ++ posts ++ tagPages)
             makeItem (sitemap urls)
 
-    create ["feed.xml"]         $ postFeed feedConfig (mapM wholePost)
+    create ["feed.xml"]         $ postFeed feedConfig "posts/*" (mapM wholePost)
     forM_ [minBound .. maxBound] $ \channel ->
         create [fromFilePath (distributionFeed channel)] $
-            postFeed (distributionFeedConfig channel) (fmap catMaybes . mapM (distributed channel))
+            postFeed (distributionFeedConfig channel) "posts/*" (copiesOf channel)
 
 --------------------------------------------------------------------------------
 
@@ -1063,13 +1076,14 @@ distributionFeedConfig channel = feedConfig
     { feedDescription = "The " ++ channelName channel ++ " posts of Miguel Vilá's blog \
                         \that other platforms carry" }
 
--- A feed of the posts, newest first. `items` gives what the feed has of them:
--- the body of each item is the content that a reader of the feed gets.
-postFeed :: FeedConfiguration -> ([Item String] -> Compiler [Item String]) -> Rules ()
-postFeed config items = do
+-- A feed of the posts that the pattern names, newest first. `items` gives
+-- what the feed has of them: the body of each item is the content that a
+-- reader of the feed gets.
+postFeed :: FeedConfiguration -> Pattern -> ([Item String] -> Compiler [Item String]) -> Rules ()
+postFeed config source items = do
     route idRoute
     compile $ do
-        posts        <- items =<< recentFirst =<< loadAllSnapshots "posts/*" "content"
+        posts        <- items =<< recentFirst =<< loadAllSnapshots source "content"
         feedTemplate <- loadBody "templates/feed.xml"
         itemTemplate <- loadBody "templates/feed-item.xml"
         renderRssWithTemplates feedTemplate itemTemplate config feedCtx posts
@@ -1193,6 +1207,17 @@ parseDistribution value = case value of
 
 distributionFeed :: Channel -> FilePath
 distributionFeed channel = "distribution-" ++ channelName channel ++ ".xml"
+
+-- The copies of the drafts of a channel, in a file that only a build with the
+-- drafts writes. It is apart from the feed of the channel, which the
+-- newsletter is made from: a draft must never get there. It is for the
+-- preview of the email of a draft.
+draftCopies :: Channel -> FilePath
+draftCopies channel = "distribution-" ++ channelName channel ++ "-drafts.xml"
+
+-- The copies of the posts of a channel that ask to be distributed.
+copiesOf :: Channel -> [Item String] -> Compiler [Item String]
+copiesOf channel = fmap catMaybes . mapM (distributed channel)
 
 -- A post as the other platforms get it from the feed of a channel, when the
 -- post is of that channel and its front matter asks to be there.

@@ -182,6 +182,15 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
   to a draft at Buttondown: a draft is left alone.
 - `--dry-run` says what a run would change and changes nothing. It reads the
   newsletters, so it needs the keys.
+- `stack exec site newsletters --preview drafts/<file>` sends the email of one
+  post or draft to the address of its newsletter only, to see it in a mail
+  client before the subscribers do. It reads the copy that the last build
+  made, so a draft needs `distribute:` and a build with `DRAFTS=1`. The
+  copies of the drafts are in `distribution-<channel>-drafts.xml`, which the
+  published build does not have.
+- `--render` in the place of `--preview` writes the HTML of that email, as
+  Buttondown sends it, and sends nothing. The `review-draft` skill takes its
+  screenshots from it.
 - The keys are `TECHNICAL_BUTTONDOWN_API_KEY` and `PERSONAL_BUTTONDOWN_API_KEY`:
   secrets of the repository for the workflow, variables of the environment on
   this machine. A key in the variable of the other channel stops the run.

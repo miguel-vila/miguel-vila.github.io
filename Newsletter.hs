@@ -18,6 +18,8 @@ module Newsletter
     , subscribeAction
     , Delivery(..)
     , deliverPosts
+    , Preview(..)
+    , previewPost
       -- * What a delivery decides, apart from the network
     , Feed(..)
     , Post(..)
@@ -30,7 +32,7 @@ module Newsletter
     ) where
 
 import           Control.Exception (IOException, try)
-import           Control.Monad (forM, forM_, unless, when)
+import           Control.Monad (filterM, forM, forM_, unless, when)
 import           Control.Monad.Trans.Class (lift)
 import           Control.Monad.Trans.Except (ExceptT(..), except, runExceptT, throwE, withExceptT)
 import           Data.Aeson
@@ -39,7 +41,7 @@ import           Data.Bifunctor (first)
 import qualified Data.ByteString.Char8 as BSC
 import qualified Data.ByteString.Lazy as LBS
 import           Data.Char (toUpper)
-import           Data.List (isPrefixOf)
+import           Data.List (intercalate, isPrefixOf)
 import           Data.Maybe (fromMaybe, mapMaybe)
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as TL
@@ -50,7 +52,9 @@ import           Data.Time.Format (defaultTimeLocale, formatTime, parseTimeM)
 import           Network.HTTP.Client
 import           Network.HTTP.Client.TLS (newTlsManager)
 import           Network.HTTP.Types.Status (statusCode)
+import           System.Directory (doesFileExist)
 import           System.Environment (lookupEnv)
+import           System.FilePath (takeBaseName)
 import qualified Text.XML as X
 import           Text.XML.Cursor (Cursor, content, element, fromDocument, ($/))
 
@@ -237,6 +241,55 @@ deliverPosts delivery feedFile = runExceptT $ do
             when (delivery == Deliver) $
                 withExceptT ((channelName channel ++ ": ") ++) (carryOut account change)
 
+-- | How the author sees the email of a post before a subscriber does.
+data Preview
+    = ToAuthor  -- ^ as an email, sent to the author and to nobody else
+    | AsHtml    -- ^ as the HTML that Buttondown makes of it to send
+
+-- | Shows the author the email of one post, and gives what to say of it: the
+-- HTML, or that the email was sent. The post is named by its source file, and
+-- it can be a draft. The given function names the files that have the copies
+-- of a channel: a build with the drafts writes the copies of the drafts too.
+-- A file that the build did not write is passed over.
+--
+-- The email is a draft at Buttondown for as long as the preview takes. It
+-- does not state the address of its post, so no delivery takes it for the
+-- email of the post.
+previewPost :: Preview -> (Channel -> [FilePath]) -> FilePath -> IO (Either String String)
+previewPost preview copyFiles source = runExceptT $ do
+    copies <- fmap concat . forM [minBound .. maxBound] $ \channel -> do
+        written <- lift (filterM doesFileExist (copyFiles channel))
+        feeds   <- mapM readFeed written
+        return [ (channel, post) | feed <- feeds, post <- feedPosts feed, isCopy post ]
+    (channel, post) <- case copies of
+        [copy] -> return copy
+        []     -> throwE (source ++ ": the build has no copy of it. It needs `distribute:`, \
+                          \and a build that is newer than it. A draft needs a build with \
+                          \the drafts.")
+        _      -> throwE (source ++ ": the build has more than one copy with this name: "
+                          ++ intercalate ", " (map (postAddress . snd) copies))
+    withExceptT ((channelName channel ++ ": ") ++) $ do
+        manager <- lift newTlsManager
+        account <- accountOf manager channel
+        draft   <- newEmail account
+            (("status" .= ("draft" :: String)) : letterFields (postLetter post))
+        let ofDraft path = api ("emails/" ++ draft ++ path)
+        shown   <- lift . runExceptT $ case preview of
+            ToAuthor -> do
+                author <- authorOf account
+                _ <- call account "POST" (ofDraft "/send-draft")
+                         (Just (object [ "recipients" .= [author] ]))
+                return (channelName channel ++ ": the email of \""
+                        ++ letterSubject (postLetter post) ++ "\" was sent to " ++ author ++ " only")
+            AsHtml ->
+                call account "GET" (ofDraft "/renders?target=email") Nothing
+                    >>= decoded (withObject "a rendered email" (.: "content"))
+        _       <- call account "DELETE" (ofDraft "") Nothing
+        except shown
+  where
+    -- The page of a post has the name of its source.
+    isCopy post = takeBaseName (postAddress post) == takeBaseName source
+
 describe :: Step -> String
 describe step = case step of
     Send post time  -> "the email of " ++ titled post ++ " is to be sent at " ++ stamp time
@@ -280,6 +333,15 @@ accountOf manager channel = do
                 ++ ", and the newsletter of this channel is " ++ show (newsletter channel) ++ ".")
     return account
 
+-- The address of the author of a newsletter: the one that its emails are
+-- sent from.
+authorOf :: Account -> ExceptT String IO String
+authorOf account = do
+    stated <- listed (withObject "a newsletter" (.: "email_address")) account "newsletters"
+    case filter (not . null) stated of
+        [address] -> return address
+        _         -> throwE "the newsletter has no address of its author to send a preview to."
+
 emailsOf :: Account -> ExceptT String IO [Email]
 emailsOf account = listed email account "emails"
   where
@@ -317,11 +379,11 @@ carryOut account step = case step of
         _ <- call account "DELETE" (emailAddress (emailId email)) Nothing
         return ()
   where
+    -- The address of its post is what makes an email the email of that post
+    -- for the deliveries that follow.
     created :: Post -> [(Key, Value)] -> ExceptT String IO String
-    created post state = do
-        answer <- call account "POST" (api "emails") . Just . object $
-            ("canonical_url" .= postAddress post) : letterFields (postLetter post) ++ state
-        decoded (withObject "an email" (.: "id")) answer
+    created post state = newEmail account $
+        ("canonical_url" .= postAddress post) : letterFields (postLetter post) ++ state
     dated :: String -> Post -> ExceptT String IO ()
     dated entry post = changed entry [ "publish_date" .= stamp (postDate post) ]
     changed :: String -> [(Key, Value)] -> ExceptT String IO ()
@@ -329,6 +391,12 @@ carryOut account step = case step of
         _ <- call account "PATCH" (emailAddress entry) (Just (object fields))
         return ()
     emailAddress entry = api ("emails/" ++ entry)
+
+-- A new email with the given fields, by its id.
+newEmail :: Account -> [(Key, Value)] -> ExceptT String IO String
+newEmail account fields = do
+    answer <- call account "POST" (api "emails") (Just (object fields))
+    decoded (withObject "an email" (.: "id")) answer
 
 letterFields :: Letter -> [(Key, Value)]
 letterFields letter =
