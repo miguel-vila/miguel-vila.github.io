@@ -1,5 +1,6 @@
 ---
 title: From thought to screen in a few keystrokes with Hammerspoon
+channel: technical
 description: How I replaced a lot of typing and scrolling with Hammerspoon menus
 tags: productivity, hammerspoon
 distribute: full

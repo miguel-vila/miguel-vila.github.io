@@ -1,5 +1,6 @@
 ---
 title: Monadas libres ¡mucho más que testing!
+channel: technical
 description: Un poco sobre porqué la idea de las monadas libres pueden servir para muchas más cosas además de testing
 tags: Free Monads, Scala
 lang: es

@@ -1,5 +1,6 @@
 ---
 title: Algunas cosas que quiero hacer en el 2017
+channel: personal
 description: Algunas cosas que quiero lograr en el 2017
 tags: Año nuevo, life
 lang: es

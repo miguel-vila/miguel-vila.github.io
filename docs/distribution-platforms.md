@@ -10,25 +10,37 @@ says something different, this section is the one that holds.
 1. **The goal is a full copy** of a post on each platform, not an excerpt.
 2. **The platforms must be popular**: the readers of their networks are the reason
    to be there.
-3. **Only the technical posts in English are distributed.** The personal posts and
-   the posts in Spanish stay on the site only. So no platform needs sections, a
-   newsletter per language or a feed per language.
+3. **The posts have two channels: technical and personal.** Each post says which
+   one it is, with `channel:` in its front matter. A reader subscribes to the kind
+   of post that they came for. New technical posts are in English. The older
+   technical posts in Spanish are in the technical channel too.
 4. **Each post says if it is distributed**, with `distribute:` in its front matter.
-   The tags do not decide it: no tag is common to the technical posts.
+   The tags do not decide it: no tag is common to the technical posts. A channel
+   has its own feed of the posts that are distributed.
 5. **A post that does not carry over is distributed as a summary**: its
    description and a link to the post on the site. `distribute:` takes `full` or
    `summary`. A summary must not go to Medium, which prohibits a story that is cut
-   short to link to the rest.
-6. **The pages of invariante.co get a form that recommends subscribing** on the
-   platform that holds the list of subscribers.
+   short to link to the rest. The post with display equations is a summary: a
+   mail client shows the TeX source of an equation as it is.
+6. **Buttondown sends the email, with one newsletter for each channel.** Each
+   newsletter is in a free account of its own: `miguel-vila` for the technical
+   posts and `miguel-vila-personal` for the personal ones. A second newsletter in
+   one account is a paid add-on. The terms and the acceptable use policy have no
+   rule about two accounts of one person, for or against.
+7. **The page of each post ends with a form that invites to the newsletter of
+   its channel**, and says which of the two newsletters it is. A whole copy ends
+   with the same invitation as a link, because a form does not work in an email.
 
 Not decided yet:
 
-- **Which platforms.** The recommendation below gives the candidates.
+- **Which platforms, other than email.** The recommendation below gives the
+  candidates. It was written before decisions 3, 6 and 7.
 - **The canonical link on Substack.** A full copy without a canonical link to
   the site can take the place of the site in search results. The test of the
   Substack section below answers it.
-- **`full` or `summary` for each post.** The first values are a proposal.
+- **Which personal posts are distributed.** None is now.
+- **How a post gets from the feed of its channel to Buttondown**: by hand, by
+  API from the publish script, or with the RSS-to-email add-on.
 
 ## Limits of this investigation
 
@@ -253,10 +265,11 @@ What that rendition carries today:
 The feed has both renditions that the goals of section 1 need: the summary in
 `<description>` for an excerpt, and the whole post in `<content:encoded>`.
 
-The platforms get the distributed posts from a feed of their own,
-`distribution.xml`. An item of it is the same rendition as in `feed.xml`, or the
-summary with a link when the post asks for that. A whole post starts there with
-a line that links to the post on the site.
+The platforms get the distributed posts of a channel from the feed of that
+channel, `distribution-technical.xml` or `distribution-personal.xml`. An item of
+it is the same rendition as in `feed.xml`, or the summary with a link when the
+post asks for that. A whole post starts there with a box that links to the post
+on the site, and ends with a box that invites to the newsletter of its channel.
 
 ## Recommendation
 
@@ -271,7 +284,7 @@ It follows from the decisions at the start of this document.
    the test of the Substack section. If the copy has no canonical link to the
    site, publish on the site some days before, and start the copy with a line
    that links to the post.
-2. **dev.to, as drafts from `distribution.xml`.** It is free, the import is
+2. **dev.to, as drafts from `distribution-technical.xml`.** It is free, the import is
    continuous, it sets the canonical link, and a draft is reviewed by hand before
    it is published.
 3. **Medium is optional, for the `full` posts only.** "Import a story" takes one
@@ -295,9 +308,8 @@ the subscribe page.
 
 Not filed as issues.
 
-- A test post on Substack, and a test draft on dev.to from `distribution.xml`,
+- A test post on Substack, and a test draft on dev.to from `distribution-technical.xml`,
   with the posts that the issue names. Read the canonical link of each published
   copy.
-- The subscribe form on the pages of the site.
 - The missing fallbacks of section 4, for the `full` posts.
 - `distribute:` on a draft of a technical post in English, when it is published.

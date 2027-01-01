@@ -1,5 +1,6 @@
 ---
 title: Parseando con funciones
+channel: technical
 description: Cómo podemos parsear usando solamente funciones y combinandolas
 tags: Scala, Parsing, Functional Programming, Parser Combinators
 lang: es

@@ -1,5 +1,6 @@
 ---
 title: On migrations 
+channel: technical
 description: A few tips on how to do version migrations
 tags: migrations, software engineering, system design
 include_plotly: false

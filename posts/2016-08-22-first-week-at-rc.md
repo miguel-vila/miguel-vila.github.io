@@ -1,5 +1,6 @@
 ---
 title: My first week at Recurse Center
+channel: personal
 description: How my first week at Recurse Center went
 tags: rc, ny
 ---

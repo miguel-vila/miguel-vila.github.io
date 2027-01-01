@@ -1,5 +1,6 @@
 ---
 title: The unreasonable effectiveness of functional streams
+channel: technical
 description: On the unreasonable effectiveness of functional streams
 tags: Scala, Functional Programming, Functional Streams, Concurrency
 distribute: full

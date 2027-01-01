@@ -1,5 +1,6 @@
 ---
 title: Sobre documentos de diseño
+channel: technical
 description: |
     Sobre algunos tipos de documentos que podemos usar para hablar de
     decisiones técnicas: RFCs, ADRs, y propuestas técnicas, entre otros.

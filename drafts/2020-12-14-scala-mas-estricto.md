@@ -1,5 +1,6 @@
 ---
 title: Scala más estricto con scalafix
+channel: technical
 description: Como agregar aún más restricciones con Scalafix, para escribir código más seguro
 tags: Scala
 lang: es

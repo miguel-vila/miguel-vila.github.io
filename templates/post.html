@@ -17,4 +17,14 @@
         $ai_assistance$
     </details>
     $endif$
+    <aside class="subscribe">
+        <p class="subscribe__heading">$subscribe_heading$</p>
+        <p>$subscribe_about$ <a class="no-preview" href="$subscribe_other_url$">$subscribe_other$</a>.</p>
+        <form class="subscribe__form" action="$subscribe_action$" method="post" target="_blank">
+            <label for="subscribe-email">$subscribe_email$</label>
+            <input type="email" id="subscribe-email" name="email" autocomplete="email" required>
+            <input type="hidden" name="embed" value="1">
+            <button type="submit">$subscribe_button$</button>
+        </form>
+    </aside>
 </div>

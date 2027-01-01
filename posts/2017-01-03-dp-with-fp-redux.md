@@ -1,5 +1,6 @@
 ---
 title: Solving Dynamic Programming problems using Functional Programming (Redux)
+channel: technical
 description: How to implement Dynamic Programming algorithms using Functional Programming
 tags: Functional Programming, Dynamic Programming, Scala, Laziness
 distribute: full

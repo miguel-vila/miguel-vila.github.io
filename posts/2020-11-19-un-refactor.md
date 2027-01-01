@@ -1,5 +1,6 @@
 ---
 title: Un pequeño refactor
+channel: technical
 description: Un pequeño refactor que hice en zio-metrics
 tags: Scala, ZIO, Open source
 lang: es

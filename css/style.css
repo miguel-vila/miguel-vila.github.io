@@ -487,6 +487,56 @@ html.dark .ai-disclosure {
   border-top-color: #555;
 }
 
+/* The invitation to the newsletter of the channel of a post, at the end of
+   the post (framedPost in site.hs). */
+.subscribe {
+  margin-top: 40px;
+  padding: 16px 20px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  text-align: left; }
+
+.subscribe p {
+  margin: 0 0 10px; }
+
+.subscribe__heading {
+  font-weight: bold; }
+
+.subscribe__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px; }
+
+.subscribe__form input[type="email"] {
+  flex: 1 1 14em;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit; }
+
+.subscribe__form button {
+  min-height: 44px;
+  padding: 8px 24px;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer; }
+
+.subscribe__form button:hover {
+  opacity: 0.7; }
+
+html.dark .subscribe,
+html.dark .subscribe__form input[type="email"],
+html.dark .subscribe__form button {
+  border-color: #666; }
+
 /* The card of a link, shown by initLinkPreviews in scripts/main.js while the
    pointer rests on the link. A picture that is wider than tall lies across the
    top of the card; an upright one, such as a book cover, stands beside the text. */

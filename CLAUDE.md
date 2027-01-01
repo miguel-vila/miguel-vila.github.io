@@ -48,12 +48,18 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
   the repository.
 - Front matter keys in use: `title`, `description`, `tags`, `image`, `include_plotly`,
   `include_mermaid`, `include_mathjax`, `og_fit`, `ai_assistance`, `lang`,
-  `distribute`.
-- `distribute:` sends a post to the other platforms, as an item of
-  `distribution.xml`. `full` gives the whole post, as `feed.xml` has it. `summary`
-  gives its description and a link to it, for a post that needs this site to be read
-  as it was written. Without the key the post stays on the site only. Any other
-  value fails the build. `docs/distribution-platforms.md` has the reasons.
+  `distribute`, `channel`.
+- `channel:` says if a post is `technical` or `personal`. Every post and every
+  draft must have it: without it, or with another value, the build fails. The
+  page of a post ends with a form that invites to the newsletter of its channel,
+  in the language of the post.
+- `distribute:` sends a post to the other platforms, as an item of the feed of
+  its channel: `distribution-technical.xml` or `distribution-personal.xml`. `full`
+  gives the whole post, as `feed.xml` has it, between a box that links to the
+  post and a box that invites to the newsletter. `summary` gives its description
+  and a link to it, for a post that needs this site to be read as it was
+  written. Without the key the post stays on the site only. Any other value
+  fails the build. `docs/distribution-platforms.md` has the reasons.
 - `noindex: true` asks search engines to leave the page out.
 - `lang:` is the language of a post, as a BCP 47 tag. Without it the page declares
   English, so a post in Spanish sets `lang: es`.

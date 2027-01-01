@@ -1,5 +1,6 @@
 ---
 title: Sobre sistemas de tipos
+channel: technical
 description: Una pequeña opinión sobre sistemas de tipos
 tags: Type Systems, Opinion
 lang: es

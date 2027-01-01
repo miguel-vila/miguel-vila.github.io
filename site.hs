@@ -807,7 +807,7 @@ site drafts = do
         match "drafts/*" $ do
             route $ setExtension "html"
             compile $ responsiveImagesCompiler
-                >>= loadAndApplyTemplate "templates/post.html" tagsPostCtx
+                >>= framedPost tagsPostCtx
                 >>= withLinkPreviews postCard
                 >>= loadAndApplyTemplate "templates/default.html" tagsPostCtx
                 >>= relativizeUrls
@@ -830,7 +830,7 @@ site drafts = do
     match "shared-drafts/*" $ do
         route $ setExtension "html"
         compile $ responsiveImagesCompiler
-            >>= loadAndApplyTemplate "templates/post.html" tagsPostCtx
+            >>= framedPost tagsPostCtx
             >>= withLinkPreviews postCard
             >>= loadAndApplyTemplate "templates/default.html" tagsPostCtx
             >>= relativizeUrls
@@ -858,7 +858,7 @@ site drafts = do
             -- date and the tags, which an item of the feed states by itself,
             -- and before the cards: a feed reader has no use for them.
             >>= saveSnapshot "content"
-            >>= loadAndApplyTemplate "templates/post.html"    tagsPostCtx
+            >>= framedPost tagsPostCtx
             >>= withLinkPreviews postCard
             >>= loadAndApplyTemplate "templates/disqus.html"  tagsPostCtx
             >>= loadAndApplyTemplate "templates/default.html" tagsPostCtx
@@ -928,7 +928,9 @@ site drafts = do
             makeItem (sitemap urls)
 
     create ["feed.xml"]         $ postFeed feedConfig (mapM wholePost)
-    create ["distribution.xml"] $ postFeed distributionFeedConfig (fmap catMaybes . mapM distributed)
+    forM_ [minBound .. maxBound] $ \channel ->
+        create [fromFilePath (distributionFeed channel)] $
+            postFeed (distributionFeedConfig channel) (fmap catMaybes . mapM (distributed channel))
 
 --------------------------------------------------------------------------------
 
@@ -1035,9 +1037,10 @@ feedConfig = FeedConfiguration
     , feedRoot        = siteUrl
     }
 
-distributionFeedConfig :: FeedConfiguration
-distributionFeedConfig = feedConfig
-    { feedDescription = "The posts of Miguel Vilá's blog that other platforms carry" }
+distributionFeedConfig :: Channel -> FeedConfiguration
+distributionFeedConfig channel = feedConfig
+    { feedDescription = "The " ++ channelName channel ++ " posts of Miguel Vilá's blog \
+                        \that other platforms carry" }
 
 -- A feed of the posts, newest first. `items` gives what the feed has of them:
 -- the body of each item is the content that a reader of the feed gets.
@@ -1056,12 +1059,127 @@ feedCtx :: Context String
 feedCtx = bodyField "content" `mappend` postCtx
 
 --------------------------------------------------------------------------------
+-- Channels
+--
+-- A post is technical or personal, and says which with `channel:`. Each
+-- channel has a newsletter of its own, so that a reader subscribes to the
+-- kind of post that they came for. The page of a post invites its reader to
+-- the newsletter of its channel.
+
+data Channel = Technical | Personal
+    deriving (Eq, Enum, Bounded)
+
+parseChannel :: String -> Either String Channel
+parseChannel value = case value of
+    "technical" -> Right Technical
+    "personal"  -> Right Personal
+    _           -> Left ("channel is " ++ show value ++ ". Set it to technical or personal.")
+
+channelOf :: Identifier -> Compiler Channel
+channelOf post = do
+    stated <- getMetadataField post "channel"
+    either (\problem -> fail (show post ++ ": " ++ problem)) return
+        (maybe (Left "it has no `channel:`. Set it to technical or personal.") parseChannel stated)
+
+-- The name of a channel, as an address and a sentence in English have it.
+channelName :: Channel -> String
+channelName Technical = "technical"
+channelName Personal  = "personal"
+
+otherChannel :: Channel -> Channel
+otherChannel Technical = Personal
+otherChannel Personal  = Technical
+
+-- The name of the newsletter of a channel at Buttondown, which sends it.
+newsletter :: Channel -> String
+newsletter Technical = "miguel-vila"
+newsletter Personal  = "miguel-vila-personal"
+
+-- The page where a reader subscribes to the newsletter of a channel.
+subscribePage :: Channel -> String
+subscribePage channel = "https://buttondown.com/" ++ newsletter channel
+
+-- Where a form on a page of this site sends the address of a new subscriber.
+-- A plain form is enough for it, so a page loads nothing of Buttondown.
+subscribeAction :: Channel -> String
+subscribeAction channel =
+    "https://buttondown.com/api/emails/embed-subscribe/" ++ newsletter channel
+
+-- The language that a post is written in, from its `lang:`.
+data Language = English | Spanish
+
+languageOf :: Identifier -> Compiler Language
+languageOf post = maybe English fromTag <$> getMetadataField post "lang"
+  where
+    fromTag tag | "es" `isPrefixOf` map toLower tag = Spanish
+                | otherwise                         = English
+
+-- The words that invite the reader of a post to the newsletter of its channel.
+-- They say which of the two newsletters it is, and that there is another.
+data Invitation = Invitation
+    { invitationHeading :: String
+    , invitationAbout   :: String
+    , invitationOther   :: String  -- ^ the words of the link to the other newsletter
+    , invitationEmail   :: String  -- ^ the label of the field for the address
+    , invitationButton  :: String
+    }
+
+invitation :: Language -> Channel -> Invitation
+invitation English Technical = Invitation
+    { invitationHeading = "Get my technical posts by email"
+    , invitationAbout   = "This is the newsletter of my technical posts, like this one."
+    , invitationOther   = "My personal posts have a newsletter of their own"
+    , invitationEmail   = "Email"
+    , invitationButton  = "Subscribe"
+    }
+invitation English Personal = Invitation
+    { invitationHeading = "Get my personal posts by email"
+    , invitationAbout   = "This is the newsletter of my personal posts, like this one."
+    , invitationOther   = "My technical posts have a newsletter of their own"
+    , invitationEmail   = "Email"
+    , invitationButton  = "Subscribe"
+    }
+invitation Spanish Technical = Invitation
+    { invitationHeading = "Recibe mis posts técnicos por correo"
+    , invitationAbout   = "Este es el boletín de mis posts técnicos, como este. \
+                          \Los nuevos son en inglés."
+    , invitationOther   = "Mis posts personales tienen su propio boletín"
+    , invitationEmail   = "Correo"
+    , invitationButton  = "Suscribirme"
+    }
+invitation Spanish Personal = Invitation
+    { invitationHeading = "Recibe mis posts personales por correo"
+    , invitationAbout   = "Este es el boletín de mis posts personales, como este."
+    , invitationOther   = "Mis posts técnicos tienen su propio boletín"
+    , invitationEmail   = "Correo"
+    , invitationButton  = "Suscribirme"
+    }
+
+-- A post inside its frame: its date and its tags before it, and after it the
+-- invitation to the newsletter of its channel, as a form.
+framedPost :: Context String -> Item String -> Compiler (Item String)
+framedPost context post = do
+    channel  <- channelOf (itemIdentifier post)
+    language <- languageOf (itemIdentifier post)
+    let asked = invitation language channel
+        invitationContext = mconcat
+            [ constField "subscribe_heading"   (invitationHeading asked)
+            , constField "subscribe_about"     (invitationAbout asked)
+            , constField "subscribe_action"    (subscribeAction channel)
+            , constField "subscribe_email"     (invitationEmail asked)
+            , constField "subscribe_button"    (invitationButton asked)
+            , constField "subscribe_other"     (invitationOther asked)
+            , constField "subscribe_other_url" (subscribePage (otherChannel channel))
+            ]
+    loadAndApplyTemplate "templates/post.html" (invitationContext `mappend` context) post
+
+--------------------------------------------------------------------------------
 -- Distribution
 --
 -- A post goes to other platforms only when its front matter asks for it, with
--- `distribute:`. The posts that ask are the items of one feed. A platform
--- imports that feed, and the author copies from it where a platform has no
--- import.
+-- `distribute:`. The posts of a channel that ask are the items of the feed of
+-- that channel. A platform imports the feed, and the author copies from it
+-- where a platform has no import.
 
 -- How a post goes to the other platforms.
 --   FullCopy        = the whole post
@@ -1076,20 +1194,26 @@ parseDistribution value = case value of
     _         -> Left ("distribute is " ++ show value ++ ". Set it to full or \
                        \summary, or leave it out.")
 
--- A post as the other platforms get it, when its front matter asks for that.
-distributed :: Item String -> Compiler (Maybe (Item String))
-distributed post = do
-    asked <- getMetadataField (itemIdentifier post) "distribute"
+distributionFeed :: Channel -> FilePath
+distributionFeed channel = "distribution-" ++ channelName channel ++ ".xml"
+
+-- A post as the other platforms get it from the feed of a channel, when the
+-- post is of that channel and its front matter asks to be there.
+distributed :: Channel -> Item String -> Compiler (Maybe (Item String))
+distributed channel post = do
+    own      <- channelOf (itemIdentifier post)
+    language <- languageOf (itemIdentifier post)
+    asked    <- getMetadataField (itemIdentifier post) "distribute"
     case traverse parseDistribution asked of
-        Left problem                 -> fail (show (itemIdentifier post) ++ ": " ++ problem)
-        Right Nothing                -> return Nothing
-        Right (Just FullCopy)        -> Just <$> fullCopy post
-        Right (Just SummaryWithLink) -> Just <$> summaryWithLink post
+        Left problem -> fail (show (itemIdentifier post) ++ ": " ++ problem)
+        Right (Just FullCopy)        | own == channel -> Just <$> fullCopy language channel post
+        Right (Just SummaryWithLink) | own == channel -> Just <$> summaryWithLink language post
+        Right _ -> return Nothing
 
 -- What stands for a post away from this site when the post is not to be read
 -- there: its description and a link to it.
-summaryWithLink :: Item String -> Compiler (Item String)
-summaryWithLink post = do
+summaryWithLink :: Language -> Item String -> Compiler (Item String)
+summaryWithLink language post = do
     address <- addressOf post
     asked   <- getMetadataField (itemIdentifier post) "description"
     case asked of
@@ -1097,20 +1221,39 @@ summaryWithLink post = do
                          \and the post has no description to give.")
         Just description -> return . flip itemSetBody post . renderHtml $ do
             H.p (toHtml description)
-            H.p (sentenceWithLink "This post is better seen at " address)
+            H.p (sentenceWithLink betterSeenAt address)
+  where
+    betterSeenAt = case language of
+        English -> "This post is better seen at "
+        Spanish -> "Este post se ve mejor en "
 
--- The whole post, under a notice that says where it is from: a platform shows
--- the copy to readers who do not know this site. The notice is a box, so that
--- it does not read as the first sentence of the post. It states its own
--- colours, as the rest of a post does away from the site.
-fullCopy :: Item String -> Compiler (Item String)
-fullCopy post = do
+-- The whole post, between two boxes. A platform shows the copy to readers who
+-- do not know this site. So the first box says where the post is from, and
+-- the last one invites the reader to the newsletter of its channel, as a link:
+-- a form does not work in an email. The boxes state their own colours, as the
+-- rest of a post does away from the site, and they keep both from reading as
+-- sentences of the post.
+fullCopy :: Language -> Channel -> Item String -> Compiler (Item String)
+fullCopy language channel post = do
     address <- addressOf post
-    let origin = renderHtml $
-            H.div ! A.style "background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;\
-                            \padding:0.75em 1em;margin:0 0 1.5em" $
-                sentenceWithLink "Read this article on my site: " address
-    fmap (origin ++) <$> wholePost post
+    let asked  = invitation language channel
+        origin = boxed "0 0 1.5em" (sentenceWithLink readItAt address)
+        invite = boxed "1.5em 0 0" $ do
+            H.strong (toHtml (invitationHeading asked))
+            H.br
+            toHtml (invitationAbout asked)
+            " "
+            H.a ! A.href (toValue (subscribePage channel)) $ toHtml (invitationButton asked)
+            "."
+    fmap (\whole -> renderHtml origin ++ whole ++ renderHtml invite) <$> wholePost post
+  where
+    readItAt = case language of
+        English -> "Read this article on my site: "
+        Spanish -> "Lee este artículo en mi sitio: "
+    boxed :: String -> H.Html -> H.Html
+    boxed margin = H.div ! A.style (toValue
+        ("background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:"
+            ++ margin))
 
 -- A sentence that ends with the address of a post, as a link to it.
 sentenceWithLink :: H.Html -> URI -> H.Html

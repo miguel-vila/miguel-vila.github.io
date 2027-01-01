@@ -1,5 +1,6 @@
 ---
 title: La función mínima
+channel: technical
 description: Un pensamiento suelto
 tags: OOP, Diseño
 lang: es

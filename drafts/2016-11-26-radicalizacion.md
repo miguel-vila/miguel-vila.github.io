@@ -1,5 +1,6 @@
 ---
 title: Radicalización
+channel: personal
 description: 
 tags: Política, Colombia, Estados Unidos
 lang: es
