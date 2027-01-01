@@ -243,10 +243,11 @@ describe step = case step of
     Archive post    -> titled post ++ " goes into the archive, under " ++ stamp (postDate post)
     Revise _ post   -> "the email of " ++ titled post ++ ", not sent yet, gets the post as it is now"
     Date _ post     -> "the archive entry of " ++ titled post ++ " gets the date " ++ stamp (postDate post)
-    Withdraw email  -> "the email " ++ show (letterSubject (emailLetter email))
+    Withdraw email  -> "the email " ++ quoted (letterSubject (emailLetter email))
                        ++ ", not sent yet, is withdrawn: its post is not distributed any more"
   where
-    titled = show . letterSubject . postLetter
+    titled = quoted . letterSubject . postLetter
+    quoted title = "\"" ++ title ++ "\""
 
 readFeed :: FilePath -> ExceptT String IO Feed
 readFeed file = do

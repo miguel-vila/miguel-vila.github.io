@@ -36,8 +36,8 @@ import           System.Directory (findExecutable)
 import           System.Environment (getArgs, lookupEnv)
 import           System.Exit (ExitCode(..), die)
 import           System.FilePath (dropExtension, replaceExtension, takeExtension, (-<.>), (</>))
-import           System.IO (IOMode(ReadMode), withBinaryFile)
-import           Network.URI (URI, escapeURIString, isUnescapedInURI, parseURI, parseURIReference, relativeTo, uriToString)
+import           System.IO (IOMode(ReadMode), hSetEncoding, stderr, stdout, utf8, withBinaryFile)
+import           Network.URI (URI, escapeURIString, isUnescapedInURI, parseURI, parseURIReference, relativeTo, uriAuthority, uriRegName, uriToString)
 import           System.Process (readProcessWithExitCode)
 import           Text.HTML.TagSoup (Attribute, Tag(TagOpen, TagClose, TagText), parseTags)
 -- NB: only the *type* `Image` is imported (no data constructor) so it does not
@@ -744,6 +744,9 @@ deliverToNewsletters options = do
         ["--dry-run"] -> return Rehearse
         _             -> die "usage: site newsletters [--dry-run]\n\
                              \  --dry-run  say what would change, and change nothing"
+    -- The title of a post can have letters that the encoding of the
+    -- environment does not have.
+    mapM_ (`hSetEncoding` utf8) [stdout, stderr]
     delivered <- deliverPosts delivery
         ((destinationDirectory defaultConfiguration </>) . distributionFeed)
     either die return delivered
@@ -1239,7 +1242,8 @@ fullCopy language channel post = do
             " "
             H.a ! A.href (toValue (subscribePage channel)) $ toHtml (invitationButton asked)
             "."
-    fmap (\whole -> renderHtml origin ++ whole ++ renderHtml invite) <$> wholePost post
+    fmap (\whole -> renderHtml origin ++ whole ++ renderHtml invite)
+        <$> wholePost (withTagList (embedsAsLinks language) <$> post)
   where
     readItAt = case language of
         English -> "Read this article on my site: "
@@ -1248,6 +1252,30 @@ fullCopy language channel post = do
     boxed margin = H.div ! A.style (toValue
         ("background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:"
             ++ margin))
+
+-- What a post shows of another site, such as a video, is an <iframe>. A mail
+-- client shows nothing of it, and no gap tells the reader that the post had
+-- more. So in a copy each one becomes a link to what it showed. The feed of
+-- all the posts keeps the <iframe>: some feed readers show it.
+embedsAsLinks :: Language -> [Tag String] -> [Tag String]
+embedsAsLinks language = go
+  where
+    go (TagOpen "iframe" attributes : rest) =
+        maybe [] link (lookup "src" attributes)
+            ++ go (drop 1 (dropWhile (/= TagClose "iframe") rest))
+    go (tag : rest) = tag : go rest
+    go []           = []
+
+    link source =
+        [ TagOpen "p" []
+        , TagOpen "a" [("href", source)]
+        , TagText (seeItAt (maybe source uriRegName (parseURIReference source >>= uriAuthority)))
+        , TagClose "a"
+        , TagClose "p"
+        ]
+    seeItAt site = case language of
+        English -> "Embedded from " ++ site ++ ": see it there."
+        Spanish -> "Insertado desde " ++ site ++ ": míralo allá."
 
 -- A sentence that ends with the address of a post, as a link to it.
 sentenceWithLink :: H.Html -> URI -> H.Html

@@ -57,7 +57,8 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
 - `distribute:` sends a post to the other platforms, as an item of the feed of
   its channel: `distribution-technical.xml` or `distribution-personal.xml`. `full`
   gives the whole post, as `feed.xml` has it, between a box that links to the
-  post and a box that invites to the newsletter. `summary` gives its description
+  post and a box that invites to the newsletter, with a link in the place of
+  each `<iframe>`. `summary` gives its description
   and a link to it, for a post that needs this site to be read as it was
   written. Without the key the post stays on the site only. Any other value
   fails the build. `docs/distribution-platforms.md` has the reasons.

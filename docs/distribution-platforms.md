@@ -46,7 +46,6 @@ Not decided yet:
 - **The canonical link on Substack.** A full copy without a canonical link to
   the site can take the place of the site in search results. The test of the
   Substack section below answers it.
-- **Which personal posts are distributed.** None is now.
 
 ## Limits of this investigation
 
@@ -255,7 +254,7 @@ What that rendition carries today:
 | --- | --- | --- |
 | Gallery | The images one after the other, each one a link to its file | None |
 | Quote | `<blockquote>` | None |
-| `<iframe>` embed | The `<iframe>` | A link to the page of the embed, for the targets that drop iframes |
+| `<iframe>` embed | The `<iframe>` in `feed.xml`. In a whole copy, a link to the page of the embed | None |
 | Script embed | Nothing: the script is removed. Instagram keeps its quote and link | A link. Only drafts have asciinema and This American Life embeds today |
 | Elm app | An empty element | A picture or a short video that links to the post |
 | Plotly chart | A link to the post | A picture of the chart would be better than a link |

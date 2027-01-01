@@ -1,6 +1,7 @@
 ---
 title: Algo de lo que hice estas semanas (06/02/2017 - 19/02/2017)
 channel: personal
+distribute: full
 description: Algo de lo que hice estas semanas (06/02/2017 - 19/02/2017)
 tags: life
 lang: es

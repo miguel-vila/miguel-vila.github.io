@@ -1,6 +1,7 @@
 ---
 title: Algo de lo que hice esta semana (03/04/2017 - 08/04/2017)
 channel: personal
+distribute: full
 description: Algo de lo que hice esta semana (03/04/2017 - 08/04/2017)
 tags: life
 lang: es

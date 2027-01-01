@@ -1,6 +1,7 @@
 ---
 title: Algo de lo que hice esta semana (22/01/2017 - 29/01/2017)
 channel: personal
+distribute: summary
 description: Algo de lo que hice esta semana (22/01/2017 - 29/01/2017)
 tags: life
 lang: es
