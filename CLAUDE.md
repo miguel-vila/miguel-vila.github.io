@@ -16,7 +16,7 @@ DRAFTS=1 stack exec site watch   # the same, with the drafts
 stack exec site rebuild     # clean + build (use when caching gets stale)
 stack exec site clean       # remove _cache/ and _site/
 stack exec site previews    # collect the cards of the links, see "Link previews"
-stack exec site newsletters --dry-run   # what a publish would send, see "Newsletters"
+stack exec site -- newsletters --dry-run   # what a publish would send, see "Newsletters"
 ```
 
 ## CSS is hand-written
@@ -182,7 +182,7 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
   to a draft at Buttondown: a draft is left alone.
 - `--dry-run` says what a run would change and changes nothing. It reads the
   newsletters, so it needs the keys.
-- `stack exec site newsletters --preview drafts/<file>` sends the email of one
+- `stack exec site -- newsletters --preview drafts/<file>` sends the email of one
   post or draft to the address of its newsletter only, to see it in a mail
   client before the subscribers do. It reads the copy that the last build
   made, so a draft needs `distribute:` and a build with `DRAFTS=1`. The

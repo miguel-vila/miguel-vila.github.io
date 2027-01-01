@@ -1,12 +1,32 @@
 <!doctype html>
-<!-- What a mail client gives an email, as far as it matters to its layout: a
-     white ground, a sans-serif face, a narrow column, and pictures held to the
-     width of the column. The HTML of the email follows this file. -->
+<!-- What a reader's mail client shows around the body of an email. Buttondown
+     gives the body alone, so this is a copy by eye of an email of the
+     newsletter that arrived: the head, the line above the body and the frame
+     of the body. It has no foot. `email-page.py` fills the names that start
+     with a dollar sign. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Email</title>
+<title>$title</title>
 <style>
-  body { margin: 0 auto; padding: 16px; max-width: 600px; background: #fff; color: #222;
+  body { margin: 0; background: #f9f9f9; color: #222;
          font: 16px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   img { max-width: 100%; height: auto; }
+  .letter { max-width: 600px; margin: 0 auto; padding: 0 20px 40px; }
+  .letter__head { padding: 40px 0 56px; text-align: center; }
+  .letter__title { margin: 0 0 16px; color: #000; font-size: 26px; font-weight: 800; line-height: 1.2; }
+  .letter__description { margin: 0 0 20px; color: #777; font-size: 18px; }
+  .letter__by { margin: 0; color: #777; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .letter__forward { margin: 0 0 6px; color: #666; font-size: 14px; text-align: right; }
+  .letter__body { padding: 0 20px; background: #fff; border: 1px solid #e0e0e0; }
 </style>
+<div class="letter">
+  <div class="letter__head">
+    <h1 class="letter__title">$title</h1>
+    <p class="letter__description">$description</p>
+    <p class="letter__by">Miguel Vilá · $date</p>
+  </div>
+  <p class="letter__forward">Did someone forward you this? <a href="#">Subscribe to this newsletter</a>.</p>
+  <div class="letter__body">
+$body
+  </div>
+</div>

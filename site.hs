@@ -1259,8 +1259,8 @@ fullCopy :: Language -> Channel -> Item String -> Compiler (Item String)
 fullCopy language channel post = do
     address <- addressOf post
     let asked  = invitation language channel
-        origin = boxed "0 0 1.5em" (sentenceWithLink readItAt address)
-        invite = boxed "1.5em 0 0" $ do
+        origin = boxed (sentenceWithLink readItAt address)
+        invite = boxed $ do
             H.strong (toHtml (invitationHeading asked))
             H.br
             toHtml (invitationAbout asked)
@@ -1273,10 +1273,11 @@ fullCopy language channel post = do
     readItAt = case language of
         English -> "Read this article on my site: "
         Spanish -> "Lee este artículo en mi sitio: "
-    boxed :: String -> H.Html -> H.Html
-    boxed margin = H.div ! A.style (toValue
-        ("background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:"
-            ++ margin))
+    -- The space is on both sides of a box: an email puts the copy in a frame
+    -- of its own, and a box without it touches the edge of that frame.
+    boxed :: H.Html -> H.Html
+    boxed = H.div ! A.style
+        "background:#f6f6f6;color:#1a1a1a;border:1px solid #ccc;padding:0.75em 1em;margin:1.5em 0"
 
 -- What a post shows of another site, such as a video, is an <iframe>. A mail
 -- client shows nothing of it, and no gap tells the reader that the post had
