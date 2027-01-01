@@ -95,7 +95,9 @@ CSS is maintained **by hand as `.css` files**. There is no preprocessor. The tem
   column width, so the page never scrolls sideways.
 - `feed.xml` has every post: its `description` as the summary, and its whole body
   as the content. The body goes out without its scripts, so what a script draws
-  is not in the feed. A Plotly chart becomes a link to the post.
+  is not in the feed. A Plotly chart becomes a link to the post. It goes out
+  without the stylesheets too, so highlighted code and notes state their own
+  colours there (`selfStyled` in `site.hs`).
 - Disqus serves the comments of a post. A page loads nothing of Disqus until the
   reader asks for the comments (`scripts/main.js`, `initComments`).
 - A Plotly chart is the `<div class="plotly-graph-div">` and the `<script>` of a

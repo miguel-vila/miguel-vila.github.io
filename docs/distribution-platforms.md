@@ -93,11 +93,12 @@ What each kind of platform adds:
 | Languages | A feed has tag filters that decide which subscribers get its emails, and an account can have several feeds. The subscribe form can set a tag. A second newsletter needs the Standard plan. | https://docs.buttondown.com/api-external-feed-create , https://docs.buttondown.com/tags | documented |
 | Replies, comments | A reply reaches the author. Comments on the archive can be turned off. | https://docs.buttondown.com/replies , https://docs.buttondown.com/comments | documented |
 | Subscribe form | A plain HTML form that posts to Buttondown. It needs no script. | https://docs.buttondown.com/building-your-subscriber-base | documented |
-| Cost | Free to 100 subscribers: API, archive, own sending domain; no RSS, no tags. Basic ($9 a month, to 1,000 subscribers) adds RSS and tags. The Buttondown name stays in the footer below the Professional plan. Double opt-in by default. Subscribers can be exported. | https://buttondown.com/pricing , https://docs.buttondown.com/double-opt-in | documented |
+| Link to the site | Nothing in the terms or in the acceptable use policy restricts a full copy of the author's own article, or a line that links to it. The policy prohibits content made "for the sole purpose of driving traffic to affiliate links". | https://buttondown.com/legal/terms , https://buttondown.com/legal/acceptable-use-policy | documented |
+| Test on 2026-12-31 | A free account made an email with a `canonical_url` and sent it, both by API. The page of that email in the archive answers with a redirect to the post, so Buttondown shows no copy. The mail client showed the code without colours and the notes with their "(Click!)" label, which led to the styles that the rendition now states by itself. | A test email from `distribution.xml` | test |
+| Cost | Free to 100 subscribers: API, archive, own sending domain; no RSS, no tags. Basic ($9 a month, to 1,000 subscribers) adds RSS and tags. A second reading of the pricing page, on 2026-12-31, found RSS-to-email and tags as add-ons of $9 a month each, and no plan named for the API. The Buttondown name stays in the footer below the Professional plan. Double opt-in by default. Subscribers can be exported. | https://buttondown.com/pricing , https://docs.buttondown.com/double-opt-in | documented |
 
 A test must verify: if the images of the feed are copied or loaded from the site;
-what the full content of a post looks like in the email; if two feeds with tag
-filters send each language only to its tag; if the free plan accepts sends by API.
+how the math and the GIFs of a post look in the email.
 
 Close alternatives: **Kit** has RSS only on a paid plan ($33 a month at 1,000
 subscribers; https://kit.com/pricing). **MailerLite** has RSS from $12 a month, and
@@ -242,9 +243,9 @@ What that rendition carries today:
 | Plotly chart | A link to the post | A picture of the chart would be better than a link |
 | GIF | The GIF | None. A large GIF is heavy in an email |
 | `.race` | The two GIFs one after the other, without their labels | The labels as text. One video with both recordings needs a new build step |
-| Note (`.note`) | Open, with the label "(Click!)" that does nothing | Remove the label |
+| Note (`.note`) | An open box that states its own colours, without the label "(Click!)" | None |
 | Floated image | An ordinary image | None |
-| Code block | `<pre>` with the classes of the highlighter, without colours | None |
+| Code block | `<pre>` that states its own ground, with the colours of the site on each token | None |
 | Math | Inline: HTML. Display: the TeX source between `$$` | A picture, only if a target needs it |
 | Link preview card | Not in the feed | None |
 | `ai_assistance` | At the end of the content | None |
@@ -254,7 +255,8 @@ The feed has both renditions that the goals of section 1 need: the summary in
 
 The platforms get the distributed posts from a feed of their own,
 `distribution.xml`. An item of it is the same rendition as in `feed.xml`, or the
-summary with a link when the post asks for that.
+summary with a link when the post asks for that. A whole post starts there with
+a line that links to the post on the site.
 
 ## Recommendation
 

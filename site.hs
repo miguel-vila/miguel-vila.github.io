@@ -1083,24 +1083,38 @@ distributed post = do
     case traverse parseDistribution asked of
         Left problem                 -> fail (show (itemIdentifier post) ++ ": " ++ problem)
         Right Nothing                -> return Nothing
-        Right (Just FullCopy)        -> Just <$> wholePost post
+        Right (Just FullCopy)        -> Just <$> fullCopy post
         Right (Just SummaryWithLink) -> Just <$> summaryWithLink post
 
 -- What stands for a post away from this site when the post is not to be read
 -- there: its description and a link to it.
 summaryWithLink :: Item String -> Compiler (Item String)
 summaryWithLink post = do
-    address <- (\uri -> uriToString id uri "") <$> addressOf post
+    address <- addressOf post
     asked   <- getMetadataField (itemIdentifier post) "description"
     case asked of
         Nothing -> fail (show (itemIdentifier post) ++ ": distribute is \"summary\" \
                          \and the post has no description to give.")
         Just description -> return . flip itemSetBody post . renderHtml $ do
             H.p (toHtml description)
-            H.p $ do
-                "This post is better seen at "
-                H.a ! A.href (toValue address) $ toHtml address
-                "."
+            linkLine "This post is better seen at " address
+
+-- The whole post, under a line that says where it is from: a platform shows
+-- the copy to readers who do not know this site.
+fullCopy :: Item String -> Compiler (Item String)
+fullCopy post = do
+    address <- addressOf post
+    let origin = renderHtml (linkLine "Read this article on my site: " address)
+    fmap (origin ++) <$> wholePost post
+
+-- A paragraph that ends with the address of a post, as a link to it.
+linkLine :: H.Html -> URI -> H.Html
+linkLine opening address = H.p $ do
+    opening
+    H.a ! A.href (toValue shown) $ toHtml shown
+    "."
+  where
+    shown = uriToString id address ""
 
 -- The address of a post on the published site.
 addressOf :: Item a -> Compiler URI
@@ -1111,13 +1125,16 @@ addressOf post = do
 -- A post as a feed reader is to show it: all of it. A reader shows the post
 -- away from this site and runs no script. So each address in the post becomes
 -- a complete one, and a chart that Plotly was to draw becomes a link to the
--- post, where it is drawn. The explanation of `ai_assistance` is the end of
--- the post, as it is on its page.
+-- post, where it is drawn. The reader has no stylesheet of this site either,
+-- so the post states the look that it is to keep. The explanation of
+-- `ai_assistance` is the end of the post, as it is on its page.
 wholePost :: Item String -> Compiler (Item String)
 wholePost post = do
     address     <- addressOf post
     explanation <- getMetadataField (itemIdentifier post) "ai_assistance"
-    let portable = withUrls (absoluteFrom address) . withTagList (scriptless address)
+    tokenStyles <- either fail return . codeTokenStyles =<< loadBody "css/syntax.css"
+    let portable = withUrls (absoluteFrom address)
+                 . withTagList (selfStyled tokenStyles . scriptless address)
     return (itemSetBody (closedCData (portable (itemBody post) ++ maybe "" aiNote explanation)) post)
   where
     aiNote explanation =
@@ -1137,10 +1154,8 @@ scriptless post = go
   where
     go (TagOpen "script" _ : rest) = go (drop 1 (dropWhile (/= TagClose "script") rest))
     go (TagOpen "div" attributes : rest)
-        | "plotly-graph-div" `elem` classes
+        | "plotly-graph-div" `elem` classesOf attributes
         , TagClose "div" : after <- dropWhile blank rest = chartLink ++ go after
-      where
-        classes = words (fromMaybe "" (lookup "class" attributes))
     go (tag : rest) = tag : go rest
     go []           = []
 
@@ -1154,6 +1169,71 @@ scriptless post = go
         , TagClose "a"
         , TagClose "p"
         ]
+
+classesOf :: [Attribute String] -> [String]
+classesOf = words . fromMaybe "" . lookup "class"
+
+-- The look that a post states by itself. The page that shows it away from
+-- this site has colours that are not known here, so highlighted code and a
+-- note state their ground and their text, and each token of the code gets
+-- the style that the site gives it. A note is open there, so its invitation
+-- to click goes.
+selfStyled :: M.Map String String -> [Tag String] -> [Tag String]
+selfStyled tokenStyles = go
+  where
+    go (TagOpen "pre" attributes : rest)
+        | "sourceCode" `elem` classesOf attributes
+        , (code, after) <- break (== TagClose "pre") rest =
+            TagOpen "pre" (styled codeBlock attributes) : map inCode code ++ go after
+    go (TagOpen "div" attributes : rest)
+        | "note" `elem` classesOf attributes = TagOpen "div" (styled note attributes) : go rest
+    go (TagOpen "span" attributes : rest)
+        | "clickable" `elem` classesOf attributes = go (drop 1 (dropWhile (/= TagClose "span") rest))
+    go (tag : rest) = tag : go rest
+    go []           = []
+
+    inCode (TagOpen "code" attributes) = TagOpen "code" (styled plainCode attributes)
+    inCode (TagOpen "span" attributes)
+        | [token] <- classesOf attributes
+        , Just style <- M.lookup token tokenStyles = TagOpen "span" (styled style attributes)
+    inCode tag = tag
+
+    -- The colours of the tokens are made for a light ground.
+    codeBlock = "background:#efefef;color:#1a1a1a;border:1px solid #000;padding:1em;\
+                \white-space:pre-wrap;overflow-wrap:anywhere"
+    plainCode = "background:transparent;color:inherit"
+    note      = "background:#f4fff4;color:#1a1a1a;border-left:4px solid #383;\
+                \margin:0 0 1.5em;padding:1em 1em 0.5em"
+
+    -- A style that the post writes itself stands: it comes last.
+    styled style attributes =
+        ("style", maybe style ((style ++ ";") ++) (lookup "style" attributes))
+            : filter ((/= "style") . fst) attributes
+
+-- The style of each kind of token of highlighted code, by the class that the
+-- highlighter gives to the token, as the stylesheet of the site states it.
+codeTokenStyles :: String -> Either String (M.Map String String)
+codeTokenStyles stylesheet
+    | M.null styles = Left "css/syntax.css has no rule of the form \
+                           \`.sourceCode span.<token> { ... }`, so the code of a \
+                           \post would have no colours away from the site."
+    | otherwise     = Right styles
+  where
+    styles = M.fromList
+        [ (token, declarations)
+        | rule <- separatedBy '}' stylesheet
+        , (selectors, '{' : body) <- [break (== '{') rule]
+        , let declarations = trimmed body
+        , not (null declarations)
+        , selector <- separatedBy ',' selectors
+        , Just token <- [stripPrefix ".sourceCode span." (trimmed selector)]
+        ]
+    trimmed = T.unpack . T.strip . T.pack
+
+separatedBy :: Char -> String -> [String]
+separatedBy separator text = case break (== separator) text of
+    (part, _ : rest) -> part : separatedBy separator rest
+    (part, [])       -> [part]
 
 -- https://groups.google.com/forum/#!searchin/hakyll/if$20class/hakyll/WGDYRa3Xg-w/nMJZ4KT8OZUJ 
 activeClassField :: Context a 
